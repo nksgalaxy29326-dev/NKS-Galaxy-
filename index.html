@@ -1,166 +1,572 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NKS Galaxy - Online Test Series</title>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: #f0f4f8; color: #333; line-height: 1.6; }
-        .container { max-width: 1050px; margin: 0 auto; padding: 0 15px; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NKS Galaxy - Online Test Series Portal</title>
+<style>
+:root {
+  --primary: #0f4c81;
+  --primary-light: #1e88e5;
+  --accent: #d97706;
+  --accent-dark: #b45309;
+  --success: #16a34a;
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #cbd5e1;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 76px; }
+.container { max-width: 1120px; margin: 0 auto; padding: 0 14px; }
 
-        .navbar { background: linear-gradient(135deg, #1e3c72, #2a5298); color: white; padding: 22px 0; text-align: center; box-shadow: 0 3px 10px rgba(0,0,0,0.15); }
-        .navbar h1 { font-size: 2.2rem; letter-spacing: 1px; }
-        .navbar p { font-size: 1rem; opacity: 0.9; margin-top: 4px; }
+/* Sticky Quick Action Bar */
+.sticky-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(15, 76, 129, 0.96);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  padding: 10px 0;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+.sticky-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.nav-btns { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.q-btn {
+  width: auto;
+  padding: 7px 12px;
+  font-size: 0.85rem;
+  border-radius: 7px;
+  background: rgba(255,255,255,0.16);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.25);
+  transition: 0.2s;
+}
+.q-btn:hover { background: rgba(255,255,255,0.28); }
+.q-btn.gold { background: var(--accent); border-color: #fbbf24; color: #fff; }
+.q-btn.gold:hover { background: var(--accent-dark); }
+.status-pill {
+  font-size: 0.78rem;
+  background: rgba(255,255,255,0.14);
+  padding: 5px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
 
-        .welcome-banner { background: white; padding: 18px; margin: 20px 0; border-radius: 10px; text-align: center; border-left: 5px solid #2a5298; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+/* Hero Header */
+.hero {
+  background: linear-gradient(135deg, #0b3960 0%, #0f4c81 50%, #1e88e5 100%);
+  color: #fff;
+  padding: 28px 0 34px;
+  border-bottom-left-radius: 22px;
+  border-bottom-right-radius: 22px;
+  box-shadow: 0 6px 20px rgba(15, 76, 129, 0.22);
+}
+.hero h1 { font-size: clamp(1.5rem, 3.5vw, 2.35rem); letter-spacing: 0.3px; }
+.hero p { color: #e0f2fe; margin-top: 6px; font-size: 0.98rem; }
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+.stat-box {
+  background: rgba(255,255,255,0.13);
+  border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.stat-box strong { display: block; font-size: 1.25rem; color: #fde68a; }
+.stat-box span { font-size: 0.82rem; color: #f1f5f9; }
 
-        .subject-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-bottom: 35px; }
-        .subject-card { background: white; padding: 20px; border-radius: 10px; text-align: center; box-shadow: 0 3px 8px rgba(0,0,0,0.08); transition: transform 0.2s; border-top: 4px solid #2a5298; display: flex; flex-direction: column; justify-content: space-between; }
-        .subject-card:hover { transform: translateY(-4px); }
-        .subject-card h3 { color: #1e3c72; font-size: 1.2rem; margin-bottom: 6px; }
-        .badge { display: inline-block; background: #e0e7ff; color: #1e3c72; padding: 4px 12px; border-radius: 15px; font-size: 0.85rem; font-weight: bold; margin-bottom: 15px; }
+/* Sections & Cards */
+.banner, .card-box {
+  background: var(--card);
+  padding: 20px;
+  margin: 18px 0;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
+}
+.banner {
+  border-left: 5px solid var(--primary-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.search-input {
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.92rem;
+  min-width: 240px;
+  outline: none;
+}
+.search-input:focus { border-color: var(--primary-light); }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.card {
+  background: var(--card);
+  padding: 16px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid var(--primary-light);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1); }
+.card.featured-card {
+  border-top-color: var(--accent);
+  background: linear-gradient(180deg, #fffbeb 0%, #ffffff 35%);
+}
+.card h3 { color: var(--primary); margin-bottom: 6px; font-size: 1.06rem; }
+.card.featured-card h3 { color: #92400e; }
+.badge {
+  display: inline-block;
+  background: #e0f2fe;
+  color: var(--primary);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.featured-card .badge { background: #fef3c7; color: #92400e; }
+.live { color: var(--success); font-size: 0.8rem; font-weight: 700; display: block; margin-bottom: 8px; }
+.soon { color: var(--muted); font-size: 0.8rem; display: block; margin-bottom: 8px; word-break: break-all; }
 
-        .test-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 20px; }
-        .test-item { background: white; padding: 15px; border-radius: 8px; text-align: center; border: 1px solid #cbd5e1; box-shadow: 0 2px 4px rgba(0,0,0,0.04); }
-        .test-item h4 { color: #1e3c72; margin-bottom: 8px; }
-        .status-live { color: #16a34a; font-size: 0.8rem; font-weight: bold; display: block; margin-bottom: 8px; }
-        .status-soon { color: #64748b; font-size: 0.8rem; display: block; margin-bottom: 8px; }
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  width: 100%;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+button:active { transform: scale(0.98); }
+.btn-p { background: var(--primary-light); color: #fff; }
+.btn-p:hover { background: #1565c0; }
+.btn-w { background: var(--accent); color: #fff; }
+.btn-w:hover { background: var(--accent-dark); }
+.btn-l { background: var(--success); color: #fff; }
+.btn-l:hover { background: #15803d; }
+.btn-s { background: #e2e8f0; color: #475569; }
+.btn-b {
+  background: var(--primary);
+  color: #fff;
+  width: auto;
+  padding: 8px 14px;
+  font-size: 0.86rem;
+}
+.section-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
 
-        button { cursor: pointer; border: none; border-radius: 6px; padding: 10px 16px; font-size: 0.95rem; font-weight: 600; transition: 0.2s; width: 100%; }
-        .btn-primary { background: #2a5298; color: white; }
-        .btn-primary:hover { background: #1e3c72; }
-        .btn-live { background: #16a34a; color: white; }
-        .btn-live:hover { background: #15803d; }
-        .btn-soon { background: #e2e8f0; color: #475569; }
-        .btn-back { background: #1e3c72; color: white; width: auto; padding: 8px 18px; margin-bottom: 15px; }
+/* Bottom Action Dock */
+.bottom-dock {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 99;
+  background: #ffffff;
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -3px 12px rgba(0,0,0,0.08);
+  padding: 8px 12px;
+}
+.bottom-dock-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.dock-btn {
+  padding: 8px 6px;
+  font-size: 0.82rem;
+  border-radius: 8px;
+  background: #f1f5f9;
+  color: var(--text);
+  border: 1px solid #cbd5e1;
+}
+.dock-btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+.dock-btn.warn { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
 
-        .card-box { background: white; padding: 22px; margin: 20px 0; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.08); }
-        .hidden { display: none !important; }
-        footer { text-align: center; padding: 20px; color: #64748b; font-size: 0.9rem; }
-    </style>
+.hidden { display: none !important; }
+footer { text-align: center; padding: 20px 10px; color: var(--muted); font-size: 0.85rem; }
+
+@media (max-width: 600px) {
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .card { padding: 12px; }
+  .card h3 { font-size: 0.96rem; }
+  .search-input { width: 100%; min-width: 0; }
+  .status-pill { display: none; }
+}
+</style>
 </head>
 <body>
 
-    <header class="navbar">
-        <div class="container">
-            <h1>NKS Galaxy</h1>
-            <p>Online Examination & Complete Test Series Portal</p>
+<!-- Always Visible Top Bar -->
+<div class="sticky-bar">
+  <div class="container sticky-inner">
+    <div class="nav-btns">
+      <button class="q-btn" onclick="goBack()">← Back</button>
+      <button class="q-btn" onclick="goHome()">🏠 Home</button>
+      <button class="q-btn gold" onclick="openQuickSubject('GK GS')">⚡ GK GS</button>
+      <button class="q-btn" onclick="openQuickSubject('Current Affairs 2026')">📅 CA 2026</button>
+    </div>
+    <span class="status-pill" id="current-route-pill">🏠 Home</span>
+  </div>
+</div>
+
+<!-- Hero Header -->
+<header class="hero">
+  <div class="container">
+    <h1>NKS Galaxy</h1>
+    <p>Online Examination & Complete Test Series Portal</p>
+    <div class="stats-row">
+      <div class="stat-box">
+        <strong id="stat-subjects">15</strong>
+        <span>कुल विषय (Subjects)</span>
+      </div>
+      <div class="stat-box">
+        <strong id="stat-total-tests">0</strong>
+        <span>कुल प्रैक्टिस टेस्ट</span>
+      </div>
+      <div class="stat-box">
+        <strong id="stat-live-tests">0</strong>
+        <span>Live उपलब्ध टेस्ट</span>
+      </div>
+      <div class="stat-box">
+        <strong>Mobile + PC</strong>
+        <span>Android व लैपटॉप फ्रेंडली</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- View 1: Subjects Home -->
+  <section id="v1">
+    <div class="banner">
+      <div>
+        <h2>अपनी तैयारी जाँचें और अपनी प्रगति जानें</h2>
+        <p>नीचे दिए गए 15 विषयों में से किसी एक को चुनें या नाम से खोजें</p>
+      </div>
+      <input type="text" id="home-search" class="search-input" placeholder="विषय खोजें (जैसे: Polity, GK GS)..." oninput="filterSubjects()">
+    </div>
+    <div class="grid" id="subjects-container"></div>
+  </section>
+
+  <!-- View 2: Tests of Selected Subject -->
+  <section id="v2" class="hidden">
+    <div class="card-box">
+      <div class="section-toolbar">
+        <button class="btn-b" onclick="goBack()">← वापस जाएँ</button>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <input type="text" id="test-search" class="search-input" placeholder="टेस्ट नंबर या फ़ाइल खोजें..." oninput="filterTests()">
+          <button class="btn-b" style="background:#475569" onclick="goHome()">🏠 Home</button>
         </div>
-    </header>
+      </div>
+      <h2 id="selected-subject-title" style="color:var(--primary)">विषय का नाम</h2>
+      <p id="selected-subject-subtitle" style="color:var(--muted);margin-top:4px">उपलब्ध टेस्ट सीरीज</p>
+      <div class="grid" id="tests-container"></div>
+    </div>
+  </section>
+</main>
 
-    <main class="container">
-        <section id="subjects-view">
-            <div class="welcome-banner">
-                <h2>अपनी तैयारी जाँचें और अपनी प्रगति जानें</h2>
-                <p>नीचे दिए गए 15 विषयों में से किसी एक को चुनें और अपने टेस्ट शुरू करें</p>
-            </div>
-            <div class="subject-grid" id="subjects-container"></div>
-        </section>
+<!-- Always Visible Bottom Action Dock -->
+<div class="bottom-dock">
+  <div class="bottom-dock-inner">
+    <button class="dock-btn" onclick="goBack()">← Back</button>
+    <button class="dock-btn primary" onclick="goHome()">🏠 Home</button>
+    <button class="dock-btn warn" onclick="openQuickSubject('GK GS')">⚡ GK GS</button>
+    <button class="dock-btn" onclick="openQuickSubject('Current Affairs 2026')">📅 CA 2026</button>
+  </div>
+</div>
 
-        <section id="tests-view" class="hidden">
-            <div class="card-box">
-                <button class="btn-back" onclick="showHome()">← सभी विषयों पर वापस जाएँ</button>
-                <h2 id="selected-subject-title" style="color: #1e3c72;">विषय का नाम</h2>
-                <p id="selected-subject-subtitle" style="color: #64748b;">उपलब्ध टेस्ट सीरीज</p>
-                <div class="test-grid" id="tests-container"></div>
-            </div>
-        </section>
-    </main>
+<footer>
+  <p>© 2026 NKS Galaxy. All Rights Reserved.</p>
+</footer>
 
-    <footer>
-        <p>© 2026 NKS Galaxy. All Rights Reserved.</p>
-    </footer>
+<script>
+const subjects = [
+  { name: "Physics", count: 40, prefix: "physics" },
+  { name: "Chemistry", count: 25, prefix: "chemistry" },
+  { name: "Biology", count: 25, prefix: "biology" },
+  { name: "Ancient History", count: 50, prefix: "ancient" },
+  { name: "Modern History", count: 25, prefix: "modern" },
+  { name: "World History", count: 10, prefix: "world" },
+  { name: "Geography", count: 50, prefix: "geography" },
+  { name: "Polity", count: 50, prefix: "polity" },
+  { name: "Indian Economy", count: 25, prefix: "economy" },
+  { name: "Static GK", count: 50, prefix: "staticgk" },
+  { name: "Environment", count: 10, prefix: "environment" },
+  { name: "English", count: 100, prefix: "english" },
+  { name: "GK GS", count: 100, prefix: "gkgs" },
+  { name: "Current Affairs 2026", count: 50, prefix: "ca2026" },
+  { name: "Current Affairs 2027", count: 100, prefix: "ca2027" }
+];
 
-    <script>
-        const subjects = [
-            { name: "Physics", count: 40, prefix: "physics" },
-            { name: "Chemistry", count: 25, prefix: "chemistry" },
-            { name: "Biology", count: 25, prefix: "biology" },
-            { name: "Ancient History", count: 50, prefix: "ancient" },
-            { name: "Modern History", count: 25, prefix: "modern" },
-            { name: "World History", count: 10, prefix: "world" },
-            { name: "Geography", count: 50, prefix: "geography" },
-            { name: "Polity", count: 50, prefix: "polity" },
-            { name: "Indian Economy", count: 25, prefix: "economy" },
-            { name: "Static GK", count: 50, prefix: "staticgk" },
-            { name: "Environment", count: 10, prefix: "environment" },
-            { name: "English", count: 100, prefix: "english" },
-            { name: "GK GS", count: 100, prefix: "gkgs" },
-            { name: "Current Affairs 2026", count: 50, prefix: "ca2026" },
-            { name: "Current Affairs 2027", count: 100, prefix: "ca2027" }
-        ];
+// जैसे-जैसे आप नए टेस्ट अपलोड करें, उनके नाम यहाँ लिखते जाएं
+const uploadedFiles = [
+  "gkgs1.html", "gkgs2.html", "gkgs3.html", "gkgs4.html", "gkgs5.html",
+  "gkgs6.html", "gkgs7.html", "gkgs8.html", "gkgs9.html", "gkgs10.html",
+  "ca20261.html", "ca20262.html", "ca20263.html", "ca20264.html",
+  "ca20265.html", "ca20266.html", "ca20267.html", "ca20268.html",
+  "polity1.html", "polity2.html", "polity3.html", "polity4.html", "polity5.html",
+  "economy1.html", "economy2.html", "economy3.html", "economy4.html", "economy5.html",
+  "environment1.html", "environment2.html", "environment3.html", "environment4.html", "environment5.html",
+  "staticgk1.html", "staticgk2.html", "staticgk3.html", "staticgk4.html", "staticgk5.html",
+  "staticgk6.html", "staticgk7.html", "staticgk8.html", "staticgk9.html", "staticgk10.html"
+];
 
-        // जैसे-जैसे आप नए टेस्ट अपलोड करें, उनके नाम यहाँ लिखते जाएं
-        const uploadedFiles = ["gkgs1.html", "gkgs2.html", "gkgs3.html", "gkgs4.html", "gkgs5.html", "gkgs6.html", "gkgs7.html", "gkgs8.html", "gkgs9.html", "gkgs10.html"
-            // उदाहरण: "gkgs1.html", "bhugol1.html"
-                               , "ca20261.html", "ca20262.html", "ca20263.html", "ca20264.html", "ca20265.html", "ca20266.html", "ca20267.html", "ca20268.html"
-                               , "polity1.html", "polity2.html", "polity3.html", "polity4.html", "polity5.html"
-                               , "economy1.html", "economy2.html", "economy3.html", "economy4.html", "economy5.html"
-                               , "environment1.html", "environment2.html", "environment3.html", "environment4.html", "environment5.html"
-                               , "staticgk1.html", "staticgk2.html", "staticgk3.html", "staticgk4.html", "staticgk5.html", "staticgk6.html", "staticgk7.html", "staticgk8.html", "staticgk9.html", "staticgk10.html"
-        ];
+const STORAGE_KEY = "nks_galaxy_nav_stack_v1";
 
-        function renderSubjects() {
-            const container = document.getElementById('subjects-container');
-            container.innerHTML = "";
+function loadSavedStack() {
+  try {
+    const raw = sessionStorage.getItem(STORAGE_KEY) || localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+  } catch (e) {}
+  return [{ view: "v1" }];
+}
 
-            subjects.forEach(sub => {
-                const card = document.createElement('div');
-                card.className = 'subject-card';
-                card.innerHTML = `
-                    <div>
-                        <h3>${sub.name}</h3>
-                        <span class="badge">${sub.count} Tests</span>
-                    </div>
-                    <button class="btn-primary" onclick="openSubject('${sub.name}', ${sub.count}, '${sub.prefix}')">Open Tests →</button>
-                `;
-                container.appendChild(card);
-            });
-        }
+let navStack = loadSavedStack();
 
-        function openSubject(name, totalTests, prefix) {
-            document.getElementById('selected-subject-title').innerText = `${name} (${totalTests} Tests)`;
-            document.getElementById('selected-subject-subtitle').innerText = `नीचे दिए गए टेस्ट में से किसी एक को चुनें:`;
+function saveStack() {
+  try {
+    const serialized = JSON.stringify(navStack);
+    sessionStorage.setItem(STORAGE_KEY, serialized);
+    localStorage.setItem(STORAGE_KEY, serialized);
+  } catch (e) {}
+}
 
-            const testsContainer = document.getElementById('tests-container');
-            testsContainer.innerHTML = "";
+function updateStats() {
+  const totalTests = subjects.reduce((sum, s) => sum + s.count, 0);
+  const uploadedSet = new Set(uploadedFiles);
+  let liveCount = 0;
 
-            for (let i = 1; i <= totalTests; i++) {
-                const fileName = `${prefix}${i}.html`;
-                const isUploaded = uploadedFiles.includes(fileName);
+  subjects.forEach(s => {
+    for (let i = 1; i <= s.count; i++) {
+      if (uploadedSet.has(`${s.prefix}${i}.html`)) liveCount++;
+    }
+  });
 
-                const item = document.createElement('div');
-                item.className = 'test-item';
-                
-                if (isUploaded) {
-                    item.innerHTML = `
-                        <h4>Test ${i}</h4>
-                        <span class="status-live">● उपलब्ध (Live)</span>
-                        <button class="btn-live" onclick="window.location.href='${fileName}'">Start Test →</button>
-                    `;
-                } else {
-                    item.innerHTML = `
-                        <h4>Test ${i}</h4>
-                        <span class="status-soon">जल्द आ रहा है</span>
-                        <button class="btn-soon" onclick="alert('${name} - Test ${i} अभी तैयार किया जा रहा है। जल्द ही उपलब्ध होगा!')">Coming Soon</button>
-                    `;
-                }
-                testsContainer.appendChild(item);
-            }
+  document.getElementById("stat-subjects").textContent = subjects.length;
+  document.getElementById("stat-total-tests").textContent = totalTests;
+  document.getElementById("stat-live-tests").textContent = liveCount;
+}
 
-            document.getElementById('subjects-view').classList.add('hidden');
-            document.getElementById('tests-view').classList.remove('hidden');
-            window.scrollTo(0, 0);
-        }
+function updatePill(state) {
+  const pill = document.getElementById("current-route-pill");
+  if (!pill) return;
+  if (state && state.view === "v2") {
+    pill.textContent = `📘 ${state.name || "Tests"}`;
+  } else {
+    pill.textContent = "🏠 Home";
+  }
+}
 
-        function showHome() {
-            document.getElementById('tests-view').classList.add('hidden');
-            document.getElementById('subjects-view').classList.remove('hidden');
-            window.scrollTo(0, 0);
-        }
+function renderView(viewId) {
+  document.getElementById("v1").classList.add("hidden");
+  document.getElementById("v2").classList.add("hidden");
+  document.getElementById(viewId).classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
 
-        renderSubjects();
-    </script>
+function navigateTo(stateObj, pushToBrowser = true) {
+  navStack.push(stateObj);
+  saveStack();
+  if (pushToBrowser) {
+    try {
+      history.pushState({ stack: navStack }, "", "#" + stateObj.view);
+    } catch (e) {}
+  }
+  applyState(stateObj);
+}
+
+function goHome() {
+  navStack = [{ view: "v1" }];
+  saveStack();
+  try {
+    history.pushState({ stack: navStack }, "", "#v1");
+  } catch (e) {}
+  applyState({ view: "v1" });
+}
+
+function goBack() {
+  if (navStack.length > 1) {
+    navStack.pop();
+    saveStack();
+    const prev = navStack[navStack.length - 1] || { view: "v1" };
+    try {
+      history.replaceState({ stack: navStack }, "", "#" + prev.view);
+    } catch (e) {}
+    applyState(prev);
+  } else {
+    applyState({ view: "v1" });
+  }
+}
+
+window.addEventListener("popstate", function (event) {
+  if (event.state && Array.isArray(event.state.stack) && event.state.stack.length > 0) {
+    navStack = event.state.stack;
+    saveStack();
+    applyState(navStack[navStack.length - 1]);
+  } else if (navStack.length > 1) {
+    navStack.pop();
+    saveStack();
+    applyState(navStack[navStack.length - 1]);
+  } else {
+    applyState({ view: "v1" });
+  }
+});
+
+function renderSubjects() {
+  const container = document.getElementById("subjects-container");
+  container.innerHTML = "";
+  const uploadedSet = new Set(uploadedFiles);
+
+  subjects.forEach(sub => {
+    let subLive = 0;
+    for (let i = 1; i <= sub.count; i++) {
+      if (uploadedSet.has(`${sub.prefix}${i}.html`)) subLive++;
+    }
+
+    const isFeatured = subLive > 0;
+    const card = document.createElement("div");
+    card.className = isFeatured ? "card featured-card" : "card";
+    card.setAttribute("data-search", `${sub.name} ${sub.prefix} ${sub.count} tests`.toLowerCase());
+
+    const safeName = sub.name.replace(/'/g, "\\'");
+    card.innerHTML = `
+      <div>
+        <h3>${sub.name}</h3>
+        <span class="badge">${sub.count} Tests${subLive > 0 ? ` • ${subLive} Live` : ""}</span>
+      </div>
+      <button class="${isFeatured ? "btn-w" : "btn-p"}" onclick="openSubject('${safeName}', ${sub.count}, '${sub.prefix}')">Open Tests →</button>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function buildTestsView(name, totalTests, prefix) {
+  document.getElementById("selected-subject-title").innerText = `${name} (${totalTests} Tests)`;
+  document.getElementById("selected-subject-subtitle").innerText = "नीचे दिए गए टेस्ट में से किसी एक को चुनें:";
+
+  const testSearch = document.getElementById("test-search");
+  if (testSearch) testSearch.value = "";
+
+  const testsContainer = document.getElementById("tests-container");
+  testsContainer.innerHTML = "";
+  const uploadedSet = new Set(uploadedFiles);
+
+  for (let i = 1; i <= totalTests; i++) {
+    const fileName = `${prefix}${i}.html`;
+    const isUploaded = uploadedSet.has(fileName);
+    const safeName = name.replace(/'/g, "\\'");
+
+    const item = document.createElement("div");
+    item.className = "card";
+    item.setAttribute("data-search", `test ${i} ${fileName} ${isUploaded ? "live उपलब्ध" : "coming soon जल्द"}`.toLowerCase());
+
+    if (isUploaded) {
+      item.innerHTML = `
+        <div>
+          <h3>Test ${i}</h3>
+          <span class="live">● उपलब्ध (Live)</span>
+        </div>
+        <button class="btn-l" onclick="window.location.href='${fileName}'">Start Test →</button>
+      `;
+    } else {
+      item.innerHTML = `
+        <div>
+          <h3>Test ${i}</h3>
+          <span class="soon">जल्द आ रहा है (${fileName})</span>
+        </div>
+        <button class="btn-s" onclick="alert('${safeName} - Test ${i} अभी तैयार किया जा रहा है। जल्द ही उपलब्ध होगा!')">Coming Soon</button>
+      `;
+    }
+    testsContainer.appendChild(item);
+  }
+}
+
+function applyState(state) {
+  const safeState = state || { view: "v1" };
+  updatePill(safeState);
+
+  if (safeState.view === "v2" && safeState.prefix) {
+    buildTestsView(safeState.name, safeState.count, safeState.prefix);
+    renderView("v2");
+  } else {
+    const homeSearch = document.getElementById("home-search");
+    if (homeSearch) homeSearch.value = "";
+    filterSubjects();
+    renderView("v1");
+  }
+}
+
+function openSubject(name, totalTests, prefix) {
+  navigateTo({ view: "v2", name, count: totalTests, prefix });
+}
+
+function openQuickSubject(subjectName) {
+  const found = subjects.find(s => s.name === subjectName);
+  if (found) {
+    openSubject(found.name, found.count, found.prefix);
+  }
+}
+
+function filterSubjects() {
+  const q = (document.getElementById("home-search").value || "").trim().toLowerCase();
+  document.querySelectorAll("#subjects-container .card").forEach(card => {
+    const hay = card.getAttribute("data-search") || card.innerText.toLowerCase();
+    card.style.display = hay.includes(q) ? "" : "none";
+  });
+}
+
+function filterTests() {
+  const q = (document.getElementById("test-search").value || "").trim().toLowerCase();
+  document.querySelectorAll("#tests-container .card").forEach(item => {
+    const hay = item.getAttribute("data-search") || item.innerText.toLowerCase();
+    item.style.display = hay.includes(q) ? "" : "none";
+  });
+}
+
+// Initialize Portal & Restore State on Refresh
+updateStats();
+renderSubjects();
+try {
+  history.replaceState({ stack: navStack }, "", "#" + (navStack[navStack.length - 1]?.view || "v1"));
+} catch (e) {}
+applyState(navStack[navStack.length - 1]);
+</script>
 </body>
 </html>
