@@ -20,7 +20,6 @@
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
 body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 76px; }
 .container { max-width: 1120px; margin: 0 auto; padding: 0 14px; }
-
 /* Sticky Quick Action Bar */
 .sticky-bar {
   position: sticky;
@@ -60,7 +59,6 @@ body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bott
   border-radius: 20px;
   white-space: nowrap;
 }
-
 /* Hero Header */
 .hero {
   background: linear-gradient(135deg, #0b3960 0%, #0f4c81 50%, #1e88e5 100%);
@@ -86,7 +84,6 @@ body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bott
 }
 .stat-box strong { display: block; font-size: 1.25rem; color: #fde68a; }
 .stat-box span { font-size: 0.82rem; color: #f1f5f9; }
-
 /* Sections & Cards */
 .banner, .card-box {
   background: var(--card);
@@ -151,7 +148,6 @@ body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bott
 .featured-card .badge { background: #fef3c7; color: #92400e; }
 .live { color: var(--success); font-size: 0.8rem; font-weight: 700; display: block; margin-bottom: 8px; }
 .soon { color: var(--muted); font-size: 0.8rem; display: block; margin-bottom: 8px; word-break: break-all; }
-
 button {
   cursor: pointer;
   border: none;
@@ -185,7 +181,6 @@ button:active { transform: scale(0.98); }
   flex-wrap: wrap;
   margin-bottom: 14px;
 }
-
 /* Bottom Action Dock */
 .bottom-dock {
   position: fixed;
@@ -215,10 +210,8 @@ button:active { transform: scale(0.98); }
 }
 .dock-btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
 .dock-btn.warn { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
-
 .hidden { display: none !important; }
 footer { text-align: center; padding: 20px 10px; color: var(--muted); font-size: 0.85rem; }
-
 @media (max-width: 600px) {
   .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .card { padding: 12px; }
@@ -229,7 +222,6 @@ footer { text-align: center; padding: 20px 10px; color: var(--muted); font-size:
 </style>
 </head>
 <body>
-
 <!-- Always Visible Top Bar -->
 <div class="sticky-bar">
   <div class="container sticky-inner">
@@ -237,7 +229,7 @@ footer { text-align: center; padding: 20px 10px; color: var(--muted); font-size:
       <button class="q-btn" onclick="goBack()">← Back</button>
       <button class="q-btn" onclick="goHome()">🏠 Home</button>
       <button class="q-btn gold" onclick="openQuickSubject('GK GS')">⚡ GK GS</button>
-      <button class="q-btn" onclick="openQuickSubject('Current Affairs 2026')">📅 CA 2026</button>
+      <button class="q-btn" onclick="openQuickSubject('English Vocabulary')">📚 Vocab</button>
     </div>
     <span class="status-pill" id="current-route-pill">🏠 Home</span>
   </div>
@@ -250,7 +242,7 @@ footer { text-align: center; padding: 20px 10px; color: var(--muted); font-size:
     <p>Online Examination & Complete Test Series Portal</p>
     <div class="stats-row">
       <div class="stat-box">
-        <strong id="stat-subjects">15</strong>
+        <strong id="stat-subjects">16</strong>
         <span>कुल विषय (Subjects)</span>
       </div>
       <div class="stat-box">
@@ -275,14 +267,30 @@ footer { text-align: center; padding: 20px 10px; color: var(--muted); font-size:
     <div class="banner">
       <div>
         <h2>अपनी तैयारी जाँचें और अपनी प्रगति जानें</h2>
-        <p>नीचे दिए गए 15 विषयों में से किसी एक को चुनें या नाम से खोजें</p>
+        <p id="home-subtitle">नीचे दिए गए 16 विषयों में से किसी एक को चुनें या नाम से खोजें</p>
       </div>
-      <input type="text" id="home-search" class="search-input" placeholder="विषय खोजें (जैसे: Polity, GK GS)..." oninput="filterSubjects()">
+      <input type="text" id="home-search" class="search-input" placeholder="विषय खोजें (जैसे: Polity, English Vocabulary)..." oninput="filterSubjects()">
     </div>
     <div class="grid" id="subjects-container"></div>
   </section>
 
-  <!-- View 2: Tests of Selected Subject -->
+  <!-- View 2: Sub-Categories (e.g., English Vocabulary 7 Slabs) -->
+  <section id="v2-sub" class="hidden">
+    <div class="card-box">
+      <div class="section-toolbar">
+        <button class="btn-b" onclick="goBack()">← वापस जाएँ</button>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <input type="text" id="subcat-search" class="search-input" placeholder="कैटेगरी खोजें (जैसे: Idiom, Spelling)..." oninput="filterSubCategories()">
+          <button class="btn-b" style="background:#475569" onclick="goHome()">🏠 Home</button>
+        </div>
+      </div>
+      <h2 id="selected-parent-title" style="color:var(--primary)">English Vocabulary</h2>
+      <p id="selected-parent-subtitle" style="color:var(--muted);margin-top:4px">नीचे दी गई 7 कैटेगरी में से किसी एक को चुनें:</p>
+      <div class="grid" id="subcategories-container"></div>
+    </div>
+  </section>
+
+  <!-- View 3: Tests of Selected Subject / Sub-Category -->
   <section id="v2" class="hidden">
     <div class="card-box">
       <div class="section-toolbar">
@@ -305,7 +313,7 @@ footer { text-align: center; padding: 20px 10px; color: var(--muted); font-size:
     <button class="dock-btn" onclick="goBack()">← Back</button>
     <button class="dock-btn primary" onclick="goHome()">🏠 Home</button>
     <button class="dock-btn warn" onclick="openQuickSubject('GK GS')">⚡ GK GS</button>
-    <button class="dock-btn" onclick="openQuickSubject('Current Affairs 2026')">📅 CA 2026</button>
+    <button class="dock-btn" onclick="openQuickSubject('English Vocabulary')">📚 Vocab</button>
   </div>
 </div>
 
@@ -327,6 +335,19 @@ const subjects = [
   { name: "Static GK", count: 50, prefix: "staticgk" },
   { name: "Environment", count: 10, prefix: "environment" },
   { name: "English", count: 100, prefix: "english" },
+  {
+    name: "English Vocabulary",
+    isCategory: true,
+    subItems: [
+      { name: "Spelling Test", count: 25, prefix: "spelling" },
+      { name: "Word Antonym", count: 25, prefix: "antonym" },
+      { name: "Word Synonym", count: 25, prefix: "synonym" },
+      { name: "Idiom", count: 25, prefix: "idiom" },
+      { name: "Vocab Word Meaning", count: 25, prefix: "vocabmeaning" },
+      { name: "One Word Substitution", count: 25, prefix: "ows" },
+      { name: "Phrasal Verbs", count: 25, prefix: "phrasal" }
+    ]
+  },
   { name: "GK GS", count: 100, prefix: "gkgs" },
   { name: "Current Affairs 2026", count: 50, prefix: "ca2026" },
   { name: "Current Affairs 2027", count: 100, prefix: "ca2027" }
@@ -345,8 +366,7 @@ const uploadedFiles = [
   "staticgk6.html", "staticgk7.html", "staticgk8.html", "staticgk9.html", "staticgk10.html"
 ];
 
-const STORAGE_KEY = "nks_galaxy_nav_stack_v1";
-
+const STORAGE_KEY = "nks_galaxy_nav_stack_v2";
 function loadSavedStack() {
   try {
     const raw = sessionStorage.getItem(STORAGE_KEY) || localStorage.getItem(STORAGE_KEY);
@@ -359,7 +379,6 @@ function loadSavedStack() {
 }
 
 let navStack = loadSavedStack();
-
 function saveStack() {
   try {
     const serialized = JSON.stringify(navStack);
@@ -369,25 +388,41 @@ function saveStack() {
 }
 
 function updateStats() {
-  const totalTests = subjects.reduce((sum, s) => sum + s.count, 0);
   const uploadedSet = new Set(uploadedFiles);
+  let totalTests = 0;
   let liveCount = 0;
 
   subjects.forEach(s => {
-    for (let i = 1; i <= s.count; i++) {
-      if (uploadedSet.has(`${s.prefix}${i}.html`)) liveCount++;
+    if (s.isCategory && Array.isArray(s.subItems)) {
+      s.subItems.forEach(sub => {
+        totalTests += sub.count;
+        for (let i = 1; i <= sub.count; i++) {
+          if (uploadedSet.has(`${sub.prefix}${i}.html`)) liveCount++;
+        }
+      });
+    } else {
+      totalTests += s.count;
+      for (let i = 1; i <= s.count; i++) {
+        if (uploadedSet.has(`${s.prefix}${i}.html`)) liveCount++;
+      }
     }
   });
 
   document.getElementById("stat-subjects").textContent = subjects.length;
   document.getElementById("stat-total-tests").textContent = totalTests;
   document.getElementById("stat-live-tests").textContent = liveCount;
+  const homeSub = document.getElementById("home-subtitle");
+  if (homeSub) {
+    homeSub.textContent = `नीचे दिए गए ${subjects.length} विषयों में से किसी एक को चुनें या नाम से खोजें`;
+  }
 }
 
 function updatePill(state) {
   const pill = document.getElementById("current-route-pill");
   if (!pill) return;
-  if (state && state.view === "v2") {
+  if (state && state.view === "v2-sub") {
+    pill.textContent = `📚 ${state.name || "Categories"}`;
+  } else if (state && state.view === "v2") {
     pill.textContent = `📘 ${state.name || "Tests"}`;
   } else {
     pill.textContent = "🏠 Home";
@@ -396,6 +431,7 @@ function updatePill(state) {
 
 function renderView(viewId) {
   document.getElementById("v1").classList.add("hidden");
+  document.getElementById("v2-sub").classList.add("hidden");
   document.getElementById("v2").classList.add("hidden");
   document.getElementById(viewId).classList.remove("hidden");
   window.scrollTo({ top: 0, behavior: "instant" });
@@ -455,35 +491,89 @@ function renderSubjects() {
   const uploadedSet = new Set(uploadedFiles);
 
   subjects.forEach(sub => {
-    let subLive = 0;
-    for (let i = 1; i <= sub.count; i++) {
-      if (uploadedSet.has(`${sub.prefix}${i}.html`)) subLive++;
-    }
+    const safeName = sub.name.replace(/'/g, "\\'");
+    if (sub.isCategory && Array.isArray(sub.subItems)) {
+      let totalCatTests = 0;
+      let catLive = 0;
+      sub.subItems.forEach(item => {
+        totalCatTests += item.count;
+        for (let i = 1; i <= item.count; i++) {
+          if (uploadedSet.has(`${item.prefix}${i}.html`)) catLive++;
+        }
+      });
 
+      const card = document.createElement("div");
+      card.className = "card featured-card";
+      card.setAttribute("data-search", `${sub.name} vocabulary spelling antonym synonym idiom meaning one word phrasal ${totalCatTests} tests`.toLowerCase());
+      card.innerHTML = `
+        <div>
+          <h3>${sub.name}</h3>
+          <span class="badge">${sub.subItems.length} Categories • ${totalCatTests} Tests${catLive > 0 ? ` • ${catLive} Live` : ""}</span>
+        </div>
+        <button class="btn-w" onclick="openCategory('${safeName}')">Open Categories →</button>
+      `;
+      container.appendChild(card);
+    } else {
+      let subLive = 0;
+      for (let i = 1; i <= sub.count; i++) {
+        if (uploadedSet.has(`${sub.prefix}${i}.html`)) subLive++;
+      }
+      const isFeatured = subLive > 0;
+      const card = document.createElement("div");
+      card.className = isFeatured ? "card featured-card" : "card";
+      card.setAttribute("data-search", `${sub.name} ${sub.prefix} ${sub.count} tests`.toLowerCase());
+      card.innerHTML = `
+        <div>
+          <h3>${sub.name}</h3>
+          <span class="badge">${sub.count} Tests${subLive > 0 ? ` • ${subLive} Live` : ""}</span>
+        </div>
+        <button class="${isFeatured ? "btn-w" : "btn-p"}" onclick="openSubject('${safeName}', ${sub.count}, '${sub.prefix}')">Open Tests →</button>
+      `;
+      container.appendChild(card);
+    }
+  });
+}
+
+function buildSubCategoriesView(parentName) {
+  const parentObj = subjects.find(s => s.name === parentName && s.isCategory);
+  if (!parentObj) return;
+
+  document.getElementById("selected-parent-title").innerText = `${parentObj.name} (${parentObj.subItems.length} Categories)`;
+  document.getElementById("selected-parent-subtitle").innerText = `नीचे दिए गए ${parentObj.subItems.length} सेक्शन में से किसी एक को चुनें (प्रत्येक में 25 टेस्ट):`;
+
+  const subSearch = document.getElementById("subcat-search");
+  if (subSearch) subSearch.value = "";
+
+  const subContainer = document.getElementById("subcategories-container");
+  subContainer.innerHTML = "";
+  const uploadedSet = new Set(uploadedFiles);
+
+  parentObj.subItems.forEach(item => {
+    let subLive = 0;
+    for (let i = 1; i <= item.count; i++) {
+      if (uploadedSet.has(`${item.prefix}${i}.html`)) subLive++;
+    }
     const isFeatured = subLive > 0;
+    const safeName = item.name.replace(/'/g, "\\'");
     const card = document.createElement("div");
     card.className = isFeatured ? "card featured-card" : "card";
-    card.setAttribute("data-search", `${sub.name} ${sub.prefix} ${sub.count} tests`.toLowerCase());
-
-    const safeName = sub.name.replace(/'/g, "\\'");
+    card.setAttribute("data-search", `${item.name} ${item.prefix} ${item.count} tests`.toLowerCase());
     card.innerHTML = `
       <div>
-        <h3>${sub.name}</h3>
-        <span class="badge">${sub.count} Tests${subLive > 0 ? ` • ${subLive} Live` : ""}</span>
+        <h3>${item.name}</h3>
+        <span class="badge">${item.count} Tests${subLive > 0 ? ` • ${subLive} Live` : ""}</span>
       </div>
-      <button class="${isFeatured ? "btn-w" : "btn-p"}" onclick="openSubject('${safeName}', ${sub.count}, '${sub.prefix}')">Open Tests →</button>
+      <button class="${isFeatured ? "btn-w" : "btn-p"}" onclick="openSubject('${safeName}', ${item.count}, '${item.prefix}')">Open Tests →</button>
     `;
-    container.appendChild(card);
+    subContainer.appendChild(card);
   });
 }
 
 function buildTestsView(name, totalTests, prefix) {
   document.getElementById("selected-subject-title").innerText = `${name} (${totalTests} Tests)`;
   document.getElementById("selected-subject-subtitle").innerText = "नीचे दिए गए टेस्ट में से किसी एक को चुनें:";
-
   const testSearch = document.getElementById("test-search");
   if (testSearch) testSearch.value = "";
-
   const testsContainer = document.getElementById("tests-container");
   testsContainer.innerHTML = "";
   const uploadedSet = new Set(uploadedFiles);
@@ -492,11 +582,9 @@ function buildTestsView(name, totalTests, prefix) {
     const fileName = `${prefix}${i}.html`;
     const isUploaded = uploadedSet.has(fileName);
     const safeName = name.replace(/'/g, "\\'");
-
     const item = document.createElement("div");
     item.className = "card";
     item.setAttribute("data-search", `test ${i} ${fileName} ${isUploaded ? "live उपलब्ध" : "coming soon जल्द"}`.toLowerCase());
-
     if (isUploaded) {
       item.innerHTML = `
         <div>
@@ -521,8 +609,10 @@ function buildTestsView(name, totalTests, prefix) {
 function applyState(state) {
   const safeState = state || { view: "v1" };
   updatePill(safeState);
-
-  if (safeState.view === "v2" && safeState.prefix) {
+  if (safeState.view === "v2-sub" && safeState.name) {
+    buildSubCategoriesView(safeState.name);
+    renderView("v2-sub");
+  } else if (safeState.view === "v2" && safeState.prefix) {
     buildTestsView(safeState.name, safeState.count, safeState.prefix);
     renderView("v2");
   } else {
@@ -533,6 +623,10 @@ function applyState(state) {
   }
 }
 
+function openCategory(name) {
+  navigateTo({ view: "v2-sub", name });
+}
+
 function openSubject(name, totalTests, prefix) {
   navigateTo({ view: "v2", name, count: totalTests, prefix });
 }
@@ -540,13 +634,25 @@ function openSubject(name, totalTests, prefix) {
 function openQuickSubject(subjectName) {
   const found = subjects.find(s => s.name === subjectName);
   if (found) {
-    openSubject(found.name, found.count, found.prefix);
+    if (found.isCategory) {
+      openCategory(found.name);
+    } else {
+      openSubject(found.name, found.count, found.prefix);
+    }
   }
 }
 
 function filterSubjects() {
   const q = (document.getElementById("home-search").value || "").trim().toLowerCase();
   document.querySelectorAll("#subjects-container .card").forEach(card => {
+    const hay = card.getAttribute("data-search") || card.innerText.toLowerCase();
+    card.style.display = hay.includes(q) ? "" : "none";
+  });
+}
+
+function filterSubCategories() {
+  const q = (document.getElementById("subcat-search").value || "").trim().toLowerCase();
+  document.querySelectorAll("#subcategories-container .card").forEach(card => {
     const hay = card.getAttribute("data-search") || card.innerText.toLowerCase();
     card.style.display = hay.includes(q) ? "" : "none";
   });
