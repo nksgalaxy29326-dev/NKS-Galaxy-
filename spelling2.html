@@ -1,0 +1,2306 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NKS Galaxy - SSC Spelling Error Test Part 2 (50 MCQs: 51-100)</title>
+    <style>
+        :root {
+            --primary: #1a237e;
+            --secondary: #3949ab;
+            --accent: #ff6f00;
+            --success: #2e7d32;
+            --danger: #c62828;
+            --warning: #ef6c00;
+            --light: #f0f4f8;
+            --dark: #212121;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        /* Sticky Header */
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: linear-gradient(135deg, #0d47a1, #1a237e);
+            color: white;
+            padding: 8px 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .header-left {
+            font-size: 0.8rem;
+            background: rgba(255,255,255,0.15);
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            line-height: 1.3;
+            flex-shrink: 0;
+        }
+        .header-center {
+            text-align: center;
+            flex-grow: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .coaching-ticker-visual {
+            width: 100%;
+            max-width: 280px;
+            overflow: hidden;
+            white-space: nowrap;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1.5px solid rgba(255, 235, 59, 0.75);
+            border-radius: 999px;
+            padding: 3px 10px;
+            margin-bottom: 3px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        .coaching-slide-track {
+            display: inline-block;
+            padding-left: 100%;
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: #ffeb3b;
+            text-shadow: 0 0 8px rgba(255, 235, 59, 0.45), 1px 2px 4px rgba(0,0,0,0.6);
+            line-height: 1.25;
+            animation: slideTextLeft 9s linear infinite;
+            will-change: transform;
+        }
+        @keyframes slideTextLeft {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-100%); }
+        }
+        .sub-title {
+            font-size: 0.82rem;
+            color: #e3f2fd;
+            font-weight: 600;
+            margin-top: 1px;
+        }
+        .timer-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #00000080;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-top: 4px;
+            border: 2px solid #4fc3f7;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+        .timer-danger {
+            background: #b71c1c !important;
+            border-color: #ffeb3b !important;
+            color: #ffffff !important;
+            animation: blinker 0.6s linear infinite;
+        }
+        @keyframes blinker {
+            50% { opacity: 0.2; transform: scale(1.06); }
+        }
+        .header-right {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            max-width: 92px;
+            flex-shrink: 0;
+        }
+        .babasaheb-frame {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            border: 3px solid #ffeb3b;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+            flex-shrink: 0;
+        }
+        .babasaheb-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .quote-ticker-visual {
+            width: 88px;
+            overflow: hidden;
+            white-space: nowrap;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 235, 59, 0.65);
+            border-radius: 999px;
+            padding: 1px 4px;
+        }
+        .quote-slide-track {
+            display: inline-block;
+            padding-left: 100%;
+            font-size: 0.56rem;
+            font-weight: 700;
+            color: #ffeb3b;
+            line-height: 1.25;
+            animation: slideTextLeft 11s linear infinite;
+        }
+        /* Progress Bar */
+        .progress-wrapper {
+            width: 100%;
+            background: #cfd8dc;
+            height: 6px;
+        }
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #00c853, #64dd17);
+            transition: width 0.3s ease;
+        }
+        /* Start Screen Overlay */
+        #start-screen {
+            position: fixed;
+            inset: 0;
+            background: rgba(13, 71, 161, 0.96);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 12px;
+            overflow-y: auto;
+        }
+        .start-card {
+            background: white;
+            color: var(--dark);
+            padding: 20px 22px;
+            border-radius: 16px;
+            max-width: 620px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            border-top: 6px solid #ff6f00;
+            margin: auto;
+        }
+        .start-coaching-badge {
+            display: inline-block;
+            background: #1a237e;
+            color: #ffeb3b;
+            padding: 5px 16px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 1.05rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        .start-card h2 {
+            color: var(--primary);
+            margin-bottom: 6px;
+            font-size: 1.16rem;
+        }
+        .best-record-banner {
+            background: #fff8e1;
+            border: 1px solid #ffd54f;
+            color: #e65100;
+            padding: 7px 12px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            margin: 8px 0;
+        }
+        /* Read Rules Button & Modal */
+        .btn-read-rules {
+            width: 100%;
+            background: linear-gradient(135deg, #1565c0, #283593);
+            color: #ffeb3b;
+            border: 2px solid #90caf9;
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            cursor: pointer;
+            margin: 8px 0;
+            box-shadow: 0 3px 10px rgba(21, 101, 192, 0.28);
+            transition: transform 0.15s, background 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-read-rules:hover {
+            transform: translateY(-1px);
+            background: linear-gradient(135deg, #0d47a1, #1a237e);
+        }
+        #rules-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 25, 65, 0.92);
+            z-index: 2500;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 12px;
+            overflow-y: auto;
+        }
+        .rules-modal-card {
+            background: #ffffff;
+            color: var(--dark);
+            max-width: 720px;
+            width: 100%;
+            max-height: 90vh;
+            border-radius: 16px;
+            border-top: 6px solid #ff6f00;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.45);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .rules-modal-header {
+            background: linear-gradient(135deg, #0d47a1, #1a237e);
+            color: white;
+            padding: 14px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .rules-modal-header h3 {
+            font-size: 1.04rem;
+            color: #ffeb3b;
+        }
+        .btn-close-rules {
+            background: #c62828;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+        .rules-modal-body {
+            padding: 16px 18px;
+            overflow-y: auto;
+            text-align: left;
+            line-height: 1.55;
+            font-size: 0.9rem;
+        }
+        .golden-banner {
+            background: #fff8e1;
+            border: 2px solid #ffb300;
+            border-left: 6px solid #ff6f00;
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+        }
+        .golden-banner h4 {
+            color: #e65100;
+            margin-bottom: 6px;
+            font-size: 1rem;
+        }
+        .golden-banner ul {
+            margin-left: 18px;
+            color: #212121;
+            font-weight: 600;
+        }
+        .rule-section {
+            border: 1px solid #d1d9ff;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+        .rule-section-title {
+            background: #e8eaf6;
+            color: #1a237e;
+            font-weight: 800;
+            padding: 8px 12px;
+            font-size: 0.96rem;
+            border-bottom: 1px solid #c5cae9;
+        }
+        .rule-item {
+            padding: 9px 12px;
+            border-bottom: 1px dashed #e0e0e0;
+            background: #fafafa;
+        }
+        .rule-item:last-child {
+            border-bottom: none;
+        }
+        .rule-item strong {
+            color: #0d47a1;
+        }
+        .rule-formula {
+            display: inline-block;
+            background: #e3f2fd;
+            color: #0d47a1;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.84rem;
+            margin: 3px 0;
+        }
+        .rule-example {
+            color: #2e7d32;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-top: 2px;
+        }
+        .rules-modal-footer {
+            padding: 12px 18px;
+            background: #f5f7fa;
+            border-top: 1px solid #e0e0e0;
+            text-align: center;
+        }
+        /* Custom Test Setup Box */
+        .setup-box {
+            background: #f5f7ff;
+            border: 2px solid #c5cae9;
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin: 10px 0;
+            text-align: left;
+        }
+        .setup-title {
+            font-weight: 800;
+            color: #1a237e;
+            font-size: 0.92rem;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .setup-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        @media (max-width: 480px) {
+            .setup-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .setup-field label {
+            display: block;
+            font-size: 0.83rem;
+            font-weight: 700;
+            color: #283593;
+            margin-bottom: 4px;
+        }
+        .setup-select {
+            width: 100%;
+            padding: 9px 10px;
+            border-radius: 8px;
+            border: 2px solid #7986cb;
+            background: white;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #1a237e;
+            cursor: pointer;
+            outline: none;
+        }
+        .setup-select:focus {
+            border-color: #ff6f00;
+        }
+        .start-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            margin-top: 12px;
+        }
+        .btn-quick-10 {
+            background: linear-gradient(135deg, #2e7d32, #43a047);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 1.01rem;
+            font-weight: 800;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(46, 125, 50, 0.35);
+            transition: transform 0.15s;
+        }
+        .btn-quick-10:hover {
+            transform: translateY(-1px);
+        }
+        .btn-start {
+            background: linear-gradient(135deg, #ff6f00, #ff8f00);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1.01rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 111, 0, 0.4);
+            transition: transform 0.15s;
+        }
+        .btn-start:hover {
+            transform: translateY(-1px);
+        }
+        .start-card ul.info-list {
+            text-align: left;
+            margin: 8px 0 4px 18px;
+            line-height: 1.5;
+            font-size: 0.84rem;
+            color: #333;
+        }
+        /* Main Container */
+        .container {
+            max-width: 800px;
+            width: 100%;
+            margin: 15px auto;
+            padding: 0 12px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+        .question-palette {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            justify-content: center;
+            max-height: 125px;
+            overflow-y: auto;
+        }
+        .palette-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            border: 1px solid #bbb;
+            background: #f5f5f5;
+            font-weight: bold;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+        .palette-btn.active { border: 2px solid #000; transform: scale(1.1); }
+        .palette-btn.p-correct { background: #2e7d32; color: white; border-color: #2e7d32; }
+        .palette-btn.p-wrong { background: #c62828; color: white; border-color: #c62828; }
+        .palette-btn.p-pending { background: #ffb300; color: black; border-color: #ff8f00; }
+        .palette-btn.p-review { outline: 2px solid #7b1fa2; box-shadow: 0 0 0 2px #e1bee7; }
+        .question-card {
+            background: white;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-top: 6px solid var(--primary);
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+        .q-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .q-header-left {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .q-header-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .q-number-tag {
+            background: var(--primary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.88rem;
+            font-weight: bold;
+        }
+        .q-type-tag {
+            background: #e3f2fd;
+            color: #0d47a1;
+            border: 1px solid #90caf9;
+            padding: 3px 10px;
+            border-radius: 14px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+        .q-status {
+            font-size: 0.85rem;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: bold;
+            background: #e8eaf6;
+            color: var(--primary);
+        }
+        .btn-review {
+            font-size: 0.82rem;
+            padding: 5px 10px;
+            border-radius: 12px;
+            border: 1.5px solid #7b1fa2;
+            background: #f3e5f5;
+            color: #4a148c;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-review.marked {
+            background: #7b1fa2;
+            color: white;
+        }
+        .q-title-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .q-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #111;
+            line-height: 1.45;
+        }
+        .btn-q-speak {
+            background: #e8eaf6;
+            color: var(--primary);
+            border: 2px solid var(--secondary);
+            border-radius: 20px;
+            padding: 6px 12px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: 0.15s;
+        }
+        .btn-q-speak:hover {
+            background: var(--primary);
+            color: white;
+        }
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        @media (min-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        .option-btn {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            padding: 12px 14px;
+            text-align: left;
+            font-size: 1.02rem;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+        .option-btn:hover:not(:disabled) {
+            background: #e3f2fd;
+            border-color: #2196f3;
+        }
+        .option-btn:disabled {
+            cursor: not-allowed;
+        }
+        .opt-label {
+            background: var(--primary);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        .suspense-slot {
+            margin-top: 14px;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+        }
+        .suspense-box {
+            width: 100%;
+            min-height: 54px;
+            padding: 11px 14px;
+            border-radius: 8px;
+            background: #fff3e0;
+            border: 2px dashed #ff9800;
+            text-align: left;
+            font-weight: 600;
+            color: #e65100;
+            font-size: 0.94rem;
+            line-height: 1.5;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+        }
+        .suspense-box.pending-center {
+            text-align: center;
+            align-items: center;
+            font-weight: bold;
+        }
+        .explanation-highlight {
+            background: rgba(255, 255, 255, 0.78);
+            padding: 6px 10px;
+            border-radius: 6px;
+            color: #1a237e;
+            font-weight: 600;
+            border-left: 3px solid #1a237e;
+        }
+        .suspense-placeholder {
+            width: 100%;
+            min-height: 54px;
+            visibility: hidden;
+        }
+        .opt-selected-pending {
+            background: #fff8e1 !important;
+            border-color: #ffb300 !important;
+        }
+        .opt-correct {
+            background: #e8f5e9 !important;
+            border-color: #2e7d32 !important;
+            color: #1b5e20 !important;
+            font-weight: bold;
+        }
+        .opt-correct .opt-label { background: #2e7d32 !important; }
+        .opt-wrong {
+            background: #ffebee !important;
+            border-color: #c62828 !important;
+            color: #b71c1c !important;
+            text-decoration: line-through;
+        }
+        .opt-wrong .opt-label { background: #c62828 !important; }
+        .nav-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid #eee;
+            flex-shrink: 0;
+            width: 100%;
+        }
+        .nav-btn {
+            flex: 1 1 0;
+            min-width: 0;
+            padding: 11px 10px;
+            font-size: 0.94rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .btn-back {
+            background: #546e7a;
+            color: white;
+        }
+        .btn-back:disabled {
+            background: #cfd8dc;
+            color: #90a4ae;
+            cursor: not-allowed;
+        }
+        .btn-next {
+            background: var(--primary);
+            color: white;
+        }
+        .btn-submit {
+            background: var(--success);
+            color: white;
+        }
+        @media (max-width: 480px) {
+            .sticky-header { padding: 6px 8px; gap: 5px; }
+            .header-left { font-size: 0.7rem; padding: 4px 6px; }
+            .coaching-ticker-visual { max-width: 165px; padding: 2px 6px; }
+            .coaching-slide-track { font-size: 0.9rem; letter-spacing: 0.4px; }
+            .sub-title { font-size: 0.66rem; }
+            .timer-container { font-size: 0.9rem; padding: 3px 9px; }
+            .babasaheb-frame { width: 42px; height: 42px; }
+            .quote-ticker-visual { width: 70px; }
+            .question-card { padding: 14px 12px; }
+            .q-title { font-size: 1.03rem; }
+            .btn-q-speak { padding: 5px 9px; font-size: 0.78rem; }
+            .nav-controls { gap: 6px; }
+            .nav-btn { padding: 10px 6px; font-size: 0.78rem; gap: 3px; }
+        }
+        /* Full-Screen Result & Answer Key View */
+        #result-modal {
+            position: fixed;
+            inset: 0;
+            background: var(--light);
+            z-index: 3000;
+            display: none;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+        .result-top-bar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: linear-gradient(135deg, #0d47a1, #1a237e);
+            color: white;
+            padding: 10px 14px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+        }
+        .result-top-inner {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .main-view-tabs {
+            display: flex;
+            gap: 8px;
+            flex-grow: 1;
+            justify-content: center;
+        }
+        .main-tab-btn {
+            flex: 1;
+            max-width: 240px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 2px solid rgba(255,255,255,0.35);
+            background: rgba(255,255,255,0.12);
+            color: white;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .main-tab-btn.active {
+            background: #ffeb3b;
+            color: #1a237e;
+            border-color: #ffeb3b;
+        }
+        .btn-retry-small {
+            background: #ff6f00;
+            color: white;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        .btn-home-small {
+            background: #00897b;
+            color: white;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        .result-page-body {
+            max-width: 800px;
+            width: 100%;
+            margin: 14px auto 30px;
+            padding: 0 12px;
+            flex-grow: 1;
+        }
+        .score-panel {
+            background: white;
+            padding: 24px 18px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            border-top: 6px solid #1a237e;
+        }
+        .score-summary-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            margin: 16px 0;
+        }
+        .score-circle {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1a237e, #3949ab);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border: 5px solid #ffeb3b;
+        }
+        .score-circle.percent-circle {
+            background: linear-gradient(135deg, #00695c, #00897b);
+            border-color: #a7ffeb;
+        }
+        .score-circle.accuracy-circle {
+            background: linear-gradient(135deg, #4a148c, #7b1fa2);
+            border-color: #ea80fc;
+        }
+        .score-circle span { font-size: 0.76rem; font-weight: normal; margin-top: 2px; }
+        .result-details {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: #f5f7fa;
+            padding: 12px;
+            border-radius: 10px;
+            margin: 14px 0;
+            font-weight: bold;
+            font-size: 0.98rem;
+        }
+        .best-score-box {
+            background: #e8f5e9;
+            border: 1.5px solid #81c784;
+            color: #1b5e20;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            margin-bottom: 16px;
+        }
+        .result-btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+        .answer-key-panel {
+            display: none;
+            background: white;
+            padding: 16px 14px;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            border-top: 6px solid #2e7d32;
+        }
+        .ak-header-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        .filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 7px;
+            margin-bottom: 14px;
+        }
+        .filter-btn {
+            padding: 8px 12px;
+            border-radius: 20px;
+            border: 2px solid #cfd8dc;
+            background: #ffffff;
+            font-weight: 700;
+            font-size: 0.84rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .filter-btn.active-all { background: #1a237e; color: white; border-color: #1a237e; }
+        .filter-btn.active-correct { background: #2e7d32; color: white; border-color: #2e7d32; }
+        .filter-btn.active-wrong { background: #c62828; color: white; border-color: #c62828; }
+        .filter-btn.active-skipped { background: #ef6c00; color: white; border-color: #ef6c00; }
+        .filter-btn.active-weak { background: #4a148c; color: white; border-color: #4a148c; }
+        .ak-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .ak-item {
+            background: #fafafa;
+            border: 1px solid #e0e0e0;
+            border-left: 6px solid #757575;
+            border-radius: 10px;
+            padding: 12px 14px;
+        }
+        .ak-item.ak-correct { border-left-color: #2e7d32; background: #f1f8e9; }
+        .ak-item.ak-wrong { border-left-color: #c62828; background: #ffebee; }
+        .ak-item.ak-skipped { border-left-color: #ef6c00; background: #fff3e0; }
+        .ak-q-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        .ak-q-text {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #111;
+        }
+        .ak-badge {
+            font-size: 0.76rem;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 12px;
+            white-space: nowrap;
+        }
+        .badge-correct { background: #2e7d32; color: white; }
+        .badge-wrong { background: #c62828; color: white; }
+        .badge-skipped { background: #ef6c00; color: white; }
+        .ak-ans-row {
+            font-size: 0.92rem;
+            line-height: 1.55;
+            color: #333;
+        }
+        .ak-note-text {
+            margin-top: 6px;
+            padding: 7px 10px;
+            background: #e3f2fd;
+            border-left: 4px solid #0d47a1;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            color: #0d47a1;
+            font-weight: 600;
+        }
+        .ak-actions-row {
+            margin-top: 9px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .btn-mini-speak {
+            background: #ffffff;
+            border: 1.5px solid #90a4ae;
+            color: #1a237e;
+            border-radius: 16px;
+            padding: 4px 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .btn-mini-speak.q-speak-ak:hover {
+            background: #1a237e;
+            color: #ffffff;
+            border-color: #1a237e;
+        }
+        .btn-mini-speak.correct-ans-ak {
+            border-color: #81c784;
+            color: #1b5e20;
+        }
+        .btn-mini-speak.correct-ans-ak:hover {
+            background: #2e7d32;
+            color: #ffffff;
+            border-color: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+    <!-- Spelling Golden Rules Reader Modal -->
+    <div id="rules-modal">
+        <div class="rules-modal-card">
+            <div class="rules-modal-header">
+                <h3>📖 SSC Spelling Error (51–100) - मुख्य नियम व ट्रिक्स</h3>
+                <button type="button" class="btn-close-rules" onclick="closeRulesModal()">✖ बंद करें</button>
+            </div>
+            <div class="rules-modal-body">
+                <div class="golden-banner">
+                    <h4>🏆 'ie' / 'ei' और Silent Letters याद रखने के Golden Rules</h4>
+                    <ul>
+                        <li><strong>नियम 1 ('I' before 'E', except after 'C'):</strong> सामान्यतः <code>i</code> पहले और <code>e</code> बाद में आता है (जैसे: <code>Believe, Relieve, Achieve, Grievance, Hygiene</code>), लेकिन <code>C</code> के ठीक बाद <code>ei</code> आता है (जैसे: <code>Receive, Deceive, Perceive, Conceive, Receipt, Ceiling</code>)।</li>
+                        <li><strong>नियम 2 ('ei' के प्रमुख अपवाद — 'A' जैसी ध्वनि या विशेष शब्द):</strong> <code>Leisure, Foreign, Sovereign, Height, Weight, Weird, Counterfeit, Forfeit, Surveillance</code> में <code>C</code> न होने पर भी <code>ei</code> लगता है।</li>
+                        <li><strong>नियम 3 (Mischievous सावधानी):</strong> <code>Mischievous</code> में अंत में <code>-vous</code> होता है, <code>-vious</code> (चार अक्षर) नहीं!</li>
+                        <li><strong>नियम 4 (Silent Letters — मूक अक्षर):</strong>
+                            <br>• <strong>'P' Silent:</strong> <code>Pneumonia, Psychology, Pseudonym, Symptom</code>
+                            <br>• <strong>French मूल के शब्द:</strong> <code>Rendezvous, Bouquet, Etiquette, Cigarette, Silhouette, Chauffeur, Entrepreneur, Connoisseur, Camouflage, Bourgeoisie</code>
+                            <br>• <strong>अन्य मूक अक्षर:</strong> <code>Colonel</code> (उच्चारण: कनल), <code>Debris</code> ('s' silent), <code>Rhetoric</code> ('h' silent), <code>Mortgage</code> ('t' silent)
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- भाग 1 -->
+                <div class="rule-section">
+                    <div class="rule-section-title">भाग 1: 'C' के बाद 'ei' और सामान्य 'ie' वाले शब्द (शब्द 51 से 63)</div>
+                    <div class="rule-item">
+                        <strong>1. 'C' के बाद 'ei' वाले शब्द:</strong><br>
+                        <span class="rule-formula">Receive, Deceive, Perceive, Conceive, Receipt, Deceit, Ceiling</span>
+                        <div class="rule-example">ट्रिक: C के बाद हमेशा E पहले आता है (C-E-I)। Receipt में 'p' मूक (silent) रहता है।</div>
+                    </div>
+                    <div class="rule-item">
+                        <strong>2. सामान्य 'ie' वाले शब्द:</strong><br>
+                        <span class="rule-formula">Believe, Relieve, Achieve, Grievance, Mischievous, Hygiene</span>
+                        <div class="rule-example">ट्रिक: B-e-l-i-e-v-e (इसमें 'lie' छिपा है)। Mischievous में 'i' के बाद सीधे 'v-o-u-s' आता है।</div>
+                    </div>
+                </div>
+
+                <!-- भाग 2 -->
+                <div class="rule-section">
+                    <div class="rule-section-title">भाग 2: 'ei' अपवाद और 'ci/ti' के साथ 'ie' वाले शब्द (शब्द 64 से 80)</div>
+                    <div class="rule-item">
+                        <strong>3. विशेष 'ei' अपवाद शब्द:</strong><br>
+                        <span class="rule-formula">Leisure, Foreign, Sovereign, Height, Weight, Weird, Counterfeit, Forfeit, Surveillance</span>
+                        <div class="rule-example">ट्रिक: Foreign और Sovereign दोनों के अंत में 'e-i-g-n' आता है। Surveillance में 'ei' और 'll' दोनों हैं।</div>
+                    </div>
+                    <div class="rule-item">
+                        <strong>4. Conscience & '-cient' समूह ('ie'):</strong><br>
+                        <span class="rule-formula">Conscience, Conscientious, Efficient, Sufficient, Ancient, Pierce, Fierce, Siege</span>
+                        <div class="rule-example">ट्रिक: Science की स्पेलिंग याद रखें — उसी से Conscience और Conscientious बनते हैं।</div>
+                    </div>
+                </div>
+
+                <!-- भाग 3 -->
+                <div class="rule-section">
+                    <div class="rule-section-title">भाग 3: मूक अक्षर वाले कठिन शब्द (Silent Letters — शब्द 81 से 100)</div>
+                    <div class="rule-item">
+                        <strong>5. सैन्य पद व French शब्द:</strong><br>
+                        <span class="rule-formula">Lieutenant (Lieu-ten-ant), Colonel, Rendezvous, Bouquet, Etiquette, Silhouette</span>
+                        <div class="rule-example">ट्रिक: Lieutenant को तीन हिस्सों में तोड़ें — Lieu + ten + ant।</div>
+                    </div>
+                    <div class="rule-item">
+                        <strong>6. '-eur' व बिना स्वर (Vowel) वाले शब्द:</strong><br>
+                        <span class="rule-formula">Chauffeur, Entrepreneur, Connoisseur, Camouflage, Bourgeoisie, Rhythm, Mortgage</span>
+                        <div class="rule-example">ट्रिक: Rhythm में A, E, I, O, U में से कोई भी स्वर नहीं है, केवल दो 'y' हैं।</div>
+                    </div>
+                </div>
+            </div>
+            <div class="rules-modal-footer">
+                <button type="button" class="btn-start" onclick="closeRulesModal()">✅ नियम पढ़ लिए, अब टेस्ट शुरू करें</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Start Screen -->
+    <div id="start-screen">
+        <div class="start-card">
+            <div class="start-coaching-badge">🌌 NKS Galaxy</div>
+            <h2>📘 SSC Spelling Error Test — भाग 2 (शब्द 51 से 100 — 50 MCQs)</h2>
+            <p style="font-size: 0.9rem; color: #333;"><strong>'ie' vs 'ei' नियम एवं Silent Letters (मूक अक्षर)</strong> का संपूर्ण अभ्यास सेट</p>
+
+            <!-- Button to read spelling rules before test -->
+            <button type="button" class="btn-read-rules" onclick="openRulesModal()">
+                📖 टेस्ट शुरू करने से पहले Spelling के मुख्य नियम व ट्रिक्स पढ़ें
+            </button>
+
+            <div id="start-best-record" class="best-record-banner" style="display: none;"></div>
+
+            <!-- Custom Question & Time Selector -->
+            <div class="setup-box">
+                <div class="setup-title">⚙️ प्रश्न संख्या और समय चुनें (यदि न चुनें तो 10 प्रश्न / 2 मिनट शुरू होगा)</div>
+                <div class="setup-grid">
+                    <div class="setup-field">
+                        <label for="q-count-select">📝 प्रश्नों की संख्या (10 से 50):</label>
+                        <select id="q-count-select" class="setup-select" onchange="syncRecommendedTime()">
+                            <option value="10" selected>10 प्रश्न (Default)</option>
+                            <option value="20">20 प्रश्न</option>
+                            <option value="30">30 प्रश्न</option>
+                            <option value="40">40 प्रश्न</option>
+                            <option value="50">50 प्रश्न (सभी 50 शब्द)</option>
+                        </select>
+                    </div>
+                    <div class="setup-field">
+                        <label for="time-select">⏱️ समय चुनें (2 से 10 मिनट):</label>
+                        <select id="time-select" class="setup-select">
+                            <option value="2" selected>2 मिनट (02:00 - Default)</option>
+                            <option value="4">4 मिनट (04:00)</option>
+                            <option value="6">6 मिनट (06:00)</option>
+                            <option value="8">8 मिनट (08:00)</option>
+                            <option value="10">10 मिनट (10:00)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="start-actions">
+                    <button class="btn-start" onclick="startCustomTest()">🚀 टेस्ट शुरू करें (Start Test)</button>
+                    <button class="btn-quick-10" onclick="startDefault10Test()">⚡ Direct Default Test: 10 Random प्रश्न (2 मिनट)</button>
+                </div>
+            </div>
+
+            <ul class="info-list">
+                <li>चुने गए प्रश्न PDF के <strong>शब्द 51 से 100</strong> में से <strong>Random</strong> आएंगे और नंबरिंग हमेशा <strong>1 से शुरू</strong> होगी।</li>
+                <li>हर प्रश्न के तुरंत बाद <strong>सही वर्तनी, हिंदी अर्थ व अक्षर-ट्रिक (Explanation)</strong> तथा <strong>🔊 उच्चारण सुनें</strong> बटन उपलब्ध है।</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Sticky Header -->
+    <header class="sticky-header">
+        <div class="header-left" id="real-time-clock">
+            Loading...
+        </div>
+        <div class="header-center">
+            <div class="coaching-ticker-visual" title="NKS Galaxy">
+                <div class="coaching-slide-track">NKS Galaxy</div>
+            </div>
+            <div class="sub-title" id="header-sub-title">Spelling Test 51-100 (10 MCQs)</div>
+            <div class="timer-container" id="main-timer-box">
+                ⏱️ <span id="main-timer">02:00</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="babasaheb-frame" title="डॉ. भीमराव अंबेडकर">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Dr._Bhimrao_Ambedkar.jpg"
+                     alt="Babasaheb"
+                     onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%231a237e%22/><text x=%2250%22 y=%2255%22 font-size=%2216%22 fill=%22%23ffeb3b%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-weight=%22bold%22>जय भीम</text></svg>'">
+            </div>
+            <div class="quote-ticker-visual" title="शिक्षा वह शेरनी का दूध है, जो जितना पिएगा, वह उतना ही दहाड़ेगा">
+                <div class="quote-slide-track">शिक्षा वह शेरनी का दूध है, जो जितना पिएगा, वह उतना ही दहाड़ेगा</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="progress-wrapper">
+        <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <div class="stats-bar">
+            <span>📝 हल: <span id="attempted-count">0</span>/<span id="total-q-display">10</span></span>
+            <span style="color: var(--success);">✅ सही: <span id="correct-count">0</span></span>
+            <span style="color: var(--danger);">❌ गलत: <span id="wrong-count">0</span></span>
+        </div>
+        <div class="question-palette" id="question-palette"></div>
+        <div class="question-card" id="single-question-box"></div>
+    </div>
+
+    <!-- Full-Screen Result & Answer Key Modal -->
+    <div id="result-modal">
+        <div class="result-top-bar">
+            <div class="result-top-inner">
+                <div class="main-view-tabs">
+                    <button id="tab-btn-score" class="main-tab-btn active" onclick="switchResultView('score')">📊 Score & %</button>
+                    <button id="tab-btn-key" class="main-tab-btn" onclick="switchResultView('key')">📑 Answer Key & व्याख्या</button>
+                </div>
+                <button class="btn-retry-small" onclick="restartSameSettings()">🔄 फिर से दें</button>
+                <button class="btn-home-small" onclick="openSetupScreen()">⚙️ सेटिंग / नियम</button>
+            </div>
+        </div>
+        <div class="result-page-body">
+            <div id="score-panel" class="score-panel">
+                <div class="start-coaching-badge" style="font-size: 0.95rem;">🌌 NKS Galaxy</div>
+                <h2 id="result-heading" style="color: var(--primary); margin-top: 6px;">🎉 टेस्ट पूरा हुआ!</h2>
+                <div class="score-summary-grid">
+                    <div class="score-circle">
+                        <div id="final-score">0/10</div>
+                        <span>अंक (Score)</span>
+                    </div>
+                    <div class="score-circle percent-circle">
+                        <div id="final-percentage">0%</div>
+                        <span>प्रतिशत (%)</span>
+                    </div>
+                    <div class="score-circle accuracy-circle">
+                        <div id="final-accuracy">0%</div>
+                        <span>सटीकता (Accuracy)</span>
+                    </div>
+                </div>
+                <div class="result-details">
+                    <span style="color: #1a237e;">📋 कुल: <span id="res-total">10</span></span>
+                    <span style="color: var(--success);">✅ सही: <span id="res-correct">0</span></span>
+                    <span style="color: var(--danger);">❌ गलत: <span id="res-wrong">0</span></span>
+                    <span style="color: var(--warning);">⏭️ छोड़े: <span id="res-skipped">0</span></span>
+                </div>
+                <div id="result-best-record" class="best-score-box"></div>
+                <p id="result-remark" style="margin-bottom: 18px; font-weight: 700; color: #1a237e;"></p>
+                <div class="result-btn-row">
+                    <button class="btn-start" onclick="restartSameSettings()">🔄 इसी सेटिंग से फिर टेस्ट दें</button>
+                    <button class="btn-quick-10" onclick="openSetupScreen()">⚙️ प्रश्न व समय बदलें / नियम पढ़ें</button>
+                </div>
+            </div>
+            <div id="answer-key-panel" class="answer-key-panel">
+                <div class="ak-header-title">📑 संपूर्ण उत्तर कुंजी व व्याख्या (Complete Answer Key & Explanation)</div>
+                <div class="filter-tabs" id="ak-filter-tabs">
+                    <button class="filter-btn active-all" onclick="filterAnswerKey('all', this)">सभी (<span id="tab-all-count">10</span>)</button>
+                    <button class="filter-btn" onclick="filterAnswerKey('correct', this)">✅ सही (<span id="tab-correct-count">0</span>)</button>
+                    <button class="filter-btn" onclick="filterAnswerKey('wrong', this)">❌ गलत (<span id="tab-wrong-count">0</span>)</button>
+                    <button class="filter-btn" onclick="filterAnswerKey('skipped', this)">⏭️ छोड़े (<span id="tab-skipped-count">0</span>)</button>
+                    <button class="filter-btn" onclick="filterAnswerKey('weak', this)">⚠️ Weak Questions (<span id="tab-weak-count">0</span>)</button>
+                </div>
+                <div class="ak-list" id="answer-key-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const baseQuizData = [
+            // शब्द 51 से 80: 'ie' और 'ei' के नियम वाले भ्रमित करने वाले शब्द
+            {
+                type: "Word #51 • 'ei' after C",
+                speakWord: "Receive",
+                speakText: "सही वर्तनी चुनें — अर्थ: प्राप्त करना",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: प्राप्त करना]",
+                options: ["Receive", "Recieve", "Receeve", "Recive"],
+                ans: 0,
+                note: "Receive (प्राप्त करना) — नियम: 'C' के बाद 'ei' आता है (R-e-c-e-i-v-e)।"
+            },
+            {
+                type: "Word #52 • 'ei' after C",
+                speakWord: "Deceive",
+                speakText: "सही वर्तनी चुनें — अर्थ: धोखा देना",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: धोखा देना]",
+                options: ["Decieve", "Deceive", "Deceave", "Decive"],
+                ans: 1,
+                note: "Deceive (धोखा देना) — 'C' के ठीक बाद 'ei' लगता है (D-e-c-e-i-v-e)।"
+            },
+            {
+                type: "Word #53 • 'ei' after C",
+                speakWord: "Perceive",
+                speakText: "सही वर्तनी चुनें — अर्थ: समझना या अनुभव करना",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: समझना / अनुभव करना]",
+                options: ["Percieve", "Perceive", "Perceeve", "Percive"],
+                ans: 1,
+                note: "Perceive (समझना / अनुभव करना) — 'C' के बाद 'ei' का प्रयोग होता है (P-e-r-c-e-i-v-e)।"
+            },
+            {
+                type: "Word #54 • 'ei' after C",
+                speakWord: "Conceive",
+                speakText: "सही वर्तनी चुनें — अर्थ: कल्पना करना या गर्भ धारण करना",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: कल्पना करना / गर्भ धारण करना]",
+                options: ["Concieve", "Conceive", "Conceve", "Concive"],
+                ans: 1,
+                note: "Conceive (कल्पना करना / गर्भ धारण करना) — 'C' के बाद 'ei' आता है (C-o-n-c-e-i-v-e)।"
+            },
+            {
+                type: "Word #55 • 'ei' + Silent 'p'",
+                speakWord: "Receipt",
+                speakText: "सही वर्तनी चुनें — अर्थ: रसीद",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: रसीद]",
+                options: ["Reciept", "Receipt", "Receit", "Receip"],
+                ans: 1,
+                note: "Receipt (रसीद) — 'C' के बाद 'ei' तथा अंत में मूक (silent) 'p' आता है (R-e-c-e-i-p-t)।"
+            },
+            {
+                type: "Word #56 • 'ei' after C",
+                speakWord: "Deceit",
+                speakText: "सही वर्तनी चुनें — अर्थ: छल या धोखा",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: छल / धोखा]",
+                options: ["Deciet", "Deceit", "Deceat", "Decit"],
+                ans: 1,
+                note: "Deceit (छल / धोखा) — 'C' के बाद 'ei' आता है (D-e-c-e-i-t)।"
+            },
+            {
+                type: "Word #57 • 'ei' after C",
+                speakWord: "Ceiling",
+                speakText: "सही वर्तनी चुनें — अर्थ: छत का भीतरी भाग",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: छत का भीतरी भाग]",
+                options: ["Cieling", "Ceiling", "Cealing", "Ceilling"],
+                ans: 1,
+                note: "Ceiling (छत का भीतरी भाग) — 'C' के बाद 'ei' आता है (C-e-i-l-i-n-g)।"
+            },
+            {
+                type: "Word #58 • 'ie' Rule",
+                speakWord: "Believe",
+                speakText: "सही वर्तनी चुनें — अर्थ: विश्वास करना",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: विश्वास करना]",
+                options: ["Beleive", "Believe", "Belive", "Beleeve"],
+                ans: 1,
+                note: "Believe (विश्वास करना) — सामान्य नियम के अनुसार 'ie' लगता है (B-e-l-i-e-v-e)।"
+            },
+            {
+                type: "Word #59 • 'ie' Rule",
+                speakWord: "Relieve",
+                speakText: "सही वर्तनी चुनें — अर्थ: राहत देना",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: राहत देना]",
+                options: ["Releive", "Relieve", "Relive", "Releeve"],
+                ans: 1,
+                note: "Relieve (राहत देना) — इसमें 'ie' आता है (R-e-l-i-e-v-e)।"
+            },
+            {
+                type: "Word #60 • 'ie' Rule",
+                speakWord: "Achieve",
+                speakText: "सही वर्तनी चुनें — अर्थ: हासिल करना",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: हासिल करना]",
+                options: ["Acheive", "Achieve", "Achive", "Acheeve"],
+                ans: 1,
+                note: "Achieve (हासिल करना) — 'ch' के बाद 'ie' आता है (A-c-h-i-e-v-e)।"
+            },
+            {
+                type: "Word #61 • 'ie' Rule",
+                speakWord: "Grievance",
+                speakText: "सही वर्तनी चुनें — अर्थ: शिकायत",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: शिकायत]",
+                options: ["Greivance", "Grievance", "Grievense", "Grivance"],
+                ans: 1,
+                note: "Grievance (शिकायत) — 'ie' और अंत में '-ance' होता है (G-r-i-e-v-a-n-c-e)।"
+            },
+            {
+                type: "Word #62 • 'ie' + '-ous'",
+                speakWord: "Mischievous",
+                speakText: "सही वर्तनी चुनें — अर्थ: शरारती",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: शरारती]",
+                options: ["Mischievious", "Mischievous", "Mischeivous", "Mischevious"],
+                ans: 1,
+                note: "Mischievous (शरारती) — ध्यान दें: 'ie' के बाद केवल '-vous' आता है, '-vious' नहीं!"
+            },
+            {
+                type: "Word #63 • 'ie' Rule",
+                speakWord: "Hygiene",
+                speakText: "सही वर्तनी चुनें — अर्थ: स्वच्छता",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: स्वच्छता]",
+                options: ["Hygeine", "Hygiene", "Hygine", "Higeine"],
+                ans: 1,
+                note: "Hygiene (स्वच्छता) — 'g' के बाद 'ie' लगता है (H-y-g-i-e-n-e)।"
+            },
+            {
+                type: "Word #64 • 'ei' Exception",
+                speakWord: "Leisure",
+                speakText: "सही वर्तनी चुनें — अर्थ: फुरसत या अवकाश",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: फुरसत / अवकाश]",
+                options: ["Liesure", "Leisure", "Leasure", "Lisure"],
+                ans: 1,
+                note: "Leisure (फुरसत / अवकाश) — अपवाद शब्द: 'L' के बाद 'ei' आता है (L-e-i-s-u-r-e)।"
+            },
+            {
+                type: "Word #65 • 'ei' Exception",
+                speakWord: "Foreign",
+                speakText: "सही वर्तनी चुनें — अर्थ: विदेश",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: विदेश]",
+                options: ["Foriegn", "Foreign", "Forein", "Forign"],
+                ans: 1,
+                note: "Foreign (विदेश) — अंत में 'e-i-g-n' आता है (F-o-r-e-i-g-n)।"
+            },
+            {
+                type: "Word #66 • 'ei' Exception",
+                speakWord: "Sovereign",
+                speakText: "सही वर्तनी चुनें — अर्थ: संप्रभु या सर्वोच्च",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: संप्रभु / सर्वोच्च]",
+                options: ["Soveriegn", "Sovereign", "Sovreign", "Soverign"],
+                ans: 1,
+                note: "Sovereign (संप्रभु / सर्वोच्च) — इसमें भी अंत में 'e-i-g-n' होता है (S-o-v-e-r-e-i-g-n)।"
+            },
+            {
+                type: "Word #67 • 'ei' Rule",
+                speakWord: "Height",
+                speakText: "सही वर्तनी चुनें — अर्थ: ऊंचाई",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: ऊंचाई]",
+                options: ["Hieght", "Height", "Hight", "Heigth"],
+                ans: 1,
+                note: "Height (ऊंचाई) — 'H' के बाद 'ei' और अंत में 'ght' आता है (H-e-i-g-h-t)।"
+            },
+            {
+                type: "Word #68 • 'ei' Rule",
+                speakWord: "Weight",
+                speakText: "सही वर्तनी चुनें — अर्थ: वजन",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: वजन]",
+                options: ["Wieght", "Weight", "Waight", "Wight"],
+                ans: 1,
+                note: "Weight (वजन) — 'A' जैसी ध्वनि में 'ei' आता है (W-e-i-g-h-t)।"
+            },
+            {
+                type: "Word #69 • 'ei' Exception",
+                speakWord: "Weird",
+                speakText: "सही वर्तनी चुनें — अर्थ: अजीब या विचित्र",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: अजीब / विचित्र]",
+                options: ["Wierd", "Weird", "Weard", "Wird"],
+                ans: 1,
+                note: "Weird (अजीब / विचित्र) — यह 'ie' नियम का प्रसिद्ध अपवाद है, इसमें 'ei' आता है (W-e-i-r-d)।"
+            },
+            {
+                type: "Word #70 • 'ie' Rule",
+                speakWord: "Conscience",
+                speakText: "सही वर्तनी चुनें — अर्थ: अंतरात्मा",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: अंतरात्मा]",
+                options: ["Consceince", "Conscience", "Conscence", "Consience"],
+                ans: 1,
+                note: "Conscience (अंतरात्मा) — Con + science से बना शब्द, इसमें 'ie' आता है।"
+            },
+            {
+                type: "Word #71 • 'ie' + '-tious'",
+                speakWord: "Conscientious",
+                speakText: "सही वर्तनी चुनें — अर्थ: कर्तव्यनिष्ठ या ईमानदार",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: कर्तव्यनिष्ठ / ईमानदार]",
+                options: ["Consceintious", "Conscientious", "Consciencious", "Conscientous"],
+                ans: 1,
+                note: "Conscientious (कर्तव्यनिष्ठ / ईमानदार) — 'ie' और अंत में '-tious' आता है (C-o-n-s-c-i-e-n-t-i-o-u-s)।"
+            },
+            {
+                type: "Word #72 • 'ie' Rule",
+                speakWord: "Efficient",
+                speakText: "सही वर्तनी चुनें — अर्थ: कुशल",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: कुशल]",
+                options: ["Efficeint", "Efficient", "Eficient", "Efficent"],
+                ans: 1,
+                note: "Efficient (कुशल) — 'ff' के बाद 'i-c-i-e-n-t' ('ie') आता है (E-f-f-i-c-i-e-n-t)।"
+            },
+            {
+                type: "Word #73 • 'ie' Rule",
+                speakWord: "Sufficient",
+                speakText: "सही वर्तनी चुनें — अर्थ: पर्याप्त",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: पर्याप्त]",
+                options: ["Sufficeint", "Sufficient", "Suficient", "Sufficent"],
+                ans: 1,
+                note: "Sufficient (पर्याप्त) — 'ff' और 'ie' का प्रयोग होता है (S-u-f-f-i-c-i-e-n-t)।"
+            },
+            {
+                type: "Word #74 • 'ie' Rule",
+                speakWord: "Ancient",
+                speakText: "सही वर्तनी चुनें — अर्थ: प्राचीन",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: प्राचीन]",
+                options: ["Anceint", "Ancient", "Ancent", "Anscient"],
+                ans: 1,
+                note: "Ancient (प्राचीन) — 'c' के बाद 'ie' आता है (A-n-c-i-e-n-t)।"
+            },
+            {
+                type: "Word #75 • 'ie' Rule",
+                speakWord: "Pierce",
+                speakText: "सही वर्तनी चुनें — अर्थ: छेदना",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: छेदना]",
+                options: ["Peirce", "Pierce", "Pirce", "Pearce"],
+                ans: 1,
+                note: "Pierce (छेदना) — 'P' के बाद 'ie' लगता है (P-i-e-r-c-e)।"
+            },
+            {
+                type: "Word #76 • 'ie' Rule",
+                speakWord: "Fierce",
+                speakText: "सही वर्तनी चुनें — अर्थ: भयंकर या उग्र",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: भयंकर / उग्र]",
+                options: ["Feirce", "Fierce", "Firce", "Fearce"],
+                ans: 1,
+                note: "Fierce (भयंकर / उग्र) — 'F' के बाद 'ie' आता है (F-i-e-r-c-e)।"
+            },
+            {
+                type: "Word #77 • 'ie' Rule",
+                speakWord: "Siege",
+                speakText: "सही वर्तनी चुनें — अर्थ: घेराबंदी",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: घेराबंदी]",
+                options: ["Seige", "Siege", "Sige", "Seege"],
+                ans: 1,
+                note: "Siege (घेराबंदी) — 'S' के बाद 'ie' आता है (S-i-e-g-e)।"
+            },
+            {
+                type: "Word #78 • 'ei' Exception",
+                speakWord: "Counterfeit",
+                speakText: "सही वर्तनी चुनें — अर्थ: नकली या जाली",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: नकली / जाली]",
+                options: ["Counterfiet", "Counterfeit", "Countrfeit", "Counterfit"],
+                ans: 1,
+                note: "Counterfeit (नकली / जाली) — अंत में '-feit' ('ei') आता है (C-o-u-n-t-e-r-f-e-i-t)।"
+            },
+            {
+                type: "Word #79 • 'ei' Exception",
+                speakWord: "Forfeit",
+                speakText: "सही वर्तनी चुनें — अर्थ: ज़ब्त होना या खो देना",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: ज़ब्त होना / खो देना]",
+                options: ["Forfiet", "Forfeit", "Fourfeit", "Forfit"],
+                ans: 1,
+                note: "Forfeit (ज़ब्त होना / खो देना) — इसमें भी अंत में '-feit' ('ei') होता है (F-o-r-f-e-i-t)।"
+            },
+            {
+                type: "Word #80 • 'ei' + 'll'",
+                speakWord: "Surveillance",
+                speakText: "सही वर्तनी चुनें — अर्थ: निगरानी",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: निगरानी]",
+                options: ["Surviellance", "Surveillance", "Surveilance", "Surveillence"],
+                ans: 1,
+                note: "Surveillance (निगरानी) — 'v' के बाद 'ei', फिर 'll' और अंत में '-ance' (S-u-r-v-e-i-l-l-a-n-c-e)।"
+            },
+
+            // शब्द 81 से 100: मूक अक्षर वाले शब्द (Silent Letters)
+            {
+                type: "Word #81 • Silent / French",
+                speakWord: "Lieutenant",
+                speakText: "सही वर्तनी चुनें — अर्थ: सेना में लेफ्टिनेंट",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: सेना में लेफ्टिनेंट]",
+                options: ["Leutenant", "Lieutenant", "Lieutinent", "Leuitenant"],
+                ans: 1,
+                note: "Lieutenant (सेना में लेफ्टिनेंट) — ट्रिक: Lieu + ten + ant (L-i-e-u-t-e-n-a-n-t)।"
+            },
+            {
+                type: "Word #82 • Silent Letter",
+                speakWord: "Colonel",
+                speakText: "सही वर्तनी चुनें — अर्थ: सेना में कर्नल",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: सेना में कर्नल]",
+                options: ["Kernel", "Colonel", "Colonal", "Cornel"],
+                ans: 1,
+                note: "Colonel (सेना में कर्नल) — उच्चारण 'कनल' होता है, पर वर्तनी C-o-l-o-n-e-l लिखी जाती है।"
+            },
+            {
+                type: "Word #83 • Silent 'P'",
+                speakWord: "Pneumonia",
+                speakText: "सही वर्तनी चुनें — अर्थ: निमोनिया",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: निमोनिया]",
+                options: ["Newmonia", "Pneumonia", "Pnemonia", "Pnumonia"],
+                ans: 1,
+                note: "Pneumonia (निमोनिया) — शुरुआत में मूक 'P' तथा 'eu' आता है (P-n-e-u-m-o-n-i-a)।"
+            },
+            {
+                type: "Word #84 • Silent 'P'",
+                speakWord: "Psychology",
+                speakText: "सही वर्तनी चुनें — अर्थ: मनोविज्ञान",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: मनोविज्ञान]",
+                options: ["Sychology", "Psychology", "Psycholgy", "Psycology"],
+                ans: 1,
+                note: "Psychology (मनोविज्ञान) — शुरुआत में मूक 'P' और 'ch' आता है (P-s-y-c-h-o-l-o-g-y)।"
+            },
+            {
+                type: "Word #85 • Silent 'P'",
+                speakWord: "Pseudonym",
+                speakText: "सही वर्तनी चुनें — अर्थ: उपनाम",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: उपनाम]",
+                options: ["Seudonym", "Pseudonym", "Pseudonim", "Psudonym"],
+                ans: 1,
+                note: "Pseudonym (उपनाम) — शुरुआत में मूक 'P' और अंत में '-nym' आता है (P-s-e-u-d-o-n-y-m)।"
+            },
+            {
+                type: "Word #86 • Silent 'z' & 's'",
+                speakWord: "Rendezvous",
+                speakText: "सही वर्तनी चुनें — अर्थ: मिलने का निश्चित स्थान",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: मिलने का निश्चित स्थान]",
+                options: ["Rendevous", "Rendezvous", "Randezvous", "Rendezvou"],
+                ans: 1,
+                note: "Rendezvous (मिलने का निश्चित स्थान) — इसमें 'z' और अंतिम 's' दोनों silent होते हैं (R-e-n-d-e-z-v-o-u-s)।"
+            },
+            {
+                type: "Word #87 • Silent 't'",
+                speakWord: "Bouquet",
+                speakText: "सही वर्तनी चुनें — अर्थ: फूलों का गुलदस्ता",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: फूलों का गुलदस्ता]",
+                options: ["Bouket", "Bouquet", "Boquet", "Bouquete"],
+                ans: 1,
+                note: "Bouquet (फूलों का गुलदस्ता) — अंत में '-quet' लिखा जाता है जिसमें 't' silent है (B-o-u-q-u-e-t)।"
+            },
+            {
+                type: "Word #88 • Double 't' + '-quette'",
+                speakWord: "Etiquette",
+                speakText: "सही वर्तनी चुनें — अर्थ: शिष्टाचार",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: शिष्टाचार]",
+                options: ["Etiquete", "Etiquette", "Ettiquette", "Etiquitte"],
+                ans: 1,
+                note: "Etiquette (शिष्टाचार) — एक 't' बीच में और अंत में '-quette' (E-t-i-q-u-e-t-t-e)।"
+            },
+            {
+                type: "Word #89 • Double 't' + '-ette'",
+                speakWord: "Cigarette",
+                speakText: "सही वर्तनी चुनें — अर्थ: सिगरेट",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: सिगरेट]",
+                options: ["Cigarete", "Cigarette", "Ciggerette", "Ciggaratte"],
+                ans: 1,
+                note: "Cigarette (सिगरेट) — एक 'g', एक 'r' और अंत में '-ette' (C-i-g-a-r-e-t-t-e)।"
+            },
+            {
+                type: "Word #90 • Silent 'h' + '-ette'",
+                speakWord: "Silhouette",
+                speakText: "सही वर्तनी चुनें — अर्थ: छायाचित्र",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: छायाचित्र]",
+                options: ["Silhouete", "Silhouette", "Silouette", "Silhoette"],
+                ans: 1,
+                note: "Silhouette (छायाचित्र) — 'l' के बाद मूक 'h', फिर 'ou' और '-ette' (S-i-l-h-o-u-e-t-t-e)।"
+            },
+            {
+                type: "Word #91 • Double 'f' + '-eur'",
+                speakWord: "Chauffeur",
+                speakText: "सही वर्तनी चुनें — अर्थ: निजी कार चालक",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: निजी कार चालक]",
+                options: ["Chauffer", "Chauffeur", "Chaufeur", "Shauffeur"],
+                ans: 1,
+                note: "Chauffeur (निजी कार चालक) — 'au', दो 'f' और अंत में '-eur' (C-h-a-u-f-f-e-u-r)।"
+            },
+            {
+                type: "Word #92 • French '-eur'",
+                speakWord: "Entrepreneur",
+                speakText: "सही वर्तनी चुनें — अर्थ: उद्यमी",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: उद्यमी]",
+                options: ["Enterpreneur", "Entrepreneur", "Entreprenur", "Entreprenuer"],
+                ans: 1,
+                note: "Entrepreneur (उद्यमी) — Entre + pre + neur के क्रम में याद रखें (E-n-t-r-e-p-r-e-n-e-u-r)।"
+            },
+            {
+                type: "Word #93 • 'nn, ss, eur'",
+                speakWord: "Connoisseur",
+                speakText: "सही वर्तनी चुनें — अर्थ: कला का पारखी",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: कला का पारखी]",
+                options: ["Conoisseur", "Connoisseur", "Connoissur", "Connoiseur"],
+                ans: 1,
+                note: "Connoisseur (कला का पारखी) — दो 'n', 'oi', दो 's' और '-eur' (C-o-n-n-o-i-s-s-e-u-r)।"
+            },
+            {
+                type: "Word #94 • Silent 'u'",
+                speakWord: "Camouflage",
+                speakText: "सही वर्तनी चुनें — अर्थ: छलावरण या भेष बदलना",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: छलावरण / भेष बदलना]",
+                options: ["Camoflage", "Camouflage", "Camoflauge", "Camouflague"],
+                ans: 1,
+                note: "Camouflage (छलावरण / भेष बदलना) — Cam + ou + flage (C-a-m-o-u-f-l-a-g-e)।"
+            },
+            {
+                type: "Word #95 • French Spelling",
+                speakWord: "Bourgeoisie",
+                speakText: "सही वर्तनी चुनें — अर्थ: मध्यम वर्ग या पूंजीपति वर्ग",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: मध्यम वर्ग / पूंजीपति वर्ग]",
+                options: ["Bourgoisie", "Bourgeoisie", "Bourgiousie", "Bourgeoise"],
+                ans: 1,
+                note: "Bourgeoisie (मध्यम वर्ग / पूंजीपति वर्ग) — Bour + geoi + sie (B-o-u-r-g-e-o-i-s-i-e)।"
+            },
+            {
+                type: "Word #96 • Silent 's'",
+                speakWord: "Debris",
+                speakText: "सही वर्तनी चुनें — अर्थ: मलबा",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: मलबा]",
+                options: ["Debri", "Debris", "Debree", "Debries"],
+                ans: 1,
+                note: "Debris (मलबा) — अंत में 's' लिखा जाता है जो silent रहता है (D-e-b-r-i-s)।"
+            },
+            {
+                type: "Word #97 • Silent 'h'",
+                speakWord: "Rhetoric",
+                speakText: "सही वर्तनी चुनें — अर्थ: वाक्पटुता",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: वाक्पटुता]",
+                options: ["Retoric", "Rhetoric", "Rhetorik", "Rhetorick"],
+                ans: 1,
+                note: "Rhetoric (वाक्पटुता) — 'R' के ठीक बाद मूक 'h' आता है (R-h-e-t-o-r-i-c)।"
+            },
+            {
+                type: "Word #98 • Silent 'h' / No Vowel",
+                speakWord: "Rhythm",
+                speakText: "सही वर्तनी चुनें — अर्थ: लय या ताल",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: लय / ताल]",
+                options: ["Rythm", "Rhythm", "Rhythem", "Rhithm"],
+                ans: 1,
+                note: "Rhythm (लय / ताल) — दो 'h' और दो 'y', कोई vowel नहीं होता (R-h-y-t-h-m)।"
+            },
+            {
+                type: "Word #99 • Silent 'p'",
+                speakWord: "Symptom",
+                speakText: "सही वर्तनी चुनें — अर्थ: लक्षण",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: लक्षण]",
+                options: ["Symtom", "Symptom", "Simptom", "Symptum"],
+                ans: 1,
+                note: "Symptom (लक्षण) — 'm' और 't' के बीच मूक 'p' आता है (S-y-m-p-t-o-m)।"
+            },
+            {
+                type: "Word #100 • Silent 't'",
+                speakWord: "Mortgage",
+                speakText: "सही वर्तनी चुनें — अर्थ: गिरवी रखना",
+                q: "सही वर्तनी (Correct Spelling) चुनें — [अर्थ: गिरवी रखना]",
+                options: ["Morgage", "Mortgage", "Mortguage", "Mortage"],
+                ans: 1,
+                note: "Mortgage (गिरवी रखना) — 'r' के बाद मूक 't' आता है (M-o-r-t-g-a-g-e)।"
+            }
+        ];
+
+        const labels = ["A", "B", "C", "D"];
+        const BEST_SCORE_KEY = "nks_galaxy_spelling_part2_51_100_best_v1";
+        let selectedQuestionLimit = 10;
+        let selectedTimeMinutes = 2;
+        let quizData = [];
+        let userStates = [];
+        let currentIndex = 0;
+        let totalTime = 2 * 60;
+        let mainTimerInterval;
+        let activeSubTimers = [];
+        let isTestFinished = false;
+
+        function openRulesModal() {
+            document.getElementById('rules-modal').style.display = 'flex';
+        }
+        function closeRulesModal() {
+            document.getElementById('rules-modal').style.display = 'none';
+        }
+        function syncRecommendedTime() {
+            const qCount = parseInt(document.getElementById('q-count-select').value, 10);
+            const timeEl = document.getElementById('time-select');
+            const mapTime = {
+                10: "2",
+                20: "4",
+                30: "6",
+                40: "8",
+                50: "10"
+            };
+            if (mapTime[qCount]) {
+                timeEl.value = mapTime[qCount];
+            }
+        }
+        function getSpokenQuestionText(item) {
+            if (item.speakText) return item.speakText;
+            return item.q;
+        }
+        function speakText(text, lang = 'hi-IN', event) {
+            if (event) {
+                event.stopPropagation();
+            }
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.lang = lang;
+                utter.rate = 0.9;
+                window.speechSynthesis.speak(utter);
+            }
+        }
+        function getBestScoreData() {
+            try {
+                return JSON.parse(localStorage.getItem(BEST_SCORE_KEY)) || null;
+            } catch (e) {
+                return null;
+            }
+        }
+        function saveAndDisplayBestScore(score, total, pct) {
+            const prev = getBestScoreData();
+            const pctNum = parseFloat(pct);
+            let best = prev;
+            let isNewRecord = false;
+            if (!prev || pctNum > parseFloat(prev.pct) || (pctNum === parseFloat(prev.pct) && score > prev.score)) {
+                best = { score, total, pct, date: new Date().toLocaleDateString('hi-IN') };
+                localStorage.setItem(BEST_SCORE_KEY, JSON.stringify(best));
+                isNewRecord = true;
+            }
+            const startBanner = document.getElementById('start-best-record');
+            const resBanner = document.getElementById('result-best-record');
+            const text = `🏆 सर्वश्रेष्ठ रिकॉर्ड: ${best.score}/${best.total} (${best.pct}%)`;
+            if (startBanner) {
+                startBanner.textContent = text;
+                startBanner.style.display = 'block';
+            }
+            if (resBanner) {
+                resBanner.textContent = isNewRecord
+                    ? `🎉 नया रिकॉर्ड! ${text}`
+                    : text;
+            }
+        }
+        function prepareRandomizedQuiz(limitCount) {
+            const cloned = baseQuizData.map(item => {
+                const correctText = item.options[item.ans];
+                const shuffledOpts = [...item.options];
+                for (let i = shuffledOpts.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [shuffledOpts[i], shuffledOpts[j]] = [shuffledOpts[j], shuffledOpts[i]];
+                }
+                return {
+                    type: item.type,
+                    speakWord: item.speakWord,
+                    speakText: item.speakText,
+                    q: item.q,
+                    options: shuffledOpts,
+                    ans: shuffledOpts.indexOf(correctText),
+                    note: item.note || ""
+                };
+            });
+            for (let i = cloned.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [cloned[i], cloned[j]] = [cloned[j], cloned[i]];
+            }
+            const sliced = cloned.slice(0, limitCount);
+            quizData = sliced.map((item, idx) => ({
+                ...item,
+                q: `${idx + 1}. ${item.q}`
+            }));
+            userStates = quizData.map(() => ({
+                status: 'unanswered',
+                selected: null,
+                countdown: 3,
+                markedReview: false
+            }));
+        }
+
+        // Web Audio API Sound Effects
+        let audioCtx;
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+        function playBeep(freq, duration, type = 'sine', vol = 0.25, delay = 0) {
+            if (!audioCtx) return;
+            const startTime = audioCtx.currentTime + delay;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, startTime);
+            gain.gain.setValueAtTime(vol, startTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(startTime);
+            osc.stop(startTime + duration);
+        }
+        function playLastTenSecBeep() {
+            playBeep(980, 0.22, 'square', 0.28, 0);
+        }
+        function playSuspenseTick() { playBeep(600, 0.06, 'sine', 0.12); }
+        function playCorrectSound() {
+            playBeep(523.25, 0.15, 'triangle', 0.25, 0);
+            playBeep(659.25, 0.25, 'triangle', 0.25, 0.12);
+        }
+        function playWrongSound() {
+            playBeep(220, 0.25, 'sawtooth', 0.2, 0);
+            playBeep(160, 0.35, 'sawtooth', 0.2, 0.18);
+        }
+        function playTimeUpSound() {
+            initAudio();
+            playBeep(784, 0.18, 'sawtooth', 0.28, 0);
+            playBeep(659.25, 0.18, 'sawtooth', 0.28, 0.20);
+            playBeep(523.25, 0.22, 'sawtooth', 0.28, 0.40);
+            playBeep(392, 0.45, 'square', 0.30, 0.65);
+        }
+        function updateRealTimeClock() {
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('hi-IN', { day: '2-digit', month: 'short' });
+            const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+            document.getElementById('real-time-clock').innerHTML = `📅 ${dateStr}<br>🕒 ${timeStr}`;
+        }
+        setInterval(updateRealTimeClock, 1000);
+        updateRealTimeClock();
+
+        function toggleReviewMark(idx) {
+            userStates[idx].markedReview = !userStates[idx].markedReview;
+            renderCurrentQuestion();
+        }
+        function renderPalette() {
+            const p = document.getElementById('question-palette');
+            p.innerHTML = '';
+            quizData.forEach((_, idx) => {
+                const st = userStates[idx];
+                let cls = 'palette-btn';
+                if (idx === currentIndex) cls += ' active';
+                if (st.status === 'pending') cls += ' p-pending';
+                else if (st.status === 'revealed') {
+                    cls += (st.selected === quizData[idx].ans) ? ' p-correct' : ' p-wrong';
+                }
+                if (st.markedReview) cls += ' p-review';
+                p.innerHTML += `<button class="${cls}" onclick="jumpToQuestion(${idx})">${idx + 1}</button>`;
+            });
+        }
+        function jumpToQuestion(idx) {
+            currentIndex = idx;
+            renderCurrentQuestion();
+        }
+        function renderCurrentQuestion() {
+            const box = document.getElementById('single-question-box');
+            const item = quizData[currentIndex];
+            const state = userStates[currentIndex];
+            let statusText = "अनसुलझा (Pending)";
+            let statusStyle = "background:#e8eaf6; color:#1a237e;";
+            let borderTopColor = "#1a237e";
+            if (state.status === 'pending') {
+                statusText = "जाँच हो रही है...";
+                statusStyle = "background:#fff3e0; color:#e65100;";
+                borderTopColor = "#ff9800";
+            } else if (state.status === 'revealed') {
+                if (state.selected === item.ans) {
+                    statusText = "✅ सही (Correct)";
+                    statusStyle = "background:#e8f5e9; color:#2e7d32;";
+                    borderTopColor = "#2e7d32";
+                } else {
+                    statusText = "❌ गलत (Wrong)";
+                    statusStyle = "background:#ffebee; color:#c62828;";
+                    borderTopColor = "#c62828";
+                }
+            }
+            box.style.borderTopColor = borderTopColor;
+            let optionsHTML = '';
+            const isLocked = (state.status !== 'unanswered' || isTestFinished);
+            item.options.forEach((optText, oIdx) => {
+                let btnClass = 'option-btn';
+                if (state.status === 'pending' && state.selected === oIdx) {
+                    btnClass += ' opt-selected-pending';
+                } else if (state.status === 'revealed') {
+                    if (oIdx === item.ans) btnClass += ' opt-correct';
+                    else if (oIdx === state.selected) btnClass += ' opt-wrong';
+                }
+                optionsHTML += `
+                    <button class="${btnClass}" ${isLocked ? 'disabled' : ''} onclick="selectOption(${currentIndex}, ${oIdx})">
+                        <span class="opt-label">${labels[oIdx]}</span>
+                        <span>${optText}</span>
+                    </button>
+                `;
+            });
+            let suspenseContentHTML = '<div class="suspense-placeholder"></div>';
+            const explanationHTML = item.note
+                ? `<div class="explanation-highlight">💡 <strong>व्याख्या:</strong> ${item.note}</div>`
+                : '';
+            if (state.status === 'pending') {
+                suspenseContentHTML = `
+                    <div class="suspense-box pending-center">
+                        ⏳ वर्तनी की जाँच हो रही है... <strong>${state.countdown}</strong> सेकंड रुकें!
+                    </div>
+                `;
+            } else if (state.status === 'revealed') {
+                if (state.selected === item.ans) {
+                    suspenseContentHTML = `
+                        <div class="suspense-box" style="background:#e8f5e9; border-color:#2e7d32; color:#1b5e20;">
+                            <div>🎉 <strong>शाबाश!</strong> आपका उत्तर <strong>(${labels[state.selected]}) ${item.options[item.ans]}</strong> बिल्कुल सही है!</div>
+                            ${explanationHTML}
+                        </div>
+                    `;
+                } else {
+                    suspenseContentHTML = `
+                        <div class="suspense-box" style="background:#ffebee; border-color:#c62828; color:#b71c1c;">
+                            <div>❌ <strong>गलत!</strong> आपने <strong>(${labels[state.selected]})</strong> चुना। सही वर्तनी <strong>(${labels[item.ans]}) ${item.options[item.ans]}</strong> है।</div>
+                            ${explanationHTML}
+                        </div>
+                    `;
+                }
+            }
+            const isFirst = (currentIndex === 0);
+            const isLast = (currentIndex === quizData.length - 1);
+            const nextOrSubmitBtn = isLast
+                ? `<button class="nav-btn btn-submit" onclick="finishTest()">🏁 सबमिट</button>`
+                : `<button class="nav-btn btn-next" onclick="nextQuestion()">अगला ➡️</button>`;
+            const reviewBtnClass = state.markedReview ? 'btn-review marked' : 'btn-review';
+            const reviewBtnLabel = state.markedReview ? '🔖 Marked' : '🔖 Review';
+            const spokenWord = item.speakWord.replace(/'/g, "\\'");
+            box.innerHTML = `
+                <div>
+                    <div class="q-header">
+                        <div class="q-header-left">
+                            <span class="q-number-tag">प्रश्न ${currentIndex + 1} / ${quizData.length}</span>
+                            <span class="q-type-tag">${item.type}</span>
+                        </div>
+                        <div class="q-header-right">
+                            <button type="button" class="${reviewBtnClass}" onclick="toggleReviewMark(${currentIndex})">${reviewBtnLabel}</button>
+                            <span class="q-status" style="${statusStyle}">${statusText}</span>
+                        </div>
+                    </div>
+                    <div class="q-title-row">
+                        <div class="q-title">${item.q}</div>
+                        <button type="button" class="btn-q-speak" onclick="speakText('${spokenWord}', 'en-US', event)">🔊 उच्चारण सुनें</button>
+                    </div>
+                    <div class="options-grid">
+                        ${optionsHTML}
+                    </div>
+                    <div class="suspense-slot">
+                        ${suspenseContentHTML}
+                    </div>
+                </div>
+                <div class="nav-controls">
+                    <button class="nav-btn btn-back" ${isFirst ? 'disabled' : ''} onclick="prevQuestion()">⬅️ पिछला</button>
+                    <button class="nav-btn btn-submit" onclick="finishTest()">🏁 Finish</button>
+                    ${nextOrSubmitBtn}
+                </div>
+            `;
+            renderPalette();
+        }
+        function nextQuestion() {
+            if (currentIndex < quizData.length - 1) {
+                currentIndex++;
+                renderCurrentQuestion();
+            }
+        }
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderCurrentQuestion();
+            }
+        }
+        document.addEventListener('keydown', (e) => {
+            if (isTestFinished) return;
+            const startScreen = document.getElementById('start-screen');
+            const rulesModal = document.getElementById('rules-modal');
+            if ((startScreen && startScreen.style.display !== 'none') ||
+                (rulesModal && rulesModal.style.display === 'flex')) return;
+            const key = e.key.toUpperCase();
+            const optMap = { A: 0, B: 1, C: 2, D: 3 };
+            if (key in optMap) {
+                const st = userStates[currentIndex];
+                if (st && st.status === 'unanswered') {
+                    selectOption(currentIndex, optMap[key]);
+                }
+            } else if (e.key === 'ArrowRight') {
+                nextQuestion();
+            } else if (e.key === 'ArrowLeft') {
+                prevQuestion();
+            }
+        });
+        function launchTestWithConfig(qLimit, timeMins) {
+            selectedQuestionLimit = qLimit;
+            selectedTimeMinutes = timeMins;
+            initAudio();
+            prepareRandomizedQuiz(selectedQuestionLimit);
+            currentIndex = 0;
+            totalTime = selectedTimeMinutes * 60;
+            isTestFinished = false;
+            const minsStr = String(selectedTimeMinutes).padStart(2, '0');
+            document.getElementById('main-timer').textContent = `${minsStr}:00`;
+            document.getElementById('main-timer-box').classList.remove('timer-danger');
+            document.getElementById('header-sub-title').textContent = `Spelling Test 51-100 (${selectedQuestionLimit} MCQs)`;
+            document.getElementById('total-q-display').textContent = selectedQuestionLimit;
+            document.getElementById('rules-modal').style.display = 'none';
+            document.getElementById('start-screen').style.display = 'none';
+            updateStats();
+            renderCurrentQuestion();
+            startMainTimer();
+        }
+        function startCustomTest() {
+            const qCount = parseInt(document.getElementById('q-count-select').value, 10) || 10;
+            const mins = parseInt(document.getElementById('time-select').value, 10) || 2;
+            launchTestWithConfig(qCount, mins);
+        }
+        function startDefault10Test() {
+            launchTestWithConfig(10, 2);
+        }
+        function restartSameSettings() {
+            clearInterval(mainTimerInterval);
+            activeSubTimers.forEach(t => clearInterval(t));
+            activeSubTimers = [];
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            document.getElementById('result-modal').style.display = 'none';
+            launchTestWithConfig(selectedQuestionLimit, selectedTimeMinutes);
+        }
+        function openSetupScreen() {
+            clearInterval(mainTimerInterval);
+            activeSubTimers.forEach(t => clearInterval(t));
+            activeSubTimers = [];
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            document.getElementById('result-modal').style.display = 'none';
+            document.getElementById('start-screen').style.display = 'flex';
+        }
+        function startMainTimer() {
+            clearInterval(mainTimerInterval);
+            const timerDisplay = document.getElementById('main-timer');
+            const timerBox = document.getElementById('main-timer-box');
+            mainTimerInterval = setInterval(() => {
+                if (isTestFinished) {
+                    clearInterval(mainTimerInterval);
+                    return;
+                }
+                totalTime--;
+                const mins = Math.floor(Math.max(totalTime, 0) / 60);
+                const secs = Math.max(totalTime, 0) % 60;
+                timerDisplay.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+                if (totalTime <= 10 && totalTime > 0) {
+                    timerBox.classList.add('timer-danger');
+                    playLastTenSecBeep();
+                }
+                if (totalTime <= 0) {
+                    clearInterval(mainTimerInterval);
+                    timerDisplay.textContent = "00:00";
+                    finishTest(true);
+                }
+            }, 1000);
+        }
+        function selectOption(qIdx, selectedIdx) {
+            const state = userStates[qIdx];
+            if (state.status !== 'unanswered' || isTestFinished) return;
+            state.status = 'pending';
+            state.selected = selectedIdx;
+            state.countdown = 3;
+            playSuspenseTick();
+            if (currentIndex === qIdx) renderCurrentQuestion();
+            const subTimer = setInterval(() => {
+                if (isTestFinished) {
+                    clearInterval(subTimer);
+                    return;
+                }
+                state.countdown--;
+                if (state.countdown > 0) {
+                    playSuspenseTick();
+                    if (currentIndex === qIdx) renderCurrentQuestion();
+                } else {
+                    clearInterval(subTimer);
+                    state.status = 'revealed';
+                    if (state.selected === quizData[qIdx].ans) playCorrectSound();
+                    else playWrongSound();
+                    updateStats();
+                    if (currentIndex === qIdx) renderCurrentQuestion();
+                    else renderPalette();
+                }
+            }, 1000);
+            activeSubTimers.push(subTimer);
+        }
+        function updateStats() {
+            let attempted = 0, correct = 0, wrong = 0;
+            userStates.forEach((st, idx) => {
+                if (st.status === 'revealed') {
+                    attempted++;
+                    if (st.selected === quizData[idx].ans) correct++;
+                    else wrong++;
+                }
+            });
+            document.getElementById('attempted-count').textContent = attempted;
+            document.getElementById('correct-count').textContent = correct;
+            document.getElementById('wrong-count').textContent = wrong;
+            const percent = (attempted / quizData.length) * 100;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+        }
+        function switchResultView(viewName) {
+            const scoreBtn = document.getElementById('tab-btn-score');
+            const keyBtn = document.getElementById('tab-btn-key');
+            const scorePanel = document.getElementById('score-panel');
+            const keyPanel = document.getElementById('answer-key-panel');
+            if (viewName === 'score') {
+                scoreBtn.classList.add('active');
+                keyBtn.classList.remove('active');
+                scorePanel.style.display = 'block';
+                keyPanel.style.display = 'none';
+            } else {
+                keyBtn.classList.add('active');
+                scoreBtn.classList.remove('active');
+                scorePanel.style.display = 'none';
+                keyPanel.style.display = 'block';
+            }
+            document.getElementById('result-modal').scrollTop = 0;
+        }
+        function renderAnswerKey(filterType = 'all') {
+            const listEl = document.getElementById('answer-key-list');
+            listEl.innerHTML = '';
+            let shownCount = 0;
+            quizData.forEach((item, idx) => {
+                const st = userStates[idx];
+                let category = 'skipped';
+                if (st.status !== 'unanswered' && st.selected !== null) {
+                    category = (st.selected === item.ans) ? 'correct' : 'wrong';
+                }
+                const isWeak = (category === 'wrong' || category === 'skipped');
+                if (filterType === 'weak') {
+                    if (!isWeak) return;
+                } else if (filterType !== 'all' && filterType !== category) {
+                    return;
+                }
+                shownCount++;
+                let cardClass = 'ak-item ';
+                let badgeHTML = '';
+                let userAnsHTML = '';
+                const correctText = item.options[item.ans];
+                const safeNoteSpeak = item.note.replace(/'/g, "\\'");
+                const safeCorrectEnglishSpeak = correctText.replace(/'/g, "\\'");
+                if (category === 'correct') {
+                    cardClass += 'ak-correct';
+                    badgeHTML = `<span class="ak-badge badge-correct">✅ सही (Correct)</span>`;
+                    userAnsHTML = `<div><strong>आपका उत्तर:</strong> (${labels[st.selected]}) ${correctText}</div>`;
+                } else if (category === 'wrong') {
+                    cardClass += 'ak-wrong';
+                    badgeHTML = `<span class="ak-badge badge-wrong">❌ गलत (Wrong)</span>`;
+                    userAnsHTML = `
+                        <div style="color:#c62828;"><strong>आपका उत्तर:</strong> (${labels[st.selected]}) ${item.options[st.selected]}</div>
+                        <div style="color:#2e7d32;"><strong>सही वर्तनी:</strong> (${labels[item.ans]}) ${correctText}</div>
+                    `;
+                } else {
+                    cardClass += 'ak-skipped';
+                    badgeHTML = `<span class="ak-badge badge-skipped">⏭️ छोड़ा गया (Skipped)</span>`;
+                    userAnsHTML = `
+                        <div style="color:#ef6c00;"><strong>आपका उत्तर:</strong> कोई विकल्प नहीं चुना गया</div>
+                        <div style="color:#2e7d32;"><strong>सही वर्तनी:</strong> (${labels[item.ans]}) ${correctText}</div>
+                    `;
+                }
+                const noteHTML = item.note
+                    ? `<div class="ak-note-text">💡 <strong>व्याख्या (Explanation):</strong> ${item.note}</div>`
+                    : '';
+                listEl.innerHTML += `
+                    <div class="${cardClass}">
+                        <div class="ak-q-top">
+                            <div class="ak-q-text">[${item.type}] ${item.q}</div>
+                            ${badgeHTML}
+                        </div>
+                        <div class="ak-ans-row">${userAnsHTML}${noteHTML}</div>
+                        <div class="ak-actions-row">
+                            <button type="button" class="btn-mini-speak correct-ans-ak" onclick="speakText('${safeCorrectEnglishSpeak}', 'en-US', event)">🔊 सही English उच्चारण सुनें</button>
+                            <button type="button" class="btn-mini-speak q-speak-ak" onclick="speakText('${safeNoteSpeak}', 'hi-IN', event)">🔊 हिंदी व्याख्या सुनें</button>
+                        </div>
+                    </div>
+                `;
+            });
+            if (shownCount === 0) {
+                listEl.innerHTML = `<div style="text-align:center; padding:24px; color:#666; font-weight:600;">इस श्रेणी में कोई प्रश्न नहीं है।</div>`;
+            }
+        }
+        function filterAnswerKey(type, btnEl) {
+            const buttons = document.querySelectorAll('#ak-filter-tabs .filter-btn');
+            buttons.forEach(b => b.className = 'filter-btn');
+            btnEl.classList.add(`active-${type}`);
+            renderAnswerKey(type);
+        }
+        function finishTest(timeUp = false) {
+            isTestFinished = true;
+            clearInterval(mainTimerInterval);
+            activeSubTimers.forEach(t => clearInterval(t));
+            activeSubTimers = [];
+            if (timeUp) {
+                playTimeUpSound();
+            }
+            let attempted = 0, correct = 0, wrong = 0;
+            userStates.forEach((st, idx) => {
+                if (st.status !== 'unanswered' && st.selected !== null) {
+                    attempted++;
+                    if (st.selected === quizData[idx].ans) correct++;
+                    else wrong++;
+                }
+            });
+            const skipped = quizData.length - attempted;
+            const weakCount = wrong + skipped;
+            const percentage = Number(((correct / quizData.length) * 100).toFixed(1));
+            const pctDisplay = `${percentage}`.replace(/\.0$/, '') + '%';
+            const accuracy = attempted > 0 ? Number(((correct / attempted) * 100).toFixed(1)) : 0;
+            const accDisplay = `${accuracy}`.replace(/\.0$/, '') + '%';
+            document.getElementById('result-heading').textContent = timeUp ? "⏰ समय समाप्त! (Time's Up!)" : "🎉 टेस्ट पूरा हुआ!";
+            document.getElementById('final-score').textContent = `${correct}/${quizData.length}`;
+            document.getElementById('final-percentage').textContent = pctDisplay;
+            document.getElementById('final-accuracy').textContent = accDisplay;
+            document.getElementById('res-total').textContent = quizData.length;
+            document.getElementById('res-correct').textContent = correct;
+            document.getElementById('res-wrong').textContent = wrong;
+            document.getElementById('res-skipped').textContent = skipped;
+            document.getElementById('tab-all-count').textContent = quizData.length;
+            document.getElementById('tab-correct-count').textContent = correct;
+            document.getElementById('tab-wrong-count').textContent = wrong;
+            document.getElementById('tab-skipped-count').textContent = skipped;
+            document.getElementById('tab-weak-count').textContent = weakCount;
+            saveAndDisplayBestScore(correct, quizData.length, pctDisplay.replace('%', ''));
+            let remark = "";
+            if (percentage >= 80) remark = `🌟 शानदार! ${quizData.length} में से बहुत बेहतरीन स्कोर है।`;
+            else if (percentage >= 60) remark = "👍 बहुत बढ़िया! Answer Key से वर्तनी ट्रिक्स दोहराएँ।";
+            else remark = "📚 Weak Questions टैब में जाकर प्रत्येक शब्द की सही वर्तनी ('ie'/'ei' व Silent Letters) का अभ्यास करें।";
+            document.getElementById('result-remark').textContent = remark;
+            const tabs = document.querySelectorAll('#ak-filter-tabs .filter-btn');
+            tabs.forEach(b => b.className = 'filter-btn');
+            tabs[0].classList.add('active-all');
+            renderAnswerKey('all');
+            switchResultView('score');
+            document.getElementById('result-modal').style.display = 'flex';
+        }
+        (function initStartBanner() {
+            const best = getBestScoreData();
+            if (best) {
+                const el = document.getElementById('start-best-record');
+                if (el) {
+                    el.textContent = `🏆 पिछला सर्वश्रेष्ठ रिकॉर्ड: ${best.score}/${best.total} (${best.pct}%)`;
+                    el.style.display = 'block';
+                }
+            }
+        })();
+    </script>
+</body>
+</html>
