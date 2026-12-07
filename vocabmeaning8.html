@@ -1,0 +1,2049 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NKS Galaxy - SSC Word Meaning Test (701-800) & Revision</title>
+    <style>
+        :root {
+            --primary: #1a237e;
+            --secondary: #3949ab;
+            --accent: #ff6f00;
+            --success: #2e7d32;
+            --danger: #c62828;
+            --warning: #ef6c00;
+            --light: #f0f4f8;
+            --dark: #212121;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        /* Sticky Header */
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: linear-gradient(135deg, #0d47a1, #1a237e);
+            color: white;
+            padding: 8px 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .header-left {
+            font-size: 0.8rem;
+            background: rgba(255,255,255,0.15);
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            line-height: 1.3;
+            flex-shrink: 0;
+        }
+        .header-center {
+            text-align: center;
+            flex-grow: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .coaching-ticker-visual {
+            width: 100%;
+            max-width: 280px;
+            overflow: hidden;
+            white-space: nowrap;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1.5px solid rgba(255, 235, 59, 0.75);
+            border-radius: 999px;
+            padding: 3px 10px;
+            margin-bottom: 3px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        .coaching-slide-track {
+            display: inline-block;
+            padding-left: 100%;
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: #ffeb3b;
+            text-shadow: 0 0 8px rgba(255, 235, 59, 0.45), 1px 2px 4px rgba(0,0,0,0.6);
+            line-height: 1.25;
+            animation: slideTextLeft 9s linear infinite;
+            will-change: transform;
+        }
+        @keyframes slideTextLeft {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-100%); }
+        }
+        .sub-title {
+            font-size: 0.82rem;
+            color: #e3f2fd;
+            font-weight: 600;
+            margin-top: 1px;
+        }
+        .timer-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #00000080;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-top: 4px;
+            border: 2px solid #4fc3f7;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+        .timer-danger {
+            background: #b71c1c !important;
+            border-color: #ffeb3b !important;
+            color: #ffffff !important;
+            animation: blinker 0.6s linear infinite;
+        }
+        @keyframes blinker {
+            50% { opacity: 0.2; transform: scale(1.06); }
+        }
+        .header-right {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            max-width: 92px;
+            flex-shrink: 0;
+        }
+        .babasaheb-frame {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            border: 3px solid #ffeb3b;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+            flex-shrink: 0;
+        }
+        .babasaheb-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .quote-ticker-visual {
+            width: 88px;
+            overflow: hidden;
+            white-space: nowrap;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 235, 59, 0.65);
+            border-radius: 999px;
+            padding: 1px 4px;
+        }
+        .quote-slide-track {
+            display: inline-block;
+            padding-left: 100%;
+            font-size: 0.56rem;
+            font-weight: 700;
+            color: #ffeb3b;
+            line-height: 1.25;
+            animation: slideTextLeft 11s linear infinite;
+        }
+        /* Progress Bar */
+        .progress-wrapper {
+            width: 100%;
+            background: #cfd8dc;
+            height: 6px;
+        }
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #00c853, #64dd17);
+            transition: width 0.3s ease;
+        }
+        /* Start Screen Overlay */
+        #start-screen {
+            position: fixed;
+            inset: 0;
+            background: rgba(13, 71, 161, 0.96);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 12px;
+            overflow-y: auto;
+        }
+        .start-card {
+            background: white;
+            color: var(--dark);
+            padding: 20px 22px;
+            border-radius: 16px;
+            max-width: 640px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            border-top: 6px solid #ff6f00;
+            margin: auto;
+        }
+        .start-coaching-badge {
+            display: inline-block;
+            background: #1a237e;
+            color: #ffeb3b;
+            padding: 5px 16px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 1.05rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        .start-card h2 {
+            color: var(--primary);
+            margin-bottom: 6px;
+            font-size: 1.16rem;
+        }
+        .best-record-banner {
+            background: #fff8e1;
+            border: 1px solid #ffd54f;
+            color: #e65100;
+            padding: 7px 12px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            margin: 8px 0;
+        }
+        /* Revision Button & Full Revision Modal */
+        .btn-open-revision {
+            width: 100%;
+            background: linear-gradient(135deg, #00695c, #00897b);
+            color: #ffffff;
+            border: 2px solid #a7ffeb;
+            padding: 11px 16px;
+            border-radius: 12px;
+            font-size: 0.98rem;
+            font-weight: 800;
+            cursor: pointer;
+            margin: 8px 0;
+            box-shadow: 0 3px 10px rgba(0, 105, 92, 0.3);
+            transition: transform 0.15s, background 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-open-revision:hover {
+            transform: translateY(-1px);
+            background: linear-gradient(135deg, #004d40, #00695c);
+        }
+        #revision-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 25, 65, 0.94);
+            z-index: 2600;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 12px;
+            overflow-y: auto;
+        }
+        .revision-modal-card {
+            background: #ffffff;
+            color: var(--dark);
+            max-width: 780px;
+            width: 100%;
+            max-height: 92vh;
+            border-radius: 16px;
+            border-top: 6px solid #00897b;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.45);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .revision-modal-header {
+            background: linear-gradient(135deg, #004d40, #00695c);
+            color: white;
+            padding: 13px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .revision-modal-header h3 {
+            font-size: 1.02rem;
+            color: #ffeb3b;
+        }
+        .btn-close-rev {
+            background: #c62828;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+        .revision-toolbar {
+            background: #e0f2f1;
+            padding: 10px 14px;
+            border-bottom: 1px solid #b2dfdb;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .rev-search-input {
+            flex: 1 1 200px;
+            padding: 7px 12px;
+            border-radius: 8px;
+            border: 1.5px solid #00796b;
+            font-size: 0.88rem;
+            font-weight: 600;
+            outline: none;
+        }
+        .rev-range-select {
+            padding: 7px 10px;
+            border-radius: 8px;
+            border: 1.5px solid #00796b;
+            font-size: 0.86rem;
+            font-weight: 700;
+            background: white;
+            color: #004d40;
+            cursor: pointer;
+        }
+        .rev-toggle-btn {
+            padding: 7px 11px;
+            border-radius: 8px;
+            border: 1.5px solid #00695c;
+            background: #ffffff;
+            color: #004d40;
+            font-weight: 800;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+        .rev-toggle-btn.active {
+            background: #00695c;
+            color: #ffffff;
+        }
+        .revision-modal-body {
+            padding: 14px 16px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            background: #f5f9f8;
+        }
+        .rev-card {
+            background: #ffffff;
+            border: 1px solid #cfd8dc;
+            border-left: 5px solid #00695c;
+            border-radius: 10px;
+            padding: 10px 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .rev-word-info {
+            flex: 1 1 240px;
+        }
+        .rev-num {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: #00695c;
+            margin-bottom: 2px;
+        }
+        .rev-hindi {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #1a237e;
+        }
+        .rev-english {
+            font-size: 0.96rem;
+            font-weight: 800;
+            color: #2e7d32;
+            margin-top: 2px;
+        }
+        .rev-english.hidden-meaning {
+            background: #eceff1;
+            color: #eceff1;
+            border-radius: 5px;
+            padding: 1px 6px;
+            user-select: none;
+        }
+        .rev-actions {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .btn-rev-speak {
+            background: #e8eaf6;
+            color: #1a237e;
+            border: 1.5px solid #3949ab;
+            border-radius: 16px;
+            padding: 4px 10px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-rev-speak:hover {
+            background: #1a237e;
+            color: white;
+        }
+        .btn-rev-peek {
+            background: #fff8e1;
+            color: #e65100;
+            border: 1.5px solid #ffb300;
+            border-radius: 16px;
+            padding: 4px 10px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .revision-modal-footer {
+            padding: 11px 18px;
+            background: #eceff1;
+            border-top: 1px solid #cfd8dc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        /* Custom Test Setup Box */
+        .setup-box {
+            background: #f5f7ff;
+            border: 2px solid #c5cae9;
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin: 10px 0;
+            text-align: left;
+        }
+        .setup-title {
+            font-weight: 800;
+            color: #1a237e;
+            font-size: 0.92rem;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .setup-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        @media (max-width: 480px) {
+            .setup-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .setup-field label {
+            display: block;
+            font-size: 0.83rem;
+            font-weight: 700;
+            color: #283593;
+            margin-bottom: 4px;
+        }
+        .setup-select {
+            width: 100%;
+            padding: 9px 10px;
+            border-radius: 8px;
+            border: 2px solid #7986cb;
+            background: white;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #1a237e;
+            cursor: pointer;
+            outline: none;
+        }
+        .setup-select:focus {
+            border-color: #ff6f00;
+        }
+        .start-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            margin-top: 12px;
+        }
+        .btn-quick-10 {
+            background: linear-gradient(135deg, #2e7d32, #43a047);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 1.01rem;
+            font-weight: 800;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(46, 125, 50, 0.35);
+            transition: transform 0.15s;
+        }
+        .btn-quick-10:hover {
+            transform: translateY(-1px);
+        }
+        .btn-start {
+            background: linear-gradient(135deg, #ff6f00, #ff8f00);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1.01rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 111, 0, 0.4);
+            transition: transform 0.15s;
+        }
+        .btn-start:hover {
+            transform: translateY(-1px);
+        }
+        .start-card ul.info-list {
+            text-align: left;
+            margin: 8px 0 4px 18px;
+            line-height: 1.5;
+            font-size: 0.84rem;
+            color: #333;
+        }
+        /* Main Container */
+        .container {
+            max-width: 800px;
+            width: 100%;
+            margin: 15px auto;
+            padding: 0 12px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+        .question-palette {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            justify-content: center;
+            max-height: 125px;
+            overflow-y: auto;
+        }
+        .palette-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            border: 1px solid #bbb;
+            background: #f5f5f5;
+            font-weight: bold;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+        .palette-btn.active { border: 2px solid #000; transform: scale(1.1); }
+        .palette-btn.p-correct { background: #2e7d32; color: white; border-color: #2e7d32; }
+        .palette-btn.p-wrong { background: #c62828; color: white; border-color: #c62828; }
+        .palette-btn.p-pending { background: #ffb300; color: black; border-color: #ff8f00; }
+        .palette-btn.p-review { outline: 2px solid #7b1fa2; box-shadow: 0 0 0 2px #e1bee7; }
+        .question-card {
+            background: white;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-top: 6px solid var(--primary);
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+        .q-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .q-header-left {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .q-header-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .q-number-tag {
+            background: var(--primary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.88rem;
+            font-weight: bold;
+        }
+        .q-type-tag {
+            background: #e3f2fd;
+            color: #0d47a1;
+            border: 1px solid #90caf9;
+            padding: 3px 10px;
+            border-radius: 14px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+        .q-status {
+            font-size: 0.85rem;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: bold;
+            background: #e8eaf6;
+            color: var(--primary);
+        }
+        .btn-review {
+            font-size: 0.82rem;
+            padding: 5px 10px;
+            border-radius: 12px;
+            border: 1.5px solid #7b1fa2;
+            background: #f3e5f5;
+            color: #4a148c;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-review.marked {
+            background: #7b1fa2;
+            color: white;
+        }
+        .q-title-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .q-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #111;
+            line-height: 1.45;
+        }
+        .hindi-prompt-highlight {
+            color: #0d47a1;
+            font-weight: 800;
+        }
+        .btn-q-speak {
+            background: #e8eaf6;
+            color: var(--primary);
+            border: 2px solid var(--secondary);
+            border-radius: 20px;
+            padding: 6px 12px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: 0.15s;
+        }
+        .btn-q-speak:hover {
+            background: var(--primary);
+            color: white;
+        }
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        @media (min-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        .option-btn {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            padding: 12px 14px;
+            text-align: left;
+            font-size: 1.02rem;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+        .option-btn:hover:not(:disabled) {
+            background: #e3f2fd;
+            border-color: #2196f3;
+        }
+        .option-btn:disabled {
+            cursor: not-allowed;
+        }
+        .opt-label {
+            background: var(--primary);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        .suspense-slot {
+            margin-top: 14px;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+        }
+        .suspense-box {
+            width: 100%;
+            min-height: 54px;
+            padding: 11px 14px;
+            border-radius: 8px;
+            background: #fff3e0;
+            border: 2px dashed #ff9800;
+            text-align: left;
+            font-weight: 600;
+            color: #e65100;
+            font-size: 0.94rem;
+            line-height: 1.5;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+        }
+        .suspense-box.pending-center {
+            text-align: center;
+            align-items: center;
+            font-weight: bold;
+        }
+        .explanation-highlight {
+            background: rgba(255, 255, 255, 0.78);
+            padding: 6px 10px;
+            border-radius: 6px;
+            color: #1a237e;
+            font-weight: 600;
+            border-left: 3px solid #1a237e;
+        }
+        .suspense-placeholder {
+            width: 100%;
+            min-height: 54px;
+            visibility: hidden;
+        }
+        .opt-selected-pending {
+            background: #fff8e1 !important;
+            border-color: #ffb300 !important;
+        }
+        .opt-correct {
+            background: #e8f5e9 !important;
+            border-color: #2e7d32 !important;
+            color: #1b5e20 !important;
+            font-weight: bold;
+        }
+        .opt-correct .opt-label { background: #2e7d32 !important; }
+        .opt-wrong {
+            background: #ffebee !important;
+            border-color: #c62828 !important;
+            color: #b71c1c !important;
+            text-decoration: line-through;
+        }
+        .opt-wrong .opt-label { background: #c62828 !important; }
+        .nav-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid #eee;
+            flex-shrink: 0;
+            width: 100%;
+        }
+        .nav-btn {
+            flex: 1 1 0;
+            min-width: 0;
+            padding: 11px 10px;
+            font-size: 0.94rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .btn-back {
+            background: #546e7a;
+            color: white;
+        }
+        .btn-back:disabled {
+            background: #cfd8dc;
+            color: #90a4ae;
+            cursor: not-allowed;
+        }
+        .btn-next {
+            background: var(--primary);
+            color: white;
+        }
+        .btn-submit {
+            background: var(--success);
+            color: white;
+        }
+        @media (max-width: 480px) {
+            .sticky-header { padding: 6px 8px; gap: 5px; }
+            .header-left { font-size: 0.7rem; padding: 4px 6px; }
+            .coaching-ticker-visual { max-width: 165px; padding: 2px 6px; }
+            .coaching-slide-track { font-size: 0.9rem; letter-spacing: 0.4px; }
+            .sub-title { font-size: 0.66rem; }
+            .timer-container { font-size: 0.9rem; padding: 3px 9px; }
+            .babasaheb-frame { width: 42px; height: 42px; }
+            .quote-ticker-visual { width: 70px; }
+            .question-card { padding: 14px 12px; }
+            .q-title { font-size: 1.03rem; }
+            .btn-q-speak { padding: 5px 9px; font-size: 0.78rem; }
+            .nav-controls { gap: 6px; }
+            .nav-btn { padding: 10px 6px; font-size: 0.78rem; gap: 3px; }
+        }
+        /* Full-Screen Result & Answer Key View */
+        #result-modal {
+            position: fixed;
+            inset: 0;
+            background: var(--light);
+            z-index: 3000;
+            display: none;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+        .result-top-bar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: linear-gradient(135deg, #0d47a1, #1a237e);
+            color: white;
+            padding: 10px 14px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+        }
+        .result-top-inner {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .main-view-tabs {
+            display: flex;
+            gap: 8px;
+            flex-grow: 1;
+            justify-content: center;
+        }
+        .main-tab-btn {
+            flex: 1;
+            max-width: 240px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 2px solid rgba(255,255,255,0.35);
+            background: rgba(255,255,255,0.12);
+            color: white;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .main-tab-btn.active {
+            background: #ffeb3b;
+            color: #1a237e;
+            border-color: #ffeb3b;
+        }
+        .btn-retry-small {
+            background: #ff6f00;
+            color: white;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        .btn-home-small {
+            background: #00897b;
+            color: white;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        .result-page-body {
+            max-width: 800px;
+            width: 100%;
+            margin: 14px auto 30px;
+            padding: 0 12px;
+            flex-grow: 1;
+        }
+        .score-panel {
+            background: white;
+            padding: 24px 18px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            border-top: 6px solid #1a237e;
+        }
+        .score-summary-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            margin: 16px 0;
+        }
+        .score-circle {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1a237e, #3949ab);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border: 5px solid #ffeb3b;
+        }
+        .score-circle.percent-circle {
+            background: linear-gradient(135deg, #00695c, #00897b);
+            border-color: #a7ffeb;
+        }
+        .score-circle.accuracy-circle {
+            background: linear-gradient(135deg, #4a148c, #7b1fa2);
+            border-color: #ea80fc;
+        }
+        .score-circle span { font-size: 0.76rem; font-weight: normal; margin-top: 2px; }
+        .result-details {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: #f5f7fa;
+            padding: 12px;
+            border-radius: 10px;
+            margin: 14px 0;
+            font-weight: bold;
+            font-size: 0.98rem;
+        }
+        .best-score-box {
+            background: #e8f5e9;
+            border: 1.5px solid #81c784;
+            color: #1b5e20;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            margin-bottom: 16px;
+        }
+        .result-btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+        .answer-key-panel {
+            display: none;
+            background: white;
+            padding: 16px 14px;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            border-top: 6px solid #2e7d32;
+        }
+        .ak-header-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        .filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 7px;
+            margin-bottom: 14px;
+        }
+        .filter-btn {
+            padding: 8px 12px;
+            border-radius: 20px;
+            border: 2px solid #cfd8dc;
+            background: #ffffff;
+            font-weight: 700;
+            font-size: 0.84rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .filter-btn.active-all { background: #1a237e; color: white; border-color: #1a237e; }
+        .filter-btn.active-correct { background: #2e7d32; color: white; border-color: #2e7d32; }
+        .filter-btn.active-wrong { background: #c62828; color: white; border-color: #c62828; }
+        .filter-btn.active-skipped { background: #ef6c00; color: white; border-color: #ef6c00; }
+        .filter-btn.active-weak { background: #4a148c; color: white; border-color: #4a148c; }
+        .ak-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .ak-item {
+            background: #fafafa;
+            border: 1px solid #e0e0e0;
+            border-left: 6px solid #757575;
+            border-radius: 10px;
+            padding: 12px 14px;
+        }
+        .ak-item.ak-correct { border-left-color: #2e7d32; background: #f1f8e9; }
+        .ak-item.ak-wrong { border-left-color: #c62828; background: #ffebee; }
+        .ak-item.ak-skipped { border-left-color: #ef6c00; background: #fff3e0; }
+        .ak-q-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        .ak-q-text {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #111;
+        }
+        .ak-badge {
+            font-size: 0.76rem;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 12px;
+            white-space: nowrap;
+        }
+        .badge-correct { background: #2e7d32; color: white; }
+        .badge-wrong { background: #c62828; color: white; }
+        .badge-skipped { background: #ef6c00; color: white; }
+        .ak-ans-row {
+            font-size: 0.92rem;
+            line-height: 1.55;
+            color: #333;
+        }
+        .ak-note-text {
+            margin-top: 6px;
+            padding: 7px 10px;
+            background: #e3f2fd;
+            border-left: 4px solid #0d47a1;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            color: #0d47a1;
+            font-weight: 600;
+        }
+        .ak-actions-row {
+            margin-top: 9px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .btn-mini-speak {
+            background: #ffffff;
+            border: 1.5px solid #90a4ae;
+            color: #1a237e;
+            border-radius: 16px;
+            padding: 4px 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .btn-mini-speak.q-speak-ak:hover {
+            background: #1a237e;
+            color: #ffffff;
+            border-color: #1a237e;
+        }
+        .btn-mini-speak.correct-ans-ak {
+            border-color: #81c784;
+            color: #1b5e20;
+        }
+        .btn-mini-speak.correct-ans-ak:hover {
+            background: #2e7d32;
+            color: #ffffff;
+            border-color: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+    <!-- Pre-Test Full Word Meaning Revision Modal (701 to 800) -->
+    <div id="revision-modal">
+        <div class="revision-modal-card">
+            <div class="revision-modal-header">
+                <h3>📚 Word Meaning Revision (शब्द 701 से 800 — हिंदी ↔ English)</h3>
+                <button type="button" class="btn-close-rev" onclick="closeRevisionModal()">✖ बंद करें</button>
+            </div>
+            <div class="revision-toolbar">
+                <input type="text" id="rev-search" class="rev-search-input" placeholder="🔍 हिंदी या English शब्द खोजें..." oninput="renderRevisionList()">
+                <select id="rev-range" class="rev-range-select" onchange="renderRevisionList()">
+                    <option value="all" selected>सभी 100 शब्द (701–800)</option>
+                    <option value="701-725">701 से 725</option>
+                    <option value="726-750">726 से 750</option>
+                    <option value="751-775">751 से 775</option>
+                    <option value="776-800">776 से 800</option>
+                </select>
+                <button type="button" id="rev-hide-btn" class="rev-toggle-btn" onclick="toggleHideEnglish()">🙈 English छुपाएँ / दिखाएँ</button>
+            </div>
+            <div class="revision-modal-body" id="revision-list-container"></div>
+            <div class="revision-modal-footer">
+                <span id="rev-count-label" style="font-size: 0.85rem; font-weight: 700; color: #004d40;">दिखाए गए शब्द: 100 / 100</span>
+                <button type="button" class="btn-start" style="padding: 9px 18px; font-size: 0.92rem;" onclick="closeRevisionModal(); startCustomTest();">✅ Revision पूरा, टेस्ट शुरू करें</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Start Screen -->
+    <div id="start-screen">
+        <div class="start-card">
+            <div class="start-coaching-badge">🌌 NKS Galaxy</div>
+            <h2>📘 SSC Word Meaning Test — 701 से 800 (Hindi → English)</h2>
+            <p style="font-size: 0.9rem; color: #333;"><strong>हिंदी अर्थ</strong> देखकर सही <strong>English Word / Idiom</strong> चुनें — PDF (701–800) पर आधारित</p>
+
+            <!-- Revision Option Before Starting Test -->
+            <button type="button" class="btn-open-revision" onclick="openRevisionModal()">
+                📚 टेस्ट शुरू करने से पहले सभी 701–800 Word Meaning का Revision करें
+            </button>
+
+            <div id="start-best-record" class="best-record-banner" style="display: none;"></div>
+
+            <!-- Custom Question & Timer Selector -->
+            <div class="setup-box">
+                <div class="setup-title">⚙️ प्रश्न संख्या और Timer चुनें</div>
+                <div class="setup-grid">
+                    <div class="setup-field">
+                        <label for="q-count-select">📝 प्रश्नों की संख्या (10 से 100):</label>
+                        <select id="q-count-select" class="setup-select" onchange="syncRecommendedTime()">
+                            <option value="10" selected>10 प्रश्न</option>
+                            <option value="20">20 प्रश्न</option>
+                            <option value="30">30 प्रश्न</option>
+                            <option value="40">40 प्रश्न</option>
+                            <option value="50">50 प्रश्न</option>
+                            <option value="60">60 प्रश्न</option>
+                            <option value="70">70 प्रश्न</option>
+                            <option value="80">80 प्रश्न</option>
+                            <option value="90">90 प्रश्न</option>
+                            <option value="100">100 प्रश्न (सभी 701–800)</option>
+                        </select>
+                    </div>
+                    <div class="setup-field">
+                        <label for="time-select">⏱️ Timer चुनें (2, 4, 6, 8, 10–20 मिनट):</label>
+                        <select id="time-select" class="setup-select">
+                            <option value="2" selected>2 मिनट (02:00)</option>
+                            <option value="4">4 मिनट (04:00)</option>
+                            <option value="6">6 मिनट (06:00)</option>
+                            <option value="8">8 मिनट (08:00)</option>
+                            <option value="10">10 मिनट (10:00)</option>
+                            <option value="12">12 मिनट (12:00)</option>
+                            <option value="14">14 मिनट (14:00)</option>
+                            <option value="16">16 मिनट (16:00)</option>
+                            <option value="18">18 मिनट (18:00)</option>
+                            <option value="20">20 मिनट (20:00)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="start-actions">
+                    <button class="btn-start" onclick="startCustomTest()">🚀 टेस्ट शुरू करें (Start Test)</button>
+                    <button class="btn-quick-10" onclick="startDefault10Test()">⚡ Quick Start: 10 Random प्रश्न (2 मिनट)</button>
+                </div>
+            </div>
+
+            <ul class="info-list">
+                <li>प्रश्न में <strong>हिंदी अर्थ</strong> पूछा जाएगा और 4 विकल्पों में से सही <strong>English शब्द/मुहावरा</strong> चुनना होगा।</li>
+                <li>टेस्ट शुरू करने से पहले ऊपर दिए गए <strong>Revision</strong> बटन से सभी 701–800 शब्दों को दोहराया या छिपाकर स्वयं जाँचा जा सकता है।</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Sticky Header -->
+    <header class="sticky-header">
+        <div class="header-left" id="real-time-clock">
+            Loading...
+        </div>
+        <div class="header-center">
+            <div class="coaching-ticker-visual" title="NKS Galaxy">
+                <div class="coaching-slide-track">NKS Galaxy</div>
+            </div>
+            <div class="sub-title" id="header-sub-title">Word Meaning Test 701-800 (10 MCQs)</div>
+            <div class="timer-container" id="main-timer-box">
+                ⏱️ <span id="main-timer">02:00</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="babasaheb-frame" title="डॉ. भीमराव अंबेडकर">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Dr._Bhimrao_Ambedkar.jpg"
+                     alt="Babasaheb"
+                     onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%231a237e%22/><text x=%2250%22 y=%2255%22 font-size=%2216%22 fill=%22%23ffeb3b%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-weight=%22bold%22>जय भीम</text></svg>'">
+            </div>
+            <div class="quote-ticker-visual" title="शिक्षा वह शेरनी का दूध है, जो जितना पिएगा, वह उतना ही दहाड़ेगा">
+                <div class="quote-slide-track">शिक्षा वह शेरनी का दूध है, जो जितना पिएगा, वह उतना ही दहाड़ेगा</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="progress-wrapper">
+        <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <div class="stats-bar">
+            <span>📝 हल: <span id="attempted-count">0</span>/<span id="total-q-display">10</span></span>
+            <span style="color: var(--success);">✅ सही: <span id="correct-count">0</span></span>
+            <span style="color: var(--danger);">❌ गलत: <span id="wrong-count">0</span></span>
+        </div>
+        <div class="question-palette" id="question-palette"></div>
+        <div class="question-card" id="single-question-box"></div>
+    </div>
+
+    <!-- Full-Screen Result & Answer Key Modal -->
+    <div id="result-modal">
+        <div class="result-top-bar">
+            <div class="result-top-inner">
+                <div class="main-view-tabs">
+                    <button id="tab-btn-score" class="main-tab-btn active" onclick="switchResultView('score')">📊 Score & %</button>
+                    <button id="tab-btn-key" class="main-tab-btn" onclick="switchResultView('key')">📑 Answer Key & व्याख्या</button>
+                </div>
+                <button class="btn-retry-small" onclick="restartSameSettings()">🔄 फिर से दें</button>
+                <button class="btn-home-small" onclick="openSetupScreen()">⚙️ सेटिंग / Revision</button>
+            </div>
+        </div>
+        <div class="result-page-body">
+            <div id="score-panel" class="score-panel">
+                <div class="start-coaching-badge" style="font-size: 0.95rem;">🌌 NKS Galaxy</div>
+                <h2 id="result-heading" style="color: var(--primary); margin-top: 6px;">🎉 टेस्ट पूरा हुआ!</h2>
+                <div class="score-summary-grid">
+                    <div class="score-circle">
+                        <div id="final-score">0/10</div>
+                        <span>अंक (Score)</span>
+                    </div>
+                    <div class="score-circle percent-circle">
+                        <div id="final-percentage">0%</div>
+                        <span>प्रतिशत (%)</span>
+                    </div>
+                    <div class="score-circle accuracy-circle">
+                        <div id="final-accuracy">0%</div>
+                        <span>सटीकता (Accuracy)</span>
+                    </div>
+                </div>
+                <div class="result-details">
+                    <span style="color: #1a237e;">📋 कुल: <span id="res-total">10</span></span>
+                    <span style="color: var(--success);">✅ सही: <span id="res-correct">0</span></span>
+                    <span style="color: var(--danger);">❌ गलत: <span id="res-wrong">0</span></span>
+                    <span style="color: var(--warning);">⏭️ छोड़े: <span id="res-skipped">0</span></span>
+                </div>
+                <div id="result-best-record" class="best-score-box"></div>
+                <p id="result-remark" style="margin-bottom: 18px; font-weight: 700; color: #1a237e;"></p>
+                <div class="result-btn-row">
+                    <button class="btn-start" onclick="restartSameSettings()">🔄 इसी सेटिंग से फिर टेस्ट दें</button>
+                    <button class="btn-quick-10" onclick="openSetupScreen()">⚙️ प्रश्न व Timer बदलें / Revision</button>
+                </div>
+            </div>
+            <div id="answer-key-panel" class="answer-key-panel">
+                <div class="ak-header-title">📑 संपूर्ण उत्तर कुंजी व व्याख्या (Complete Answer Key & Explanation)</div>
+                <div class="filter-tabs" id="ak-filter-tabs">
+                    <button class="filter-btn active-all" onclick="filterAnswerKey('all', this)">सभी (<span id="tab-all-count">10</span>)</button>
+                    <button class="filter-btn" onclick="filterAnswerKey('correct', this)">✅ सही (<span id="tab-correct-count">0</span>)</button>
+                    <button class="filter-btn" onclick="filterAnswerKey('wrong', this)">❌ गलत (<span id="tab-wrong-count">0</span>)</button>
+                    <button class="filter-btn" onclick="filterAnswerKey('skipped', this)">⏭️ छोड़े (<span id="tab-skipped-count">0</span>)</button>
+                    <button class="filter-btn" onclick="filterAnswerKey('weak', this)">⚠️ Weak Questions (<span id="tab-weak-count">0</span>)</button>
+                </div>
+                <div class="ak-list" id="answer-key-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // PDF (2 SSC CGL English Vocab Prep ka Meaning) — Words 701 to 800
+        const vocab701to800 = [
+            { num: 701, en: "Loquacity", hi: "बातूनीपन / अधिक बोलने की आदत", distractors: ["Lucidity", "Ludicrous", "Luminous"] },
+            { num: 702, en: "Lucidity", hi: "स्पष्टता / पारदर्शिता", distractors: ["Loquacity", "Ludicrous", "Luminous"] },
+            { num: 703, en: "Ludicrous", hi: "हास्यास्पद / बेतुका / मज़ाकिया", distractors: ["Loquacity", "Lucidity", "Luminous"] },
+            { num: 704, en: "Luminous", hi: "चमकदार / प्रकाशमान", distractors: ["Loquacity", "Lucidity", "Ludicrous"] },
+            { num: 705, en: "Lurid", hi: "भड़कीला / डरावना / सनसनीखेज", distractors: ["Malevolent", "Malinger", "Malleable"] },
+            { num: 706, en: "Make a clean breast of", hi: "अपना अपराध या गलती साफ-साफ स्वीकार कर लेना", distractors: ["Nip in the bud", "Out of the blue", "Part and parcel"] },
+            { num: 707, en: "Malevolent", hi: "द्रोही / बुरा चाहने वाला / दुर्भावनापूर्ण", distractors: ["Lurid", "Malinger", "Malleable"] },
+            { num: 708, en: "Malinger", hi: "काम से बचने के लिए बीमारी का बहाना बनाना", distractors: ["Lurid", "Malevolent", "Malleable"] },
+            { num: 709, en: "Malleable", hi: "लचीला / जिसे आसानी से ढाला या बदला जा सके", distractors: ["Lurid", "Malevolent", "Malinger"] },
+            { num: 710, en: "Manifest", hi: "स्पष्ट / प्रकट / ज़ाहिर करना", distractors: ["Maverick", "Mellifluous", "Mercurial"] },
+            { num: 711, en: "Maverick", hi: "अपरंपरागत / स्वतंत्र विचारों वाला व्यक्ति", distractors: ["Manifest", "Mellifluous", "Mercurial"] },
+            { num: 712, en: "Mellifluous", hi: "मधुर / मीठा (आवाज़ या संगीत)", distractors: ["Manifest", "Maverick", "Mercurial"] },
+            { num: 713, en: "Mercurial", hi: "अस्थिर / चंचल / पल-पल मिज़ाज बदलने वाला", distractors: ["Manifest", "Maverick", "Mellifluous"] },
+            { num: 714, en: "Metamorphosis", hi: "कायापलट / रूप परिवर्तन", distractors: ["Misanthropist", "Misogynist", "Mollify"] },
+            { num: 715, en: "Misanthropist", hi: "मानव जाति से नफरत करने वाला", distractors: ["Metamorphosis", "Misogynist", "Mollify"] },
+            { num: 716, en: "Misogynist", hi: "स्त्रियों से घृणा करने वाला व्यक्ति", distractors: ["Metamorphosis", "Misanthropist", "Mollify"] },
+            { num: 717, en: "Mollify", hi: "शांत करना / गुस्सा कम करना / मनाना", distractors: ["Metamorphosis", "Misanthropist", "Misogynist"] },
+            { num: 718, en: "Morose", hi: "उदास / चिड़चिड़ा / खिन्न", distractors: ["Mundane", "Munificent", "Myopic"] },
+            { num: 719, en: "Mundane", hi: "सांसारिक / साधारण / नीरस", distractors: ["Morose", "Munificent", "Myopic"] },
+            { num: 720, en: "Munificent", hi: "अत्यंत उदार / बड़े दिल वाला / दानी", distractors: ["Morose", "Mundane", "Myopic"] },
+            { num: 721, en: "Myopic", hi: "अदूरदर्शी / केवल वर्तमान के बारे में सोचने वाला", distractors: ["Morose", "Mundane", "Munificent"] },
+            { num: 722, en: "Nebulous", hi: "अस्पष्ट / धुंधला / अनिश्चित", distractors: ["Nepotism", "Nexus", "Nonchalant"] },
+            { num: 723, en: "Nepotism", hi: "भाई-भतीजावाद / अपने रिश्तेदारों को अनुचित लाभ देना", distractors: ["Nebulous", "Nexus", "Nonchalant"] },
+            { num: 724, en: "Nexus", hi: "संबंध / कड़ी / केंद्र बिंदु", distractors: ["Nebulous", "Nepotism", "Nonchalant"] },
+            { num: 725, en: "Nip in the bud", hi: "किसी बुराई या समस्या को शुरुआत में ही नष्ट कर देना", distractors: ["Make a clean breast of", "Out of the blue", "Part and parcel"] },
+            { num: 726, en: "Nonchalant", hi: "बेपरवाह / उदासीन / शांत", distractors: ["Nebulous", "Nepotism", "Nexus"] },
+            { num: 727, en: "Notorious", hi: "कुख्यात / बदनाम", distractors: ["Noxious", "Nuance", "Obnoxious"] },
+            { num: 728, en: "Noxious", hi: "हानिकारक / विषैला / ज़हरीला", distractors: ["Notorious", "Nuance", "Obnoxious"] },
+            { num: 729, en: "Nuance", hi: "सूक्ष्म अंतर / बारीकी", distractors: ["Notorious", "Noxious", "Obnoxious"] },
+            { num: 730, en: "Obnoxious", hi: "अत्यंत अप्रिय / घृणित / अपमानजनक", distractors: ["Notorious", "Noxious", "Nuance"] },
+            { num: 731, en: "Obsequious", hi: "चापलूस / जी-हुज़ूरी करने वाला", distractors: ["Obsolete", "Obstinate", "Obstreperous"] },
+            { num: 732, en: "Obsolete", hi: "अप्रचलित / पुराना / जो अब उपयोग में न हो", distractors: ["Obsequious", "Obstinate", "Obstreperous"] },
+            { num: 733, en: "Obstinate", hi: "ज़िद्दी / हठी / अड़ियल", distractors: ["Obsequious", "Obsolete", "Obstreperous"] },
+            { num: 734, en: "Obstreperous", hi: "कोलाहलपूर्ण / अनियंत्रित / शोर मचाने वाला", distractors: ["Obsequious", "Obsolete", "Obstinate"] },
+            { num: 735, en: "Obtuse", hi: "मंदबुद्धि / कुंद / समझने में धीमा", distractors: ["Odious", "Officious", "Ominous"] },
+            { num: 736, en: "Odious", hi: "घृणित / नफरत के योग्य", distractors: ["Obtuse", "Officious", "Ominous"] },
+            { num: 737, en: "Officious", hi: "टांग अड़ाने वाला / बिना मांगे सलाह देने वाला", distractors: ["Obtuse", "Odious", "Ominous"] },
+            { num: 738, en: "Ominous", hi: "अशुभ / अमंगलसूचक / खतरनाक", distractors: ["Obtuse", "Odious", "Officious"] },
+            { num: 739, en: "Omnipotent", hi: "सर्वशक्तिमान / जिसके पास असीम शक्ति हो", distractors: ["Omnipresent", "Onerous", "Opaque"] },
+            { num: 740, en: "Omnipresent", hi: "सर्वव्यापी / जो हर जगह मौजूद हो", distractors: ["Omnipotent", "Onerous", "Opaque"] },
+            { num: 741, en: "Onerous", hi: "कष्टदायक / भारी / बोझिल (काम या जिम्मेदारी)", distractors: ["Omnipotent", "Omnipresent", "Opaque"] },
+            { num: 742, en: "Opaque", hi: "अपारदर्शी / अस्पष्ट / कठिन", distractors: ["Omnipotent", "Omnipresent", "Onerous"] },
+            { num: 743, en: "Opprobrium", hi: "अपमान / निंदा / बदनामी", distractors: ["Ostentatious", "Palatable", "Palliate"] },
+            { num: 744, en: "Ostentatious", hi: "दिखावटी / आडंबरपूर्ण / भड़कीला", distractors: ["Opprobrium", "Palatable", "Palliate"] },
+            { num: 745, en: "Out of the blue", hi: "अचानक / अप्रत्याशित रूप से", distractors: ["Make a clean breast of", "Nip in the bud", "Part and parcel"] },
+            { num: 746, en: "Palatable", hi: "स्वादिष्ट / रुचिकर / स्वीकार्य", distractors: ["Opprobrium", "Ostentatious", "Palliate"] },
+            { num: 747, en: "Palliate", hi: "कम करना / हल्का करना (दर्द या गंभीरता)", distractors: ["Palpable", "Panacea", "Pandemonium"] },
+            { num: 748, en: "Palpable", hi: "स्पष्ट / जिसे महसूस या स्पर्श किया जा सके", distractors: ["Palliate", "Panacea", "Pandemonium"] },
+            { num: 749, en: "Panacea", hi: "रामबाण / सभी समस्याओं या रोगों का एक इलाज", distractors: ["Palliate", "Palpable", "Pandemonium"] },
+            { num: 750, en: "Pandemonium", hi: "भारी शोरगुल / अव्यवस्था / कोलाहल", distractors: ["Palliate", "Palpable", "Panacea"] },
+            { num: 751, en: "Paradox", hi: "विरोधाभास / परस्पर विरोधी बात", distractors: ["Paragon", "Pariah", "Parochial"] },
+            { num: 752, en: "Paragon", hi: "आदर्श / उत्कृष्टता का नमूना", distractors: ["Paradox", "Pariah", "Parochial"] },
+            { num: 753, en: "Pariah", hi: "बहिष्कृत व्यक्ति / समाज से निकाला हुआ", distractors: ["Paradox", "Paragon", "Parochial"] },
+            { num: 754, en: "Parochial", hi: "संकीर्ण विचारधारा वाला / सीमित", distractors: ["Paradox", "Paragon", "Pariah"] },
+            { num: 755, en: "Part and parcel", hi: "अभिन्न अंग / आवश्यक हिस्सा", distractors: ["Make a clean breast of", "Nip in the bud", "Out of the blue"] },
+            { num: 756, en: "Paucity", hi: "कमी / अभाव / अल्पता", distractors: ["Pecuniary", "Pedestrian", "Pejorative"] },
+            { num: 757, en: "Pecuniary", hi: "आर्थिक / धन संबंधी", distractors: ["Paucity", "Pedestrian", "Pejorative"] },
+            { num: 758, en: "Pedestrian", hi: "नीरस / साधारण / पैदल चलने वाला", distractors: ["Paucity", "Pecuniary", "Pejorative"] },
+            { num: 759, en: "Pejorative", hi: "अपमानजनक / निंदात्मक", distractors: ["Paucity", "Pecuniary", "Pedestrian"] },
+            { num: 760, en: "Pellucid", hi: "अत्यंत स्पष्ट / पारदर्शी", distractors: ["Penchant", "Penitent", "Penury"] },
+            { num: 761, en: "Penchant", hi: "विशेष रुचि / झुकाव / लगाव", distractors: ["Pellucid", "Penitent", "Penury"] },
+            { num: 762, en: "Penitent", hi: "पश्चातापी / अपने किए पर शर्मिंदा", distractors: ["Pellucid", "Penchant", "Penury"] },
+            { num: 763, en: "Penury", hi: "दरिद्रता / अत्यधिक गरीबी", distractors: ["Pellucid", "Penchant", "Penitent"] },
+            { num: 764, en: "Perennial", hi: "चिरस्थायी / बारहमासी / लगातार चलने वाला", distractors: ["Perfidious", "Perfunctory", "Perilous"] },
+            { num: 765, en: "Perfidious", hi: "विश्वासघाती / धोखेबाज़ / नमकहराम", distractors: ["Perennial", "Perfunctory", "Perilous"] },
+            { num: 766, en: "Perfunctory", hi: "बेमन से किया गया / औपचारिक / लापरवाह", distractors: ["Perennial", "Perfidious", "Perilous"] },
+            { num: 767, en: "Perilous", hi: "खतरनाक / जोखिम भरा", distractors: ["Perennial", "Perfidious", "Perfunctory"] },
+            { num: 768, en: "Peripatetic", hi: "भ्रमणशील / एक जगह से दूसरी जगह घूमने वाला", distractors: ["Perjury", "Permeate", "Perspicacious"] },
+            { num: 769, en: "Perjury", hi: "झूठी गवाही / शपथ लेकर झूठ बोलना", distractors: ["Peripatetic", "Permeate", "Perspicacious"] },
+            { num: 770, en: "Permeate", hi: "व्याप्त होना / फैल जाना / रिसना", distractors: ["Peripatetic", "Perjury", "Perspicacious"] },
+            { num: 771, en: "Perspicacious", hi: "कुशाग्र बुद्धि / सूक्ष्मदर्शी / तेज़ समझ वाला", distractors: ["Peripatetic", "Perjury", "Permeate"] },
+            { num: 772, en: "Pertinacious", hi: "दृढ़ / हठी / अपनी बात पर अड़ा रहने वाला", distractors: ["Pertinent", "Peruse", "Pervasive"] },
+            { num: 773, en: "Pertinent", hi: "प्रासंगिक / उचित / विषय से जुड़ा हुआ", distractors: ["Pertinacious", "Peruse", "Pervasive"] },
+            { num: 774, en: "Peruse", hi: "ध्यानपूर्वक पढ़ना / जांचना", distractors: ["Pertinacious", "Pertinent", "Pervasive"] },
+            { num: 775, en: "Pervasive", hi: "सर्वव्यापी / हर जगह फैला हुआ", distractors: ["Pertinacious", "Pertinent", "Peruse"] },
+            { num: 776, en: "Petulant", hi: "चिड़चिड़ा / तुनकमिज़ाज / बात-बात पर गुस्सा होने वाला", distractors: ["Philanthropist", "Philistine", "Phlegmatic"] },
+            { num: 777, en: "Philanthropist", hi: "परोपकारी / मानव जाति से प्रेम करने वाला", distractors: ["Petulant", "Philistine", "Phlegmatic"] },
+            { num: 778, en: "Philistine", hi: "अशिक्षित / कला और साहित्य से अनभिज्ञ व्यक्ति", distractors: ["Petulant", "Philanthropist", "Phlegmatic"] },
+            { num: 779, en: "Phlegmatic", hi: "शांत / सुस्त / जो जल्दी उत्तेजित न हो", distractors: ["Petulant", "Philanthropist", "Philistine"] },
+            { num: 780, en: "Pious", hi: "धार्मिक / पवित्र / धर्मनिष्ठ", distractors: ["Pique", "Pithy", "Placate"] },
+            { num: 781, en: "Pique", hi: "चिढ़ / मनमुटाव / उत्सुकता जगाना", distractors: ["Pious", "Pithy", "Placate"] },
+            { num: 782, en: "Pithy", hi: "संक्षिप्त और सारगर्भित / अर्थपूर्ण", distractors: ["Pious", "Pique", "Placate"] },
+            { num: 783, en: "Placate", hi: "शांत करना / मनाना / संतुष्ट करना", distractors: ["Pious", "Pique", "Pithy"] },
+            { num: 784, en: "Platitude", hi: "घिसी-पिटी बात / साधारण कथन", distractors: ["Plausible", "Plethora", "Pliable"] },
+            { num: 785, en: "Plausible", hi: "विश्वसनीय / संभव / तर्कसंगत", distractors: ["Platitude", "Plethora", "Pliable"] },
+            { num: 786, en: "Plethora", hi: "अधिकता / भरमार / प्रचुरता", distractors: ["Platitude", "Plausible", "Pliable"] },
+            { num: 787, en: "Pliable", hi: "लचीला / आसानी से झुकने या मानने वाला", distractors: ["Platitude", "Plausible", "Plethora"] },
+            { num: 788, en: "Poignant", hi: "मार्मिक / दिल को छू लेने वाला / दर्दनाक", distractors: ["Polemic", "Ponderous", "Pragmatic"] },
+            { num: 789, en: "Polemic", hi: "विवाद / खंडन / तीखा तर्क-वितर्क", distractors: ["Poignant", "Ponderous", "Pragmatic"] },
+            { num: 790, en: "Ponderous", hi: "भारी-भरकम / नीरस / उबाऊ", distractors: ["Poignant", "Polemic", "Pragmatic"] },
+            { num: 791, en: "Pragmatic", hi: "व्यावहारिक / यथार्थवादी", distractors: ["Poignant", "Polemic", "Ponderous"] },
+            { num: 792, en: "Precarious", hi: "अनिश्चित / खतरनाक / अस्थिर", distractors: ["Preclude", "Precocious", "Predilection"] },
+            { num: 793, en: "Preclude", hi: "रोकना / असंभव बनाना / पहले से ही बंद कर देना", distractors: ["Precarious", "Precocious", "Predilection"] },
+            { num: 794, en: "Precocious", hi: "अकालपक्व / उम्र से पहले ही समझदार", distractors: ["Precarious", "Preclude", "Predilection"] },
+            { num: 795, en: "Predilection", hi: "विशेष पसंद / झुकाव / पक्षपात", distractors: ["Precarious", "Preclude", "Precocious"] },
+            { num: 796, en: "Preposterous", hi: "बेतुका / निरर्थक / हास्यास्पद", distractors: ["Presumptuous", "Prevaricate", "Proclivity"] },
+            { num: 797, en: "Presumptuous", hi: "धृष्ट / ढीठ / सीमा लांघने वाला", distractors: ["Preposterous", "Prevaricate", "Proclivity"] },
+            { num: 798, en: "Prevaricate", hi: "टालमटोल करना / सच छिपाना / घुमा-फिरा कर बात करना", distractors: ["Preposterous", "Presumptuous", "Proclivity"] },
+            { num: 799, en: "Proclivity", hi: "झुकाव / प्रवृत्ति / स्वाभाविक रुझान", distractors: ["Preposterous", "Presumptuous", "Prevaricate"] },
+            { num: 800, en: "Prodigal", hi: "फिजूलखर्च / अपव्ययी / खर्चीला", distractors: ["Precocious", "Predilection", "Prudent"] }
+        ];
+
+        const baseQuizData = vocab701to800.map(item => ({
+            type: `Word #${item.num} • Hindi → English`,
+            speakWord: item.en,
+            speakHindi: item.hi,
+            q: `हिंदी अर्थ "${item.hi}" के लिए सही English Word / Idiom चुनें:`,
+            options: [item.en, ...item.distractors],
+            ans: 0,
+            note: `"${item.hi}" का सही English शब्द/मुहावरा "${item.en}" है (PDF क्रम #${item.num})।`
+        }));
+
+        const labels = ["A", "B", "C", "D"];
+        const BEST_SCORE_KEY = "nks_galaxy_word_meaning_701_800_best_v1";
+        let selectedQuestionLimit = 10;
+        let selectedTimeMinutes = 2;
+        let quizData = [];
+        let userStates = [];
+        let currentIndex = 0;
+        let totalTime = 2 * 60;
+        let mainTimerInterval;
+        let activeSubTimers = [];
+        let isTestFinished = false;
+        let hideAllEnglishInRevision = false;
+        const revealedSingleRevision = new Set();
+
+        /* Revision Modal Logic */
+        function openRevisionModal() {
+            renderRevisionList();
+            document.getElementById('revision-modal').style.display = 'flex';
+        }
+        function closeRevisionModal() {
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            document.getElementById('revision-modal').style.display = 'none';
+        }
+        function toggleHideEnglish() {
+            hideAllEnglishInRevision = !hideAllEnglishInRevision;
+            revealedSingleRevision.clear();
+            const btn = document.getElementById('rev-hide-btn');
+            btn.classList.toggle('active', hideAllEnglishInRevision);
+            renderRevisionList();
+        }
+        function peekSingleRevision(num) {
+            if (revealedSingleRevision.has(num)) revealedSingleRevision.delete(num);
+            else revealedSingleRevision.add(num);
+            renderRevisionList();
+        }
+        function renderRevisionList() {
+            const container = document.getElementById('revision-list-container');
+            const query = (document.getElementById('rev-search').value || '').trim().toLowerCase();
+            const rangeVal = document.getElementById('rev-range').value;
+
+            let minNum = 701, maxNum = 800;
+            if (rangeVal !== 'all') {
+                const parts = rangeVal.split('-').map(Number);
+                minNum = parts[0];
+                maxNum = parts[1];
+            }
+
+            const filtered = vocab701to800.filter(w => {
+                if (w.num < minNum || w.num > maxNum) return false;
+                if (!query) return true;
+                return w.en.toLowerCase().includes(query) || w.hi.toLowerCase().includes(query) || String(w.num) === query;
+            });
+
+            document.getElementById('rev-count-label').textContent = `दिखाए गए शब्द: ${filtered.length} / ${vocab701to800.length}`;
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div style="text-align:center; padding:24px; color:#555; font-weight:700;">कोई शब्द नहीं मिला।</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(w => {
+                const isHidden = hideAllEnglishInRevision && !revealedSingleRevision.has(w.num);
+                const safeEn = w.en.replace(/'/g, "\\'");
+                const safeHi = w.hi.replace(/'/g, "\\'");
+                return `
+                    <div class="rev-card">
+                        <div class="rev-word-info">
+                            <div class="rev-num">शब्द #${w.num}</div>
+                            <div class="rev-hindi">${w.hi}</div>
+                            <div class="rev-english ${isHidden ? 'hidden-meaning' : ''}">${w.en}</div>
+                        </div>
+                        <div class="rev-actions">
+                            ${hideAllEnglishInRevision ? `<button type="button" class="btn-rev-peek" onclick="peekSingleRevision(${w.num})">${revealedSingleRevision.has(w.num) ? '🙈 छुपाएँ' : '👁️ देखें'}</button>` : ''}
+                            <button type="button" class="btn-rev-speak" onclick="speakText('${safeEn}', 'en-US', event)">🔊 English</button>
+                            <button type="button" class="btn-rev-speak" onclick="speakText('${safeHi}', 'hi-IN', event)">🔊 हिंदी</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function syncRecommendedTime() {
+            const qCount = parseInt(document.getElementById('q-count-select').value, 10);
+            const timeEl = document.getElementById('time-select');
+            if (qCount <= 10) timeEl.value = "2";
+            else if (qCount <= 20) timeEl.value = "4";
+            else if (qCount <= 30) timeEl.value = "6";
+            else if (qCount <= 40) timeEl.value = "8";
+            else if (qCount <= 50) timeEl.value = "10";
+            else if (qCount <= 60) timeEl.value = "12";
+            else if (qCount <= 70) timeEl.value = "14";
+            else if (qCount <= 80) timeEl.value = "16";
+            else if (qCount <= 90) timeEl.value = "18";
+            else timeEl.value = "20";
+        }
+
+        function speakText(text, lang = 'en-US', event) {
+            if (event) event.stopPropagation();
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.lang = lang;
+                utter.rate = 0.9;
+                window.speechSynthesis.speak(utter);
+            }
+        }
+
+        function getBestScoreData() {
+            try {
+                return JSON.parse(localStorage.getItem(BEST_SCORE_KEY)) || null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function saveAndDisplayBestScore(score, total, pct) {
+            const prev = getBestScoreData();
+            const pctNum = parseFloat(pct);
+            let best = prev;
+            let isNewRecord = false;
+            if (!prev || pctNum > parseFloat(prev.pct) || (pctNum === parseFloat(prev.pct) && score > prev.score)) {
+                best = { score, total, pct, date: new Date().toLocaleDateString('hi-IN') };
+                localStorage.setItem(BEST_SCORE_KEY, JSON.stringify(best));
+                isNewRecord = true;
+            }
+            const startBanner = document.getElementById('start-best-record');
+            const resBanner = document.getElementById('result-best-record');
+            const text = `🏆 सर्वश्रेष्ठ रिकॉर्ड: ${best.score}/${best.total} (${best.pct}%)`;
+            if (startBanner) {
+                startBanner.textContent = text;
+                startBanner.style.display = 'block';
+            }
+            if (resBanner) {
+                resBanner.textContent = isNewRecord ? `🎉 नया रिकॉर्ड! ${text}` : text;
+            }
+        }
+
+        function prepareRandomizedQuiz(limitCount) {
+            const cloned = baseQuizData.map(item => {
+                const correctText = item.options[item.ans];
+                const shuffledOpts = [...item.options];
+                for (let i = shuffledOpts.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [shuffledOpts[i], shuffledOpts[j]] = [shuffledOpts[j], shuffledOpts[i]];
+                }
+                return {
+                    type: item.type,
+                    speakWord: item.speakWord,
+                    speakHindi: item.speakHindi,
+                    q: item.q,
+                    options: shuffledOpts,
+                    ans: shuffledOpts.indexOf(correctText),
+                    note: item.note
+                };
+            });
+            for (let i = cloned.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [cloned[i], cloned[j]] = [cloned[j], cloned[i]];
+            }
+            const sliced = cloned.slice(0, Math.min(limitCount, cloned.length));
+            quizData = sliced.map((item, idx) => ({
+                ...item,
+                q: `${idx + 1}. ${item.q}`
+            }));
+            userStates = quizData.map(() => ({
+                status: 'unanswered',
+                selected: null,
+                countdown: 3,
+                markedReview: false
+            }));
+        }
+
+        /* Web Audio API Sound Effects */
+        let audioCtx;
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+        function playBeep(freq, duration, type = 'sine', vol = 0.25, delay = 0) {
+            if (!audioCtx) return;
+            const startTime = audioCtx.currentTime + delay;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, startTime);
+            gain.gain.setValueAtTime(vol, startTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(startTime);
+            osc.stop(startTime + duration);
+        }
+        function playLastTenSecBeep() { playBeep(980, 0.22, 'square', 0.28, 0); }
+        function playSuspenseTick() { playBeep(600, 0.06, 'sine', 0.12); }
+        function playCorrectSound() {
+            playBeep(523.25, 0.15, 'triangle', 0.25, 0);
+            playBeep(659.25, 0.25, 'triangle', 0.25, 0.12);
+        }
+        function playWrongSound() {
+            playBeep(220, 0.25, 'sawtooth', 0.2, 0);
+            playBeep(160, 0.35, 'sawtooth', 0.2, 0.18);
+        }
+        function playTimeUpSound() {
+            initAudio();
+            playBeep(784, 0.18, 'sawtooth', 0.28, 0);
+            playBeep(659.25, 0.18, 'sawtooth', 0.28, 0.20);
+            playBeep(523.25, 0.22, 'sawtooth', 0.28, 0.40);
+            playBeep(392, 0.45, 'square', 0.30, 0.65);
+        }
+
+        function updateRealTimeClock() {
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('hi-IN', { day: '2-digit', month: 'short' });
+            const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+            document.getElementById('real-time-clock').innerHTML = `📅 ${dateStr}<br>🕒 ${timeStr}`;
+        }
+        setInterval(updateRealTimeClock, 1000);
+        updateRealTimeClock();
+
+        function toggleReviewMark(idx) {
+            userStates[idx].markedReview = !userStates[idx].markedReview;
+            renderCurrentQuestion();
+        }
+        function renderPalette() {
+            const p = document.getElementById('question-palette');
+            p.innerHTML = '';
+            quizData.forEach((_, idx) => {
+                const st = userStates[idx];
+                let cls = 'palette-btn';
+                if (idx === currentIndex) cls += ' active';
+                if (st.status === 'pending') cls += ' p-pending';
+                else if (st.status === 'revealed') {
+                    cls += (st.selected === quizData[idx].ans) ? ' p-correct' : ' p-wrong';
+                }
+                if (st.markedReview) cls += ' p-review';
+                p.innerHTML += `<button class="${cls}" onclick="jumpToQuestion(${idx})">${idx + 1}</button>`;
+            });
+        }
+        function jumpToQuestion(idx) {
+            currentIndex = idx;
+            renderCurrentQuestion();
+        }
+        function renderCurrentQuestion() {
+            const box = document.getElementById('single-question-box');
+            const item = quizData[currentIndex];
+            const state = userStates[currentIndex];
+            let statusText = "अनसुलझा (Pending)";
+            let statusStyle = "background:#e8eaf6; color:#1a237e;";
+            let borderTopColor = "#1a237e";
+            if (state.status === 'pending') {
+                statusText = "जाँच हो रही है...";
+                statusStyle = "background:#fff3e0; color:#e65100;";
+                borderTopColor = "#ff9800";
+            } else if (state.status === 'revealed') {
+                if (state.selected === item.ans) {
+                    statusText = "✅ सही (Correct)";
+                    statusStyle = "background:#e8f5e9; color:#2e7d32;";
+                    borderTopColor = "#2e7d32";
+                } else {
+                    statusText = "❌ गलत (Wrong)";
+                    statusStyle = "background:#ffebee; color:#c62828;";
+                    borderTopColor = "#c62828";
+                }
+            }
+            box.style.borderTopColor = borderTopColor;
+            let optionsHTML = '';
+            const isLocked = (state.status !== 'unanswered' || isTestFinished);
+            item.options.forEach((optText, oIdx) => {
+                let btnClass = 'option-btn';
+                if (state.status === 'pending' && state.selected === oIdx) {
+                    btnClass += ' opt-selected-pending';
+                } else if (state.status === 'revealed') {
+                    if (oIdx === item.ans) btnClass += ' opt-correct';
+                    else if (oIdx === state.selected) btnClass += ' opt-wrong';
+                }
+                optionsHTML += `
+                    <button class="${btnClass}" ${isLocked ? 'disabled' : ''} onclick="selectOption(${currentIndex}, ${oIdx})">
+                        <span class="opt-label">${labels[oIdx]}</span>
+                        <span>${optText}</span>
+                    </button>
+                `;
+            });
+            let suspenseContentHTML = '<div class="suspense-placeholder"></div>';
+            const explanationHTML = item.note
+                ? `<div class="explanation-highlight">💡 <strong>व्याख्या:</strong> ${item.note}</div>`
+                : '';
+            if (state.status === 'pending') {
+                suspenseContentHTML = `
+                    <div class="suspense-box pending-center">
+                        ⏳ उत्तर की जाँच हो रही है... <strong>${state.countdown}</strong> सेकंड रुकें!
+                    </div>
+                `;
+            } else if (state.status === 'revealed') {
+                if (state.selected === item.ans) {
+                    suspenseContentHTML = `
+                        <div class="suspense-box" style="background:#e8f5e9; border-color:#2e7d32; color:#1b5e20;">
+                            <div>🎉 <strong>शाबाश!</strong> आपका उत्तर <strong>(${labels[state.selected]}) ${item.options[item.ans]}</strong> बिल्कुल सही है!</div>
+                            ${explanationHTML}
+                        </div>
+                    `;
+                } else {
+                    suspenseContentHTML = `
+                        <div class="suspense-box" style="background:#ffebee; border-color:#c62828; color:#b71c1c;">
+                            <div>❌ <strong>गलत!</strong> आपने <strong>(${labels[state.selected]})</strong> चुना। सही उत्तर <strong>(${labels[item.ans]}) ${item.options[item.ans]}</strong> है।</div>
+                            ${explanationHTML}
+                        </div>
+                    `;
+                }
+            }
+            const isFirst = (currentIndex === 0);
+            const isLast = (currentIndex === quizData.length - 1);
+            const nextOrSubmitBtn = isLast
+                ? `<button class="nav-btn btn-submit" onclick="finishTest()">🏁 सबमिट</button>`
+                : `<button class="nav-btn btn-next" onclick="nextQuestion()">अगला ➡️</button>`;
+            const reviewBtnClass = state.markedReview ? 'btn-review marked' : 'btn-review';
+            const reviewBtnLabel = state.markedReview ? '🔖 Marked' : '🔖 Review';
+            const spokenHindi = item.speakHindi.replace(/'/g, "\\'");
+            const formattedQ = item.q.replace(`"${item.speakHindi}"`, `<span class="hindi-prompt-highlight">"${item.speakHindi}"</span>`);
+
+            box.innerHTML = `
+                <div>
+                    <div class="q-header">
+                        <div class="q-header-left">
+                            <span class="q-number-tag">प्रश्न ${currentIndex + 1} / ${quizData.length}</span>
+                            <span class="q-type-tag">${item.type}</span>
+                        </div>
+                        <div class="q-header-right">
+                            <button type="button" class="${reviewBtnClass}" onclick="toggleReviewMark(${currentIndex})">${reviewBtnLabel}</button>
+                            <span class="q-status" style="${statusStyle}">${statusText}</span>
+                        </div>
+                    </div>
+                    <div class="q-title-row">
+                        <div class="q-title">${formattedQ}</div>
+                        <button type="button" class="btn-q-speak" onclick="speakText('${spokenHindi}', 'hi-IN', event)">🔊 हिंदी अर्थ सुनें</button>
+                    </div>
+                    <div class="options-grid">
+                        ${optionsHTML}
+                    </div>
+                    <div class="suspense-slot">
+                        ${suspenseContentHTML}
+                    </div>
+                </div>
+                <div class="nav-controls">
+                    <button class="nav-btn btn-back" ${isFirst ? 'disabled' : ''} onclick="prevQuestion()">⬅️ पिछला</button>
+                    <button class="nav-btn btn-submit" onclick="finishTest()">🏁 Finish</button>
+                    ${nextOrSubmitBtn}
+                </div>
+            `;
+            renderPalette();
+        }
+        function nextQuestion() {
+            if (currentIndex < quizData.length - 1) {
+                currentIndex++;
+                renderCurrentQuestion();
+            }
+        }
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderCurrentQuestion();
+            }
+        }
+        document.addEventListener('keydown', (e) => {
+            if (isTestFinished) return;
+            const startScreen = document.getElementById('start-screen');
+            const revModal = document.getElementById('revision-modal');
+            if ((startScreen && startScreen.style.display !== 'none') ||
+                (revModal && revModal.style.display === 'flex')) return;
+            const key = e.key.toUpperCase();
+            const optMap = { A: 0, B: 1, C: 2, D: 3 };
+            if (key in optMap) {
+                const st = userStates[currentIndex];
+                if (st && st.status === 'unanswered') {
+                    selectOption(currentIndex, optMap[key]);
+                }
+            } else if (e.key === 'ArrowRight') {
+                nextQuestion();
+            } else if (e.key === 'ArrowLeft') {
+                prevQuestion();
+            }
+        });
+        function launchTestWithConfig(qLimit, timeMins) {
+            selectedQuestionLimit = qLimit;
+            selectedTimeMinutes = timeMins;
+            initAudio();
+            prepareRandomizedQuiz(selectedQuestionLimit);
+            currentIndex = 0;
+            totalTime = selectedTimeMinutes * 60;
+            isTestFinished = false;
+            const minsStr = String(selectedTimeMinutes).padStart(2, '0');
+            document.getElementById('main-timer').textContent = `${minsStr}:00`;
+            document.getElementById('main-timer-box').classList.remove('timer-danger');
+            document.getElementById('header-sub-title').textContent = `Word Meaning Test 701-800 (${quizData.length} MCQs)`;
+            document.getElementById('total-q-display').textContent = quizData.length;
+            document.getElementById('revision-modal').style.display = 'none';
+            document.getElementById('start-screen').style.display = 'none';
+            updateStats();
+            renderCurrentQuestion();
+            startMainTimer();
+        }
+        function startCustomTest() {
+            const qCount = parseInt(document.getElementById('q-count-select').value, 10) || 10;
+            const mins = parseInt(document.getElementById('time-select').value, 10) || 2;
+            launchTestWithConfig(qCount, mins);
+        }
+        function startDefault10Test() {
+            launchTestWithConfig(10, 2);
+        }
+        function restartSameSettings() {
+            clearInterval(mainTimerInterval);
+            activeSubTimers.forEach(t => clearInterval(t));
+            activeSubTimers = [];
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            document.getElementById('result-modal').style.display = 'none';
+            launchTestWithConfig(selectedQuestionLimit, selectedTimeMinutes);
+        }
+        function openSetupScreen() {
+            clearInterval(mainTimerInterval);
+            activeSubTimers.forEach(t => clearInterval(t));
+            activeSubTimers = [];
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            document.getElementById('result-modal').style.display = 'none';
+            document.getElementById('start-screen').style.display = 'flex';
+        }
+        function startMainTimer() {
+            clearInterval(mainTimerInterval);
+            const timerDisplay = document.getElementById('main-timer');
+            const timerBox = document.getElementById('main-timer-box');
+            mainTimerInterval = setInterval(() => {
+                if (isTestFinished) {
+                    clearInterval(mainTimerInterval);
+                    return;
+                }
+                totalTime--;
+                const mins = Math.floor(Math.max(totalTime, 0) / 60);
+                const secs = Math.max(totalTime, 0) % 60;
+                timerDisplay.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+                if (totalTime <= 10 && totalTime > 0) {
+                    timerBox.classList.add('timer-danger');
+                    playLastTenSecBeep();
+                }
+                if (totalTime <= 0) {
+                    clearInterval(mainTimerInterval);
+                    timerDisplay.textContent = "00:00";
+                    finishTest(true);
+                }
+            }, 1000);
+        }
+        function selectOption(qIdx, selectedIdx) {
+            const state = userStates[qIdx];
+            if (state.status !== 'unanswered' || isTestFinished) return;
+            state.status = 'pending';
+            state.selected = selectedIdx;
+            state.countdown = 3;
+            playSuspenseTick();
+            if (currentIndex === qIdx) renderCurrentQuestion();
+            const subTimer = setInterval(() => {
+                if (isTestFinished) {
+                    clearInterval(subTimer);
+                    return;
+                }
+                state.countdown--;
+                if (state.countdown > 0) {
+                    playSuspenseTick();
+                    if (currentIndex === qIdx) renderCurrentQuestion();
+                } else {
+                    clearInterval(subTimer);
+                    state.status = 'revealed';
+                    if (state.selected === quizData[qIdx].ans) playCorrectSound();
+                    else playWrongSound();
+                    updateStats();
+                    if (currentIndex === qIdx) renderCurrentQuestion();
+                    else renderPalette();
+                }
+            }, 1000);
+            activeSubTimers.push(subTimer);
+        }
+        function updateStats() {
+            let attempted = 0, correct = 0, wrong = 0;
+            userStates.forEach((st, idx) => {
+                if (st.status === 'revealed') {
+                    attempted++;
+                    if (st.selected === quizData[idx].ans) correct++;
+                    else wrong++;
+                }
+            });
+            document.getElementById('attempted-count').textContent = attempted;
+            document.getElementById('correct-count').textContent = correct;
+            document.getElementById('wrong-count').textContent = wrong;
+            const percent = (attempted / quizData.length) * 100;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+        }
+        function switchResultView(viewName) {
+            const scoreBtn = document.getElementById('tab-btn-score');
+            const keyBtn = document.getElementById('tab-btn-key');
+            const scorePanel = document.getElementById('score-panel');
+            const keyPanel = document.getElementById('answer-key-panel');
+            if (viewName === 'score') {
+                scoreBtn.classList.add('active');
+                keyBtn.classList.remove('active');
+                scorePanel.style.display = 'block';
+                keyPanel.style.display = 'none';
+            } else {
+                keyBtn.classList.add('active');
+                scoreBtn.classList.remove('active');
+                scorePanel.style.display = 'none';
+                keyPanel.style.display = 'block';
+            }
+            document.getElementById('result-modal').scrollTop = 0;
+        }
+        function renderAnswerKey(filterType = 'all') {
+            const listEl = document.getElementById('answer-key-list');
+            listEl.innerHTML = '';
+            let shownCount = 0;
+            quizData.forEach((item, idx) => {
+                const st = userStates[idx];
+                let category = 'skipped';
+                if (st.status !== 'unanswered' && st.selected !== null) {
+                    category = (st.selected === item.ans) ? 'correct' : 'wrong';
+                }
+                const isWeak = (category === 'wrong' || category === 'skipped');
+                if (filterType === 'weak') {
+                    if (!isWeak) return;
+                } else if (filterType !== 'all' && filterType !== category) {
+                    return;
+                }
+                shownCount++;
+                let cardClass = 'ak-item ';
+                let badgeHTML = '';
+                let userAnsHTML = '';
+                const correctText = item.options[item.ans];
+                const safeNoteSpeak = item.note.replace(/'/g, "\\'");
+                const safeCorrectEnglishSpeak = correctText.replace(/'/g, "\\'");
+                if (category === 'correct') {
+                    cardClass += 'ak-correct';
+                    badgeHTML = `<span class="ak-badge badge-correct">✅ सही (Correct)</span>`;
+                    userAnsHTML = `<div><strong>आपका उत्तर:</strong> (${labels[st.selected]}) ${correctText}</div>`;
+                } else if (category === 'wrong') {
+                    cardClass += 'ak-wrong';
+                    badgeHTML = `<span class="ak-badge badge-wrong">❌ गलत (Wrong)</span>`;
+                    userAnsHTML = `
+                        <div style="color:#c62828;"><strong>आपका उत्तर:</strong> (${labels[st.selected]}) ${item.options[st.selected]}</div>
+                        <div style="color:#2e7d32;"><strong>सही उत्तर:</strong> (${labels[item.ans]}) ${correctText}</div>
+                    `;
+                } else {
+                    cardClass += 'ak-skipped';
+                    badgeHTML = `<span class="ak-badge badge-skipped">⏭️ छोड़ा गया (Skipped)</span>`;
+                    userAnsHTML = `
+                        <div style="color:#ef6c00;"><strong>आपका उत्तर:</strong> कोई विकल्प नहीं चुना गया</div>
+                        <div style="color:#2e7d32;"><strong>सही उत्तर:</strong> (${labels[item.ans]}) ${correctText}</div>
+                    `;
+                }
+                const noteHTML = item.note
+                    ? `<div class="ak-note-text">💡 <strong>व्याख्या (Explanation):</strong> ${item.note}</div>`
+                    : '';
+                listEl.innerHTML += `
+                    <div class="${cardClass}">
+                        <div class="ak-q-top">
+                            <div class="ak-q-text">[${item.type}] ${item.q}</div>
+                            ${badgeHTML}
+                        </div>
+                        <div class="ak-ans-row">${userAnsHTML}${noteHTML}</div>
+                        <div class="ak-actions-row">
+                            <button type="button" class="btn-mini-speak correct-ans-ak" onclick="speakText('${safeCorrectEnglishSpeak}', 'en-US', event)">🔊 सही English उच्चारण सुनें</button>
+                            <button type="button" class="btn-mini-speak q-speak-ak" onclick="speakText('${safeNoteSpeak}', 'hi-IN', event)">🔊 हिंदी व्याख्या सुनें</button>
+                        </div>
+                    </div>
+                `;
+            });
+            if (shownCount === 0) {
+                listEl.innerHTML = `<div style="text-align:center; padding:24px; color:#666; font-weight:600;">इस श्रेणी में कोई प्रश्न नहीं है।</div>`;
+            }
+        }
+        function filterAnswerKey(type, btnEl) {
+            const buttons = document.querySelectorAll('#ak-filter-tabs .filter-btn');
+            buttons.forEach(b => b.className = 'filter-btn');
+            btnEl.classList.add(`active-${type}`);
+            renderAnswerKey(type);
+        }
+        function finishTest(timeUp = false) {
+            isTestFinished = true;
+            clearInterval(mainTimerInterval);
+            activeSubTimers.forEach(t => clearInterval(t));
+            activeSubTimers = [];
+            if (timeUp) {
+                playTimeUpSound();
+            }
+            let attempted = 0, correct = 0, wrong = 0;
+            userStates.forEach((st, idx) => {
+                if (st.status !== 'unanswered' && st.selected !== null) {
+                    attempted++;
+                    if (st.selected === quizData[idx].ans) correct++;
+                    else wrong++;
+                }
+            });
+            const skipped = quizData.length - attempted;
+            const weakCount = wrong + skipped;
+            const percentage = Number(((correct / quizData.length) * 100).toFixed(1));
+            const pctDisplay = `${percentage}`.replace(/\.0$/, '') + '%';
+            const accuracy = attempted > 0 ? Number(((correct / attempted) * 100).toFixed(1)) : 0;
+            const accDisplay = `${accuracy}`.replace(/\.0$/, '') + '%';
+            document.getElementById('result-heading').textContent = timeUp ? "⏰ समय समाप्त! (Time's Up!)" : "🎉 टेस्ट पूरा हुआ!";
+            document.getElementById('final-score').textContent = `${correct}/${quizData.length}`;
+            document.getElementById('final-percentage').textContent = pctDisplay;
+            document.getElementById('final-accuracy').textContent = accDisplay;
+            document.getElementById('res-total').textContent = quizData.length;
+            document.getElementById('res-correct').textContent = correct;
+            document.getElementById('res-wrong').textContent = wrong;
+            document.getElementById('res-skipped').textContent = skipped;
+            document.getElementById('tab-all-count').textContent = quizData.length;
+            document.getElementById('tab-correct-count').textContent = correct;
+            document.getElementById('tab-wrong-count').textContent = wrong;
+            document.getElementById('tab-skipped-count').textContent = skipped;
+            document.getElementById('tab-weak-count').textContent = weakCount;
+            saveAndDisplayBestScore(correct, quizData.length, pctDisplay.replace('%', ''));
+            let remark = "";
+            if (percentage >= 80) remark = `🌟 शानदार! ${quizData.length} में से बहुत बेहतरीन स्कोर है।`;
+            else if (percentage >= 60) remark = "👍 बहुत बढ़िया! Answer Key से शब्द दोहराएँ।";
+            else remark = "📚 Revision और Weak Questions टैब में जाकर शब्दों का अभ्यास करें।";
+            document.getElementById('result-remark').textContent = remark;
+            const tabs = document.querySelectorAll('#ak-filter-tabs .filter-btn');
+            tabs.forEach(b => b.className = 'filter-btn');
+            tabs[0].classList.add('active-all');
+            renderAnswerKey('all');
+            switchResultView('score');
+            document.getElementById('result-modal').style.display = 'flex';
+        }
+        (function initStartBanner() {
+            const best = getBestScoreData();
+            if (best) {
+                const el = document.getElementById('start-best-record');
+                if (el) {
+                    el.textContent = `🏆 पिछला सर्वश्रेष्ठ रिकॉर्ड: ${best.score}/${best.total} (${best.pct}%)`;
+                    el.style.display = 'block';
+                }
+            }
+        })();
+    </script>
+</body>
+</html>
