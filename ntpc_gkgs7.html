@@ -1,0 +1,2634 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NKS Galaxy - RRB NTPC 2026 Graduate Level Mock 7 (Practice Set 7)</title>
+    <style>
+        :root {
+            --primary: #1a237e;
+            --secondary: #3949ab;
+            --accent: #ff6f00;
+            --success: #2e7d32;
+            --danger: #c62828;
+            --warning: #ef6c00;
+            --light: #f0f4f8;
+            --dark: #212121;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        /* Sticky Header */
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: linear-gradient(135deg, #0d47a1, #1a237e);
+            color: white;
+            padding: 8px 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .header-left {
+            font-size: 0.8rem;
+            background: rgba(255,255,255,0.15);
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            line-height: 1.3;
+            flex-shrink: 0;
+        }
+        .header-center {
+            text-align: center;
+            flex-grow: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .coaching-ticker-visual {
+            width: 100%;
+            max-width: 290px;
+            overflow: hidden;
+            white-space: nowrap;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1.5px solid rgba(255, 235, 59, 0.75);
+            border-radius: 999px;
+            padding: 3px 10px;
+            margin-bottom: 3px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        .coaching-slide-track {
+            display: inline-block;
+            padding-left: 100%;
+            font-size: 1.12rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: #ffeb3b;
+            text-shadow: 0 0 8px rgba(255, 235, 59, 0.45), 1px 2px 4px rgba(0,0,0,0.6);
+            line-height: 1.25;
+            animation: slideTextLeft 10s linear infinite;
+            will-change: transform;
+        }
+        @keyframes slideTextLeft {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-100%); }
+        }
+        .sub-title {
+            font-size: 0.82rem;
+            color: #e3f2fd;
+            font-weight: 600;
+            margin-top: 1px;
+        }
+        .timer-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #00000080;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-top: 4px;
+            border: 2px solid #4fc3f7;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+        .timer-danger {
+            background: #b71c1c !important;
+            border-color: #ffeb3b !important;
+            color: #ffffff !important;
+            animation: blinker 0.6s linear infinite;
+        }
+        @keyframes blinker {
+            50% { opacity: 0.2; transform: scale(1.06); }
+        }
+        .header-right {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            max-width: 92px;
+            flex-shrink: 0;
+        }
+        .babasaheb-frame {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            border: 3px solid #ffeb3b;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+            flex-shrink: 0;
+        }
+        .babasaheb-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .quote-ticker-visual {
+            width: 88px;
+            overflow: hidden;
+            white-space: nowrap;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 235, 59, 0.65);
+            border-radius: 999px;
+            padding: 1px 4px;
+        }
+        .quote-slide-track {
+            display: inline-block;
+            padding-left: 100%;
+            font-size: 0.56rem;
+            font-weight: 700;
+            color: #ffeb3b;
+            line-height: 1.25;
+            animation: slideTextLeft 11s linear infinite;
+        }
+        /* Progress Bar */
+        .progress-wrapper {
+            width: 100%;
+            background: #cfd8dc;
+            height: 6px;
+        }
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #00c853, #64dd17);
+            transition: width 0.3s ease;
+        }
+        /* Start Screen & Pre-Test Study Area */
+        #start-screen {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(160deg, #0d47a1 0%, #1a237e 100%);
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 14px 12px 30px;
+        }
+        .start-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .start-card {
+            background: white;
+            color: var(--dark);
+            padding: 20px 20px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+            border-top: 6px solid #ff6f00;
+        }
+        .start-coaching-badge {
+            display: inline-block;
+            background: #1a237e;
+            color: #ffeb3b;
+            padding: 5px 16px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 1.02rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        .start-card h2 {
+            color: var(--primary);
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+        }
+        .best-record-banner {
+            background: #fff8e1;
+            border: 1px solid #ffd54f;
+            color: #e65100;
+            padding: 7px 12px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            margin: 8px 0;
+        }
+        /* Custom Test Setup Box */
+        .setup-box {
+            background: #f5f7ff;
+            border: 2px solid #c5cae9;
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin: 10px 0 6px;
+            text-align: left;
+        }
+        .setup-title {
+            font-weight: 800;
+            color: #1a237e;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .setup-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        @media (max-width: 520px) {
+            .setup-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .setup-field label {
+            display: block;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: #283593;
+            margin-bottom: 4px;
+        }
+        .setup-select {
+            width: 100%;
+            padding: 9px 10px;
+            border-radius: 8px;
+            border: 2px solid #7986cb;
+            background: white;
+            font-size: 0.94rem;
+            font-weight: 700;
+            color: #1a237e;
+            cursor: pointer;
+            outline: none;
+        }
+        .setup-select:focus {
+            border-color: #ff6f00;
+        }
+        .start-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .btn-start {
+            flex: 1 1 220px;
+            background: linear-gradient(135deg, #ff6f00, #ff8f00);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 1.02rem;
+            font-weight: 800;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 111, 0, 0.4);
+            transition: transform 0.15s;
+        }
+        .btn-start:hover {
+            transform: translateY(-1px);
+        }
+        .btn-quick-25 {
+            flex: 1 1 220px;
+            background: linear-gradient(135deg, #2e7d32, #43a047);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 1rem;
+            font-weight: 800;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(46, 125, 50, 0.35);
+            transition: transform 0.15s;
+        }
+        .btn-quick-25:hover {
+            transform: translateY(-1px);
+        }
+        /* Pre-Test Study / Memorize Section Directly Above/On Start Screen */
+        .pre-study-panel {
+            background: #ffffff;
+            border-radius: 16px;
+            border-top: 6px solid #00897b;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+            overflow: hidden;
+        }
+        .pre-study-header {
+            background: linear-gradient(135deg, #004d40, #00695c);
+            color: white;
+            padding: 14px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .pre-study-header h3 {
+            font-size: 1.05rem;
+            color: #ffeb3b;
+        }
+        .pre-study-controls {
+            background: #e0f2f1;
+            padding: 10px 14px;
+            border-bottom: 1px solid #b2dfdb;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .study-search-input {
+            flex: 1 1 210px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1.5px solid #00796b;
+            font-size: 0.88rem;
+            font-weight: 600;
+            outline: none;
+        }
+        .study-btn {
+            padding: 7px 12px;
+            border-radius: 8px;
+            border: 1.5px solid #00695c;
+            background: #ffffff;
+            color: #004d40;
+            font-weight: 800;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .study-btn.active {
+            background: #00695c;
+            color: #ffffff;
+        }
+        .study-btn.audio-all-btn {
+            background: #1a237e;
+            color: #ffeb3b;
+            border-color: #1a237e;
+        }
+        .pre-study-list {
+            padding: 14px;
+            max-height: 440px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: #f5f9f8;
+        }
+        .study-card {
+            background: #ffffff;
+            border: 1px solid #cfd8dc;
+            border-left: 5px solid #00897b;
+            border-radius: 10px;
+            padding: 12px 14px;
+        }
+        .study-q-title {
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: #1a237e;
+            margin-bottom: 6px;
+            line-height: 1.45;
+        }
+        .study-ans-box {
+            background: #e8f5e9;
+            border: 1px solid #a5d6a7;
+            color: #1b5e20;
+            padding: 6px 10px;
+            border-radius: 7px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            margin-bottom: 6px;
+        }
+        .study-ans-box.blurred {
+            background: #eceff1;
+            border-color: #cfd8dc;
+            color: transparent;
+            text-shadow: 0 0 8px rgba(0,0,0,0.45);
+            user-select: none;
+        }
+        .study-exp-box {
+            background: #f3f6ff;
+            border-left: 3px solid #3949ab;
+            padding: 7px 10px;
+            border-radius: 6px;
+            font-size: 0.87rem;
+            color: #263238;
+            line-height: 1.5;
+        }
+        .study-exp-box.blurred {
+            display: none;
+        }
+        .study-oneliners {
+            margin-top: 6px;
+            padding-left: 18px;
+            color: #004d40;
+            font-size: 0.83rem;
+        }
+        .study-oneliners li {
+            margin-bottom: 2px;
+        }
+        .study-card-actions {
+            margin-top: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .btn-study-speak {
+            background: #e8eaf6;
+            color: #1a237e;
+            border: 1.5px solid #3949ab;
+            border-radius: 16px;
+            padding: 4px 11px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-study-speak:hover {
+            background: #1a237e;
+            color: #ffffff;
+        }
+        /* Main Test Container */
+        .container {
+            max-width: 820px;
+            width: 100%;
+            margin: 14px auto;
+            padding: 0 12px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            font-weight: bold;
+            font-size: 0.93rem;
+        }
+        .audio-control-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #e8eaf6;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid #9fa8da;
+            font-size: 0.8rem;
+            color: #1a237e;
+            cursor: pointer;
+        }
+        .question-palette {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            justify-content: center;
+            max-height: 120px;
+            overflow-y: auto;
+        }
+        .palette-btn {
+            width: 33px;
+            height: 33px;
+            border-radius: 6px;
+            border: 1px solid #bbb;
+            background: #f5f5f5;
+            font-weight: bold;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+        .palette-btn.active { border: 2.5px solid #000; transform: scale(1.08); }
+        .palette-btn.p-correct { background: #2e7d32; color: white; border-color: #2e7d32; }
+        .palette-btn.p-wrong { background: #c62828; color: white; border-color: #c62828; }
+        .palette-btn.p-pending { background: #ffb300; color: black; border-color: #ff8f00; }
+        .palette-btn.p-review { outline: 2px solid #7b1fa2; box-shadow: 0 0 0 2px #e1bee7; }
+        .question-card {
+            background: white;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-top: 6px solid var(--primary);
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+        .q-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+        }
+        .q-header-left {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .q-header-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .q-number-tag {
+            background: var(--primary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.86rem;
+            font-weight: bold;
+        }
+        .q-type-tag {
+            background: #e3f2fd;
+            color: #0d47a1;
+            border: 1px solid #90caf9;
+            padding: 3px 10px;
+            border-radius: 14px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+        .q-status {
+            font-size: 0.84rem;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: bold;
+            background: #e8eaf6;
+            color: var(--primary);
+        }
+        .btn-review {
+            font-size: 0.8rem;
+            padding: 5px 10px;
+            border-radius: 12px;
+            border: 1.5px solid #7b1fa2;
+            background: #f3e5f5;
+            color: #4a148c;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-review.marked {
+            background: #7b1fa2;
+            color: white;
+        }
+        .q-title-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .q-title {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: #111;
+            line-height: 1.5;
+        }
+        .audio-btns-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+        .btn-q-speak {
+            background: #e8eaf6;
+            color: var(--primary);
+            border: 1.5px solid var(--secondary);
+            border-radius: 20px;
+            padding: 6px 12px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.15s;
+        }
+        .btn-q-speak:hover {
+            background: var(--primary);
+            color: white;
+        }
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        @media (min-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        .option-btn {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            padding: 12px 14px;
+            text-align: left;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+        .option-btn:hover:not(:disabled) {
+            background: #e3f2fd;
+            border-color: #2196f3;
+        }
+        .option-btn:disabled {
+            cursor: not-allowed;
+        }
+        .opt-label {
+            background: var(--primary);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.88rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        .suspense-slot {
+            margin-top: 14px;
+            min-height: 64px;
+            display: flex;
+            align-items: center;
+        }
+        .suspense-box {
+            width: 100%;
+            min-height: 58px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: #fff3e0;
+            border: 2px dashed #ff9800;
+            text-align: left;
+            font-weight: 600;
+            color: #e65100;
+            font-size: 0.94rem;
+            line-height: 1.55;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 7px;
+        }
+        .suspense-box.pending-center {
+            text-align: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+        .explanation-highlight {
+            background: rgba(255, 255, 255, 0.88);
+            padding: 9px 12px;
+            border-radius: 8px;
+            color: #1a237e;
+            font-weight: 600;
+            border-left: 4px solid #1a237e;
+            line-height: 1.55;
+        }
+        .oneliner-list-box {
+            margin-top: 6px;
+            padding: 7px 10px 7px 22px;
+            background: #f1f8e9;
+            border-radius: 6px;
+            color: #1b5e20;
+            font-size: 0.86rem;
+        }
+        .oneliner-list-box li {
+            margin-bottom: 3px;
+        }
+        .exp-audio-bar {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 6px;
+        }
+        .suspense-placeholder {
+            width: 100%;
+            min-height: 58px;
+            visibility: hidden;
+        }
+        .opt-selected-pending {
+            background: #fff8e1 !important;
+            border-color: #ffb300 !important;
+        }
+        .opt-correct {
+            background: #e8f5e9 !important;
+            border-color: #2e7d32 !important;
+            color: #1b5e20 !important;
+            font-weight: bold;
+        }
+        .opt-correct .opt-label { background: #2e7d32 !important; }
+        .opt-wrong {
+            background: #ffebee !important;
+            border-color: #c62828 !important;
+            color: #b71c1c !important;
+            text-decoration: line-through;
+        }
+        .opt-wrong .opt-label { background: #c62828 !important; }
+        .nav-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid #eee;
+            flex-shrink: 0;
+            width: 100%;
+        }
+        .nav-btn {
+            flex: 1 1 0;
+            min-width: 0;
+            padding: 11px 10px;
+            font-size: 0.94rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .btn-back { background: #546e7a; color: white; }
+        .btn-back:disabled { background: #cfd8dc; color: #90a4ae; cursor: not-allowed; }
+        .btn-next { background: var(--primary); color: white; }
+        .btn-submit { background: var(--success); color: white; }
+        @media (max-width: 520px) {
+            .sticky-header { padding: 6px 8px; gap: 5px; }
+            .header-left { font-size: 0.7rem; padding: 4px 6px; }
+            .coaching-ticker-visual { max-width: 170px; padding: 2px 6px; }
+            .coaching-slide-track { font-size: 0.88rem; }
+            .sub-title { font-size: 0.66rem; }
+            .timer-container { font-size: 0.9rem; padding: 3px 9px; }
+            .babasaheb-frame { width: 42px; height: 42px; }
+            .quote-ticker-visual { width: 70px; }
+            .question-card { padding: 14px 12px; }
+            .q-title { font-size: 1.02rem; }
+            .q-title-row { flex-direction: column; }
+            .audio-btns-group { flex-direction: row; width: 100%; }
+            .btn-q-speak { flex: 1; text-align: center; font-size: 0.78rem; padding: 5px 8px; }
+            .nav-btn { padding: 10px 6px; font-size: 0.78rem; }
+        }
+        /* Full-Screen Result & Complete Answer Key View */
+        #result-modal {
+            position: fixed;
+            inset: 0;
+            background: var(--light);
+            z-index: 3000;
+            display: none;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+        .result-top-bar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: linear-gradient(135deg, #0d47a1, #1a237e);
+            color: white;
+            padding: 10px 14px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+        }
+        .result-top-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .main-view-tabs {
+            display: flex;
+            gap: 8px;
+            flex-grow: 1;
+            justify-content: center;
+        }
+        .main-tab-btn {
+            flex: 1;
+            max-width: 250px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 2px solid rgba(255,255,255,0.35);
+            background: rgba(255,255,255,0.12);
+            color: white;
+            font-weight: 800;
+            font-size: 0.94rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .main-tab-btn.active {
+            background: #ffeb3b;
+            color: #1a237e;
+            border-color: #ffeb3b;
+        }
+        .btn-retry-small {
+            background: #ff6f00;
+            color: white;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.88rem;
+            cursor: pointer;
+        }
+        .btn-home-small {
+            background: #00897b;
+            color: white;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.88rem;
+            cursor: pointer;
+        }
+        .result-page-body {
+            max-width: 820px;
+            width: 100%;
+            margin: 14px auto 30px;
+            padding: 0 12px;
+            flex-grow: 1;
+        }
+        .score-panel {
+            background: white;
+            padding: 24px 18px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            border-top: 6px solid #1a237e;
+        }
+        .score-summary-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            margin: 16px 0;
+        }
+        .score-circle {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1a237e, #3949ab);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border: 5px solid #ffeb3b;
+        }
+        .score-circle.percent-circle {
+            background: linear-gradient(135deg, #00695c, #00897b);
+            border-color: #a7ffeb;
+        }
+        .score-circle.accuracy-circle {
+            background: linear-gradient(135deg, #4a148c, #7b1fa2);
+            border-color: #ea80fc;
+        }
+        .score-circle span { font-size: 0.76rem; font-weight: normal; margin-top: 2px; }
+        .result-details {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: #f5f7fa;
+            padding: 12px;
+            border-radius: 10px;
+            margin: 14px 0;
+            font-weight: bold;
+            font-size: 0.98rem;
+        }
+        .best-score-box {
+            background: #e8f5e9;
+            border: 1.5px solid #81c784;
+            color: #1b5e20;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            margin-bottom: 16px;
+        }
+        .result-btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+        .answer-key-panel {
+            display: none;
+            background: white;
+            padding: 16px 14px;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            border-top: 6px solid #2e7d32;
+        }
+        .ak-header-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        .filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 7px;
+            margin-bottom: 14px;
+        }
+        .filter-btn {
+            padding: 8px 12px;
+            border-radius: 20px;
+            border: 2px solid #cfd8dc;
+            background: #ffffff;
+            font-weight: 700;
+            font-size: 0.84rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .filter-btn.active-all { background: #1a237e; color: white; border-color: #1a237e; }
+        .filter-btn.active-correct { background: #2e7d32; color: white; border-color: #2e7d32; }
+        .filter-btn.active-wrong { background: #c62828; color: white; border-color: #c62828; }
+        .filter-btn.active-skipped { background: #ef6c00; color: white; border-color: #ef6c00; }
+        .filter-btn.active-weak { background: #4a148c; color: white; border-color: #4a148c; }
+        .ak-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .ak-item {
+            background: #fafafa;
+            border: 1px solid #e0e0e0;
+            border-left: 6px solid #757575;
+            border-radius: 10px;
+            padding: 14px;
+        }
+        .ak-item.ak-correct { border-left-color: #2e7d32; background: #f1f8e9; }
+        .ak-item.ak-wrong { border-left-color: #c62828; background: #ffebee; }
+        .ak-item.ak-skipped { border-left-color: #ef6c00; background: #fff3e0; }
+        .ak-q-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .ak-q-text {
+            font-weight: 800;
+            font-size: 1.02rem;
+            color: #111;
+            line-height: 1.45;
+        }
+        .ak-badge {
+            font-size: 0.76rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 12px;
+            white-space: nowrap;
+        }
+        .badge-correct { background: #2e7d32; color: white; }
+        .badge-wrong { background: #c62828; color: white; }
+        .badge-skipped { background: #ef6c00; color: white; }
+        /* All Options Grid inside Answer Key */
+        .ak-options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 6px;
+            margin: 8px 0 10px;
+        }
+        @media (min-width: 600px) {
+            .ak-options-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        .ak-opt-pill {
+            padding: 7px 10px;
+            border-radius: 8px;
+            border: 1.5px solid #cfd8dc;
+            background: #ffffff;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+        .ak-opt-pill.ak-opt-right {
+            background: #e8f5e9;
+            border-color: #2e7d32;
+            color: #1b5e20;
+            font-weight: 800;
+        }
+        .ak-opt-pill.ak-opt-user-wrong {
+            background: #ffebee;
+            border-color: #c62828;
+            color: #b71c1c;
+            font-weight: 800;
+        }
+        .ak-ans-row {
+            font-size: 0.92rem;
+            line-height: 1.55;
+            color: #333;
+        }
+        .ak-note-text {
+            margin-top: 8px;
+            padding: 9px 12px;
+            background: #e3f2fd;
+            border-left: 4px solid #0d47a1;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            color: #0d47a1;
+            font-weight: 600;
+            line-height: 1.55;
+        }
+        .ak-actions-row {
+            margin-top: 9px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .btn-mini-speak {
+            background: #ffffff;
+            border: 1.5px solid #90a4ae;
+            color: #1a237e;
+            border-radius: 16px;
+            padding: 5px 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .btn-mini-speak:hover {
+            background: #1a237e;
+            color: #ffffff;
+            border-color: #1a237e;
+        }
+    </style>
+</head>
+<body>
+    <!-- Start Screen + Pre-Test Full Study & Memorization Board -->
+    <div id="start-screen">
+        <div class="start-wrapper">
+            <!-- Top Control & Timer/Question Selection Card -->
+            <div class="start-card">
+                <div class="start-coaching-badge">🌌 NKS Galaxy</div>
+                <h2>📘 RRB NTPC 2026 Graduate Level — Mock 7 (Practice Set 7)</h2>
+                <p style="font-size: 0.9rem; color: #333;">टेस्ट शुरू करने से पहले नीचे दिए गए <strong>सभी 40 प्रश्न, सही उत्तर, व्याख्या व वन-लाइनर तथ्य</strong> याद करें। हर बार दोबारा टेस्ट देने पर <strong>प्रश्न और उनके विकल्प (Options) नए Random क्रम में</strong> आएँगे।</p>
+                <div id="start-best-record" class="best-record-banner" style="display: none;"></div>
+                <!-- Custom Question & Timer Selector -->
+                <div class="setup-box">
+                    <div class="setup-title">⚙️ प्रश्नों की संख्या और समय (Timer) चुनें</div>
+                    <div class="setup-grid">
+                        <div class="setup-field">
+                            <label for="q-count-select">📝 प्रश्नों की संख्या चुनें:</label>
+                            <select id="q-count-select" class="setup-select" onchange="syncRecommendedTime()">
+                                <option value="10">10 प्रश्न</option>
+                                <option value="20">20 प्रश्न</option>
+                                <option value="30">30 प्रश्न</option>
+                                <option value="40" selected>40 प्रश्न (पूर्ण Mock 7)</option>
+                            </select>
+                        </div>
+                        <div class="setup-field">
+                            <label for="time-select">⏱️ समय (Timer) चुनें:</label>
+                            <select id="time-select" class="setup-select">
+                                <option value="10">10 मिनट (10:00)</option>
+                                <option value="15">15 मिनट (15:00)</option>
+                                <option value="20">20 मिनट (20:00)</option>
+                                <option value="30">30 मिनट (30:00)</option>
+                                <option value="40" selected>40 मिनट (40:00)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="start-actions">
+                        <button class="btn-start" onclick="startCustomTest()">🚀 चुनी हुई सेटिंग से टेस्ट शुरू करें</button>
+                        <button class="btn-quick-25" onclick="startFullTest()">⚡ तुरंत शुरू करें: 40 प्रश्न (40 मिनट)</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Pre-Test Complete Memorization & Revision Section -->
+            <div class="pre-study-panel">
+                <div class="pre-study-header">
+                    <h3>📚 टेस्ट से पहले याद करने के लिए: RRB NTPC Mock 7 (सभी 40 प्रश्न, उत्तर व व्याख्या)</h3>
+                    <span id="study-count-badge" style="background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 12px; font-size: 0.82rem; font-weight: 700;">कुल 40 प्रश्न</span>
+                </div>
+                <div class="pre-study-controls">
+                    <input type="text" id="study-search" class="study-search-input" placeholder="🔍 प्रश्न, उत्तर या टॉपिक खोजें (जैसे: आईपीवी6, कोलकाता, ग्रेफाइट, सोन)..." oninput="renderPreStudyList()">
+                    <button type="button" id="toggle-ans-study-btn" class="study-btn" onclick="toggleStudyAnswers()">🙈 उत्तर व व्याख्या छुपाएँ</button>
+                    <button type="button" id="stop-audio-btn" class="study-btn audio-all-btn" onclick="stopAllAudio()">⏹️ ऑडियो रोकें</button>
+                </div>
+                <div class="pre-study-list" id="pre-study-list"></div>
+            </div>
+        </div>
+    </div>
+    <!-- Sticky Header -->
+    <header class="sticky-header">
+        <div class="header-left" id="real-time-clock">
+            Loading...
+        </div>
+        <div class="header-center">
+            <div class="coaching-ticker-visual" title="NKS Galaxy">
+                <div class="coaching-slide-track">NKS Galaxy</div>
+            </div>
+            <div class="sub-title" id="header-sub-title">RRB NTPC 2026 Mock 7 (40 MCQs)</div>
+            <div class="timer-container" id="main-timer-box">
+                ⏱️ <span id="main-timer">40:00</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="babasaheb-frame" title="डॉ. भीमराव अंबेडकर">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Dr._Bhimrao_Ambedkar.jpg"
+                     alt="Babasaheb"
+                     onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%231a237e%22/><text x=%2250%22 y=%2255%22 font-size=%2216%22 fill=%22%23ffeb3b%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-weight=%22bold%22>जय भीम</text></svg>'">
+            </div>
+            <div class="quote-ticker-visual" title="शिक्षा वह शेरनी का दूध है, जो जितना पिएगा, वह उतना ही दहाड़ेगा">
+                <div class="quote-slide-track">शिक्षा वह शेरनी का दूध है, जो जितना पिएगा, वह उतना ही दहाड़ेगा</div>
+            </div>
+        </div>
+    </header>
+    <!-- Progress Bar -->
+    <div class="progress-wrapper">
+        <div class="progress-bar" id="progress-bar"></div>
+    </div>
+    <!-- Main Container -->
+    <div class="container">
+        <div class="stats-bar">
+            <span>📝 हल: <span id="attempted-count">0</span>/<span id="total-q-display">40</span></span>
+            <span style="color: var(--success);">✅ सही: <span id="correct-count">0</span></span>
+            <span style="color: var(--danger);">❌ गलत: <span id="wrong-count">0</span></span>
+            <button type="button" class="audio-control-pill" onclick="toggleAutoSpeak()" id="auto-speak-btn">🔇 Auto Audio: OFF</button>
+        </div>
+        <div class="question-palette" id="question-palette"></div>
+        <div class="question-card" id="single-question-box"></div>
+    </div>
+    <!-- Full-Screen Result & Complete Answer Key Modal -->
+    <div id="result-modal">
+        <div class="result-top-bar">
+            <div class="result-top-inner">
+                <div class="main-view-tabs">
+                    <button id="tab-btn-score" class="main-tab-btn active" onclick="switchResultView('score')">📊 Score & %</button>
+                    <button id="tab-btn-key" class="main-tab-btn" onclick="switchResultView('key')">📑 Answer Key & व्याख्या</button>
+                </div>
+                <button class="btn-retry-small" onclick="restartSameSettings()">🔀 फिर से Random टेस्ट दें</button>
+                <button class="btn-home-small" onclick="openSetupScreen()">📚 स्टडी बोर्ड / सेटिंग</button>
+            </div>
+        </div>
+        <div class="result-page-body">
+            <div id="score-panel" class="score-panel">
+                <div class="start-coaching-badge" style="font-size: 0.95rem;">🌌 NKS Galaxy</div>
+                <h2 id="result-heading" style="color: var(--primary); margin-top: 6px;">🎉 Mock 7 पूरा हुआ!</h2>
+                <div class="score-summary-grid">
+                    <div class="score-circle">
+                        <div id="final-score">0/40</div>
+                        <span>अंक (Score)</span>
+                    </div>
+                    <div class="score-circle percent-circle">
+                        <div id="final-percentage">0%</div>
+                        <span>प्रतिशत (%)</span>
+                    </div>
+                    <div class="score-circle accuracy-circle">
+                        <div id="final-accuracy">0%</div>
+                        <span>सटीकता (Accuracy)</span>
+                    </div>
+                </div>
+                <div class="result-details">
+                    <span style="color: #1a237e;">📋 कुल: <span id="res-total">40</span></span>
+                    <span style="color: var(--success);">✅ सही: <span id="res-correct">0</span></span>
+                    <span style="color: var(--danger);">❌ गलत: <span id="res-wrong">0</span></span>
+                    <span style="color: var(--warning);">⏭️ छोड़े: <span id="res-skipped">0</span></span>
+                </div>
+                <div id="result-best-record" class="best-score-box"></div>
+                <p id="result-remark" style="margin-bottom: 18px; font-weight: 700; color: #1a237e;"></p>
+                <div class="result-btn-row">
+                    <button class="btn-start" onclick="restartSameSettings()">🔀 नए Random क्रम में फिर टेस्ट दें</button>
+                    <button class="btn-quick-25" onclick="switchResultView('key')">📑 सभी प्रश्न, ऑप्शन व व्याख्या देखें</button>
+                </div>
+            </div>
+            <div id="answer-key-panel" class="answer-key-panel">
+                <div class="ak-header-title">📑 संपूर्ण उत्तर कुंजी: प्रश्न, सभी विकल्प, सही उत्तर व व्याख्या</div>
+                <div class="filter-tabs" id="ak-filter-tabs">
+                    <button class="filter-btn active-all" onclick="filterAnswerKey('all', this)">सभी (<span id="tab-all-count">40</span>)</button>
+                    <button class="filter-btn" onclick="filterAnswerKey('correct', this)">✅ सही (<span id="tab-correct-count">0</span>)</button>
+                    <button class="filter-btn" onclick="filterAnswerKey('wrong', this)">❌ गलत (<span id="tab-wrong-count">0</span>)</button>
+                    <button class="filter-btn" onclick="filterAnswerKey('skipped', this)">⏭️ छोड़े (<span id="tab-skipped-count">0</span>)</button>
+                    <button class="filter-btn" onclick="filterAnswerKey('weak', this)">⚠️ Weak (<span id="tab-weak-count">0</span>)</button>
+                </div>
+                <div class="ak-list" id="answer-key-list"></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // RRB NTPC 2026 Graduate Level — Mock 7 (Practice Set 7: Questions 1 to 40)
+        const mock7Data = [
+            {
+                pdfNum: 1,
+                topic: "कंप्यूटर — नेटवर्किंग एवं आईपीवी6 (IPv6)",
+                q: "कंप्यूटर में आईपीवी6 एड्रेस कितने बिट्स का होता है",
+                options: ["128 बिट्स", "32 बिट्स", "64 बिट्स", "256 बिट्स"],
+                ans: 0,
+                explanation: "इंटरनेट प्रोटोकॉल संस्करण 6 अर्थात आईपीवी6 का एड्रेस 128 बिट्स का होता है और इसे कोलोन द्वारा अलग किए गए आठ हेक्साडेसिमल समूहों में लिखा जाता है। आईपीवी4 के एड्रेस समाप्त होने की समस्या को दूर करने के लिए आईपीवी6 को विकसित किया गया ताकि अरबों-खरबों उपकरणों को अद्वितीय आईपी पता मिल सके।",
+                oneLiners: [
+                    "आईपीवी4 एड्रेस 32 बिट्स का होता है और अधिकतम लगभग 4.3 × 10⁹ पते प्रदान कर सकता है।",
+                    "आईपीवी6 में हेक्साडेसिमल प्रणाली का उपयोग होता है जिसमें 0 से 9 और A से F तक के चिह्न आते हैं।",
+                    "आईपी एड्रेस दो प्रकार के होते हैं सार्वजनिक आईपी एड्रेस और निजी आईपी एड्रेस।"
+                ]
+            },
+            {
+                pdfNum: 2,
+                topic: "भारतीय रेलवे — रेलवे जोन मुख्यालय",
+                q: "भारतीय रेलवे के किस जोन का मुख्यालय कोलकाता में स्थित है",
+                options: [
+                    "पूर्व रेलवे और दक्षिण पूर्व रेलवे",
+                    "उत्तर पूर्व सीमांत रेलवे और दक्षिण पश्चिम रेलवे",
+                    "पूर्व मध्य रेलवे और दक्षिण पूर्व मध्य रेलवे",
+                    "उत्तर मध्य रेलवे और पश्चिम मध्य रेलवे"
+                ],
+                ans: 0,
+                explanation: "कोलकाता शहर भारतीय रेलवे के दो प्रमुख जोनों पूर्व रेलवे और दक्षिण पूर्व रेलवे का मुख्यालय है, इसके अतिरिक्त कोलकाता मेट्रो भी एक स्वतंत्र जोन के रूप में कार्य करता है। यह विशेषता कोलकाता को भारतीय रेलवे के प्रशासनिक मानचित्र में विशिष्ट स्थान देती है।",
+                oneLiners: [
+                    "पूर्व रेलवे का मुख्यालय कोलकाता के फेयरली प्लेस में स्थित है।",
+                    "दक्षिण पूर्व रेलवे का मुख्यालय कोलकाता के गार्डन रीच में स्थित है।",
+                    "भारतीय रेलवे में लोकोमोटिव और कोच निर्माण की अनेक उत्पादन इकाइयाँ देश भर में फैली हैं।"
+                ]
+            },
+            {
+                pdfNum: 3,
+                topic: "भौतिक विज्ञान — कार्य, बल एवं विस्थापन",
+                q: "किसी वस्तु को एक स्थान से दूसरे स्थान तक ले जाने में किया गया कार्य शून्य कब होता है जब बल और विस्थापन के बीच का कोण कितना हो",
+                options: ["90 डिग्री", "0 डिग्री", "45 डिग्री", "180 डिग्री"],
+                ans: 0,
+                explanation: "भौतिकी में किया गया कार्य W = Fs cosθ होता है, जहाँ F बल, s विस्थापन और θ बल व विस्थापन के बीच का कोण है। जब θ = 90° होता है, तो cos 90° = 0 होने के कारण किया गया कार्य शून्य होता है, जैसे अभिकेंद्र बल द्वारा वृत्तीय गति करती वस्तु पर किया गया कार्य।",
+                oneLiners: [
+                    "जब बल और विस्थापन एक ही दिशा में होते हैं अर्थात θ = 0°, तो कार्य धनात्मक और अधिकतम होता है।",
+                    "जब बल विस्थापन की विपरीत दिशा में कार्य करता है अर्थात θ = 180°, तो कार्य ऋणात्मक होता है, जैसे घर्षण बल द्वारा किया गया कार्य।",
+                    "कार्य का एसआई मात्रक जूल है और सीजीएस मात्रक अर्ग है, जहाँ 1 जूल बराबर 10⁷ अर्ग होता है।"
+                ]
+            },
+            {
+                pdfNum: 4,
+                topic: "रसायन विज्ञान — कार्बन एवं ग्रेफाइट",
+                q: "निम्नलिखित में से किस अधातु में विद्युत चालकता का गुण पाया जाता है और इसका उपयोग इलेक्ट्रोड बनाने में होता है",
+                options: ["ग्रेफाइट", "हीरा", "सल्फर", "फास्फोरस"],
+                ans: 0,
+                explanation: "ग्रेफाइट की षट्कोणीय परतदार संरचना में प्रत्येक कार्बन परमाणु तीन सहसंयोजक बंधों से जुड़ा रहता है और एक इलेक्ट्रॉन विस्थानीकृत रूप से गति करने के लिए स्वतंत्र रहता है। इन्हीं गतिशील इलेक्ट्रॉनों के कारण ग्रेफाइट विद्युत का सुचालक होता है और शुष्क सेलों तथा इलेक्ट्रोड में प्रयुक्त होता है।",
+                oneLiners: [
+                    "ग्रेफाइट की परतों के बीच कमजोर वान्डर वाल्स बल कार्य करते हैं, जिससे परतें एक-दूसरे पर फिसल सकती हैं और यह चिकना लगता है।",
+                    "ग्राफीन कार्बन की एक एकल परमाणु मोटाई वाली द्वि-आयामी परत है जिसकी चालकता और सामर्थ्य असाधारण होती है।",
+                    "सल्फर पीले रंग का ठोस अधातु है जो रबर के वल्कनीकरण और सल्फ्यूरिक अम्ल के निर्माण में काम आता है।"
+                ]
+            },
+            {
+                pdfNum: 5,
+                topic: "जीव विज्ञान — तंत्रिका तंत्र एवं श्वसन नियंत्रण",
+                q: "मानव शरीर में श्वसन केंद्र मस्तिष्क के किस भाग में स्थित होता है जो श्वसन दर को नियंत्रित करता है",
+                options: [
+                    "मेडुला ऑब्लांगेटा और पॉन्स",
+                    "अनुमस्तिष्क",
+                    "कॉर्पस कैलोसम",
+                    "पीनियल ग्रंथि"
+                ],
+                ans: 0,
+                explanation: "पश्च मस्तिष्क में स्थित मेडुला ऑब्लांगेटा और पॉन्स में श्वसन लय केंद्र स्थित होते हैं जो रक्त में कार्बन डाइऑक्साइड के स्तर और पीएच के आधार पर श्वसन दर तथा गहराई को स्वचालित रूप से नियंत्रित करते हैं।",
+                oneLiners: [
+                    "सामान्य विश्राम अवस्था में एक स्वस्थ वयस्क मनुष्य की श्वसन दर लगभग 12 से 16 बार प्रति मिनट होती है।",
+                    "फेफड़ों की कार्यात्मक इकाई वायुकोष्ठिकाएँ या एल्वियोली हैं जहाँ ऑक्सीजन और कार्बन डाइऑक्साइड का विसरण होता है।",
+                    "डायफ्राम एक गुंबदाकार पेशीय संरचना है जो वक्ष गुहा और उदर गुहा को अलग करती है और श्वसन में मुख्य भूमिका निभाती है।"
+                ]
+            },
+            {
+                pdfNum: 6,
+                topic: "आधुनिक भारतीय इतिहास — कांग्रेस अधिवेशन",
+                q: "भारतीय राष्ट्रीय कांग्रेस के किस अधिवेशन की अध्यक्षता महात्मा गांधी ने की थी",
+                options: [
+                    "बेलगाम अधिवेशन 1924",
+                    "हरिपुरा अधिवेशन 1938",
+                    "त्रिपुरी अधिवेशन 1939",
+                    "रामगढ़ अधिवेशन 1940"
+                ],
+                ans: 0,
+                explanation: "महात्मा गांधी ने भारतीय राष्ट्रीय कांग्रेस के केवल एक अधिवेशन की अध्यक्षता की थी, जो वर्ष 1924 में कर्नाटक के बेलगाम में आयोजित हुआ था। इस अधिवेशन में रचनात्मक कार्यों, खादी के प्रचार और अस्पृश्यता निवारण पर बल दिया गया।",
+                oneLiners: [
+                    "हरिपुरा अधिवेशन 1938 की अध्यक्षता सुभाष चंद्र बोस ने की थी।",
+                    "रामगढ़ अधिवेशन 1940 की अध्यक्षता मौलाना अबुल कलाम आजाद ने की थी।",
+                    "सरोजिनी नायडू के बाद 1933 के कलकत्ता अधिवेशन की अध्यक्षता नेली सेनगुप्ता ने की थी।"
+                ]
+            },
+            {
+                pdfNum: 7,
+                topic: "भारतीय संविधान — राज्य के राज्यपाल",
+                q: "भारतीय संविधान का कौन सा अनुच्छेद राज्यों के लिए राज्यपाल के पद की व्यवस्था करता है",
+                options: ["अनुच्छेद 153", "अनुच्छेद 155", "अनुच्छेद 161", "अनुच्छेद 163"],
+                ans: 0,
+                explanation: "भारतीय संविधान के भाग 6 में अनुच्छेद 153 के अंतर्गत यह प्रावधान किया गया है कि प्रत्येक राज्य के लिए एक राज्यपाल होगा। सातवें संविधान संशोधन अधिनियम, 1956 के बाद एक ही व्यक्ति को दो या अधिक राज्यों का राज्यपाल भी नियुक्त किया जा सकता है।",
+                oneLiners: [
+                    "अनुच्छेद 155 के अनुसार राज्यपाल की नियुक्ति भारत के राष्ट्रपति द्वारा की जाती है।",
+                    "राज्यपाल की नियुक्ति के लिए न्यूनतम आयु सीमा 35 वर्ष निर्धारित है।",
+                    "अनुच्छेद 163 के अनुसार राज्यपाल को उसके कार्यों में सहायता और सलाह देने के लिए मुख्यमंत्री की अध्यक्षता में मंत्रिपरिषद होती है।"
+                ]
+            },
+            {
+                pdfNum: 8,
+                topic: "भारतीय भूगोल — प्रायद्वीपीय नदियाँ एवं गंगा सहायक",
+                q: "निम्नलिखित में से कौन सी नदी मध्य प्रदेश के अमरकंटक पठार से निकलकर उत्तर-पूर्व दिशा में बहती हुई पटना के निकट गंगा नदी में मिलती है",
+                options: ["सोन नदी", "ताप्ती नदी", "बेतवा नदी", "चंबल नदी"],
+                ans: 0,
+                explanation: "सोन नदी अमरकंटक पठार से निकलकर मध्य प्रदेश, उत्तर प्रदेश और बिहार से प्रवाहित होती हुई पटना के पास गंगा नदी में दक्षिण तट से मिलती है। यह गंगा की प्रमुख दक्षिणी सहायक नदियों में गिनी जाती है।",
+                oneLiners: [
+                    "रिहंद नदी सोन नदी की एक महत्वपूर्ण सहायक नदी है जिस पर गोविंद बल्लभ पंत सागर जलाशय स्थित है।",
+                    "ताप्ती नदी मध्य प्रदेश के बैतूल जिले के मुलताई से निकलकर पश्चिम दिशा में बहती हुई अरब सागर में गिरती है।",
+                    "चंबल नदी मध्य प्रदेश के महू के पास जानापाव पहाड़ी से निकलकर यमुना में मिलती है।"
+                ]
+            },
+            {
+                pdfNum: 9,
+                topic: "समसामयिकी 2026 — राष्ट्रीय क्वांटम मिशन",
+                q: "वर्ष 2026 में भारत के किस प्रमुख अंतर्राष्ट्रीय वैज्ञानिक या तकनीक मिशन के अंतर्गत क्वांटम कंप्यूटिंग और राष्ट्रीय क्वांटम मिशन की परियोजनाओं को आगे बढ़ाया गया",
+                options: [
+                    "राष्ट्रीय क्वांटम मिशन",
+                    "श्वेत क्रांति मिशन",
+                    "पीली क्रांति मिशन",
+                    "नीली क्रांति मिशन"
+                ],
+                ans: 0,
+                explanation: "भारत सरकार के राष्ट्रीय क्वांटम मिशन के अंतर्गत क्वांटम कंप्यूटिंग, क्वांटम संचार, क्वांटम सेंसिंग और क्वांटम सामग्री के क्षेत्र में चार विषयगत हब स्थापित करके अनुसंधान और प्रोटोटाइप विकास को गति दी गई है। इसका उद्देश्य भारत को क्वांटम प्रौद्योगिकियों में अग्रणी राष्ट्र बनाना है।",
+                oneLiners: [
+                    "क्वांटम कंप्यूटिंग में सूचना की मूल इकाई को क्यूबिट कहा जाता है।",
+                    "राष्ट्रीय क्वांटम मिशन का संचालन विज्ञान और प्रौद्योगिकी विभाग के माध्यम से किया जाता है।",
+                    "क्वांटम संचार सुरक्षित एन्क्रिप्शन और डेटा स्थानांतरण के लिए महत्वपूर्ण है।"
+                ]
+            },
+            {
+                pdfNum: 10,
+                topic: "अर्थशास्त्र — प्रत्यक्ष एवं अप्रत्यक्ष कर",
+                q: "अर्थशास्त्र में किस प्रकार के कर में कर का भार उसी व्यक्ति पर पड़ता है जिस पर कानूनी रूप से कर लगाया जाता है और इसे दूसरों पर नहीं टाला जा सकता",
+                options: ["प्रत्यक्ष कर", "अप्रत्यक्ष कर", "सीमा शुल्क", "मनोरंजन कर"],
+                ans: 0,
+                explanation: "प्रत्यक्ष कर वह कर है जिसका मौद्रिक भार और कानूनी दायित्व दोनों एक ही व्यक्ति या संस्था पर होते हैं और जिसका भार किसी अन्य व्यक्ति पर स्थानांतरित नहीं किया जा सकता। आयकर और कॉर्पोरेट कर प्रत्यक्ष कर के प्रमुख उदाहरण हैं।",
+                oneLiners: [
+                    "अप्रत्यक्ष कर में कर का कानूनी दायित्व विक्रेता या निर्माता पर होता है, किंतु उसका भार अंततः उपभोक्ता पर स्थानांतरित हो जाता है।",
+                    "वस्तु एवं सेवा कर एक प्रमुख अप्रत्यक्ष कर प्रणाली है।",
+                    "जब आय बढ़ने के साथ कर की दर भी बढ़ती है, तो उसे प्रगतिशील कर प्रणाली कहा जाता है।"
+                ]
+            },
+            {
+                pdfNum: 11,
+                topic: "कंप्यूटर — एमएस पावरपॉइंट शॉर्टकट कुंजियाँ",
+                q: "कंप्यूटर में एमएस पावरपॉइंट प्रेजेंटेशन में नई स्लाइड जोड़ने के लिए कौन सी शॉर्टकट कुंजी उपयोग की जाती है",
+                options: [
+                    "कंट्रोल प्लस एम",
+                    "कंट्रोल प्लस एन",
+                    "शिफ्ट प्लस एफ5",
+                    "कंट्रोल प्लस डी"
+                ],
+                ans: 0,
+                explanation: "माइक्रोसॉफ्ट पावरपॉइंट में वर्तमान प्रेजेंटेशन के भीतर एक नई स्लाइड जोड़ने के लिए कंट्रोल प्लस एम (Ctrl + M) शॉर्टकट कुंजी दबाई जाती है।",
+                oneLiners: [
+                    "कंट्रोल प्लस एन (Ctrl + N) से नया प्रेजेंटेशन या नई फाइल खुलती है।",
+                    "एफ5 (F5) कुंजी दबाने से प्रेजेंटेशन पहली स्लाइड से स्लाइड शो के रूप में शुरू होता है।",
+                    "शिफ्ट प्लस एफ5 (Shift + F5) दबाने से वर्तमान स्लाइड से स्लाइड शो प्रारंभ होता है।"
+                ]
+            },
+            {
+                pdfNum: 12,
+                topic: "भौतिक विज्ञान — चालक का प्रतिरोध",
+                q: "किसी तार की लंबाई को दोगुना कर दिया जाए और अनुप्रस्थ काट का क्षेत्रफल अपरिवर्तित रहे तो उसका प्रतिरोध कितना हो जाएगा",
+                options: [
+                    "दोगुना हो जाएगा",
+                    "आधा हो जाएगा",
+                    "चार गुना हो जाएगा",
+                    "शून्य हो जाएगा"
+                ],
+                ans: 0,
+                explanation: "किसी चालक का प्रतिरोध R = ρ(l/A) होता है, जहाँ ρ प्रतिरोधकता, l लंबाई और A अनुप्रस्थ काट का क्षेत्रफल है। क्षेत्रफल A और पदार्थ की प्रतिरोधकता ρ स्थिर रखने पर लंबाई l को दोगुना करने से प्रतिरोध R भी दोगुना हो जाता है।",
+                oneLiners: [
+                    "यदि किसी तार को खींचकर उसकी लंबाई दोगुनी की जाए तो आयतन स्थिर रहने के कारण क्षेत्रफल आधा हो जाता है और प्रतिरोध चार गुना हो जाता है।",
+                    "अतिचालक पदार्थ वे पदार्थ हैं जिनका प्रतिरोध एक निश्चित क्रांतिक ताप से नीचे शून्य हो जाता है।",
+                    "ओम के नियम का पालन करने वाले चालकों को ओमीय चालक कहा जाता है।"
+                ]
+            },
+            {
+                pdfNum: 13,
+                topic: "रसायन विज्ञान / जीव विज्ञान — आमाशय में अम्ल",
+                q: "निम्नलिखित में से कौन सा अम्ल पेट में भोजन के पाचन और हानिकारक जीवाणुओं को नष्ट करने में सहायक होता है",
+                options: [
+                    "हाइड्रोक्लोरिक अम्ल",
+                    "सल्फ्यूरिक अम्ल",
+                    "नाइट्रिक अम्ल",
+                    "बोरिक अम्ल"
+                ],
+                ans: 0,
+                explanation: "आमाशय की भित्ति में स्थित पार्श्विका या ऑक्सिंटिक कोशिकाओं द्वारा हाइड्रोक्लोरिक अम्ल (HCl) स्रावित किया जाता है। यह आमाशय के माध्यम को प्रबल अम्लीय बनाता है जिससे निष्क्रिय पेप्सिनोजेन सक्रिय पेप्सिन में बदलता है और भोजन के साथ आए जीवाणु नष्ट होते हैं।",
+                oneLiners: [
+                    "सल्फ्यूरिक अम्ल को रसायनों का राजा कहा जाता है और इसका उपयोग सीसा-अम्ल बैटरियों में होता है।",
+                    "नाइट्रिक अम्ल का उपयोग उर्वरकों और विस्फोटकों के निर्माण में किया जाता है।",
+                    "आमाशय की आंतरिक परत को अम्ल के प्रभाव से बचाने के लिए श्लेष्मा स्रावित होती है।"
+                ]
+            },
+            {
+                pdfNum: 14,
+                topic: "जीव विज्ञान — अंतःस्रावी ग्रंथियाँ एवं मेलाटोनिन",
+                q: "मानव शरीर में कौन सी ग्रंथि शरीर की जैविक घड़ी से संबंधित मेलाटोनिन हार्मोन का स्राव करती है",
+                options: [
+                    "पीनियल ग्रंथि",
+                    "पैराथायरॉइड ग्रंथि",
+                    "थाइमस ग्रंथि",
+                    "अधिवृक्क प्रांतस्था"
+                ],
+                ans: 0,
+                explanation: "मस्तिष्क के मध्य भाग में स्थित छोटी सी पीनियल ग्रंथि मेलाटोनिन नामक हार्मोन का स्राव करती है, जो प्रकाश और अंधकार के चक्र के अनुसार शरीर की निद्रा-जागरण लय अर्थात सर्कैडियन रिदम या जैविक घड़ी को नियंत्रित करती है।",
+                oneLiners: [
+                    "मेलाटोनिन का स्राव सामान्यतः अंधेरे या रात्रि के समय अधिक होता है।",
+                    "थाइमस ग्रंथि वक्ष के पीछे स्थित होती है और टी-लिम्फोसाइट कोशिकाओं के परिपक्व होने में सहायता करती है, जो उम्र बढ़ने के साथ छोटी होती जाती है।",
+                    "पैराथायरॉइड ग्रंथियाँ रक्त में कैल्शियम और फॉस्फेट के स्तर को नियंत्रित करती हैं।"
+                ]
+            },
+            {
+                pdfNum: 15,
+                topic: "मध्यकालीन भारतीय इतिहास — दिल्ली सल्तनत (तुगलक वंश)",
+                q: "दिल्ली सल्तनत में किस शासक ने दीवाने-अमीर-कोही नामक कृषि विभाग की स्थापना की थी",
+                options: [
+                    "मोहम्मद बिन तुगलक",
+                    "बलबन",
+                    "अलाउद्दीन खिलजी",
+                    "बहलोल लोदी"
+                ],
+                ans: 0,
+                explanation: "तुगलक वंश के शासक मोहम्मद बिन तुगलक ने कृषि के विस्तार, बंजर भूमि को कृषि योग्य बनाने और किसानों को तकावी ऋण प्रदान करने के उद्देश्य से दीवाने-अमीर-कोही नामक पृथक कृषि विभाग की स्थापना की थी।",
+                oneLiners: [
+                    "मोहम्मद बिन तुगलक ने अपनी राजधानी दिल्ली से देवगिरी स्थानांतरित की थी जिसका नाम दौलताबाद रखा गया।",
+                    "उसने सांकेतिक मुद्रा का प्रचलन किया था।",
+                    "मोरक्को का यात्री इब्न बतूता मोहम्मद बिन तुगलक के शासनकाल में भारत आया था और उसने रेहला नामक ग्रंथ लिखा।"
+                ]
+            },
+            {
+                pdfNum: 16,
+                topic: "भारतीय संविधान — संपत्ति का अधिकार एवं अनुच्छेद 300क",
+                q: "भारतीय संविधान में संपत्ति के अधिकार को मौलिक अधिकार की श्रेणी से हटाकर किस अनुच्छेद के अंतर्गत विधिक अधिकार बनाया गया",
+                options: ["अनुच्छेद 300क", "अनुच्छेद 31", "अनुच्छेद 32", "अनुच्छेद 29"],
+                ans: 0,
+                explanation: "44वें संविधान संशोधन अधिनियम, 1978 द्वारा संपत्ति के अधिकार को मौलिक अधिकारों के अध्याय से हटाकर संविधान के भाग 12 में अनुच्छेद 300क के अंतर्गत एक संवैधानिक या विधिक अधिकार बना दिया गया।",
+                oneLiners: [
+                    "मूल संविधान में कुल सात मौलिक अधिकार थे, वर्तमान में छह मौलिक अधिकार हैं।",
+                    "अनुच्छेद 32 को डॉ. बी. आर. आंबेडकर ने संविधान की आत्मा और हृदय कहा था।",
+                    "अनुच्छेद 29 और 30 अल्पसंख्यकों के शैक्षिक और सांस्कृतिक अधिकारों से संबंधित हैं।"
+                ]
+            },
+            {
+                pdfNum: 17,
+                topic: "भारतीय भूगोल — पठार एवं खनिज संसाधन",
+                q: "भारत का कौन सा पठार खनिज संसाधनों की प्रचुरता के कारण भारत का रूर कहलाता है",
+                options: [
+                    "छोटानागपुर पठार",
+                    "मालवा पठार",
+                    "दक्कन पठार",
+                    "मेघालय पठार"
+                ],
+                ans: 0,
+                explanation: "झारखंड, ओडिशा, पश्चिम बंगाल, छत्तीसगढ़ और बिहार के सीमावर्ती भागों में विस्तृत छोटानागपुर पठार कोयला, लौह अयस्क, अभ्रक, बॉक्साइट और मैंगनीज जैसे खनिजों के विशाल भंडार के कारण भारत का रूर कहा जाता है। दामोदर घाटी कोयला पेटी इसी क्षेत्र में स्थित है।",
+                oneLiners: [
+                    "जर्मनी का रूर क्षेत्र कोयला और इस्पात उद्योगों के लिए विश्व प्रसिद्ध है।",
+                    "छोटानागपुर पठार की सबसे ऊंची चोटी पारसनाथ है जो जैन धर्म के महत्वपूर्ण तीर्थस्थलों में शामिल है।",
+                    "मालवा पठार उत्तर-पश्चिमी मध्य प्रदेश और दक्षिण-पूर्वी राजस्थान में फैला हुआ है।"
+                ]
+            },
+            {
+                pdfNum: 18,
+                topic: "समसामयिकी 2026 — वंदे भारत स्लीपर एवं रोलिंग स्टॉक",
+                q: "वर्ष 2026 में भारत के किस प्रमुख रेलवे या अवसंरचना पहल के अंतर्गत वंदे भारत स्लीपर और अमृत भारत ट्रेनों के संचालन ने लंबी दूरी की रात्रिकालीन यात्रा को आधुनिक बनाया",
+                options: [
+                    "वंदे भारत स्लीपर ट्रेन और आधुनिक रोलिंग स्टॉक कार्यक्रम",
+                    "केवल भाप ट्राम सेवा",
+                    "केवल हेलीकॉप्टर कार्गो लिंक",
+                    "केवल नौका परिवहन योजना"
+                ],
+                ans: 0,
+                explanation: "लंबी दूरी और रात्रिकालीन यात्राओं के लिए विकसित वंदे भारत स्लीपर ट्रेनों में आधुनिक बर्थ डिजाइन, स्वचालित दरवाजे, उन्नत सुरक्षा और बेहतर यात्री सुविधाओं को शामिल किया गया है। यह भारतीय रेलवे की लंबी दूरी की यात्री सेवाओं को नया आयाम देती है।",
+                oneLiners: [
+                    "भारतीय रेलवे में आधुनिक कोचों के निर्माण में एलएचबी अर्थात लिंक हॉफमैन बुश कोचों का व्यापक उपयोग किया जाता है।",
+                    "एलएचबी कोच पारंपरिक आईसीएफ कोचों की तुलना में अधिक सुरक्षित और हल्के होते हैं।",
+                    "भारतीय रेलवे विश्व के सबसे बड़े रेल नेटवर्कों में से एक है।"
+                ]
+            },
+            {
+                pdfNum: 19,
+                topic: "कंप्यूटर — साइबर सुरक्षा एवं एंटीवायरस",
+                q: "कंप्यूटर में एंटीवायरस सॉफ्टवेयर का प्राथमिक कार्य क्या होता है",
+                options: [
+                    "कंप्यूटर प्रणाली में वायरस, ट्रोजन और अन्य मैलवेयर का पता लगाना, रोकना और उन्हें हटाना",
+                    "कीबोर्ड की भौतिक कुंजियों की संख्या बढ़ाना",
+                    "प्रिंटर में स्याही भरना",
+                    "मॉनिटर के कांच को साफ करना"
+                ],
+                ans: 0,
+                explanation: "एंटीवायरस सॉफ्टवेयर कंप्यूटर और नेटवर्क को दुर्भावनापूर्ण प्रोग्रामों जैसे कंप्यूटर वायरस, वर्म, ट्रोजन हॉर्स, स्पायवेयर और रैंसमवेयर से सुरक्षित रखने के लिए फाइलों व मेमोरी की निगरानी और स्कैनिंग करता है।",
+                oneLiners: [
+                    "कंप्यूटर वायरस एक ऐसा दुर्भावनापूर्ण कोड है जो स्वयं की प्रतिलिपि बनाकर अन्य फाइलों या प्रोग्रामों से जुड़ जाता है और उन्हें नुकसान पहुँचा सकता है।",
+                    "रैंसमवेयर डेटा को एन्क्रिप्ट करके या सिस्टम को लॉक करके फिरौती की मांग करने वाला मैलवेयर है।",
+                    "एंटीवायरस को नियमित रूप से अपडेट रखना नए साइबर खतरों से सुरक्षा के लिए आवश्यक है।"
+                ]
+            },
+            {
+                pdfNum: 20,
+                topic: "भौतिक विज्ञान — दाब एवं प्रणोद",
+                q: "किसी वस्तु की प्रति इकाई क्षेत्रफल पर लंबवत लगने वाले बल को क्या कहा जाता है",
+                options: ["दाब", "त्वरण", "आवेग", "संवेग"],
+                ans: 0,
+                explanation: "किसी सतह के प्रति एकांक क्षेत्रफल पर लंबवत कार्य करने वाले प्रणोद या बल को दाब कहा जाता है, अर्थात P = F / A। क्षेत्रफल कम होने पर समान बल के लिए दाब अधिक होता है।",
+                oneLiners: [
+                    "दाब का एसआई मात्रक पास्कल है, जो 1 न्यूटन प्रति वर्ग मीटर के बराबर होता है।",
+                    "नुकीली कील या चाकू की धार पतली रखने से क्षेत्रफल कम होता है और दाब बढ़ जाता है।",
+                    "भारी वाहनों के टायर चौड़े बनाए जाते हैं ताकि सड़क पर पड़ने वाला दाब कम हो सके।"
+                ]
+            },
+            {
+                pdfNum: 21,
+                topic: "रसायन विज्ञान — मिश्रण के प्रकार (समांगी एवं विषमांगी)",
+                q: "निम्नलिखित में से कौन सा मिश्रण समांगी मिश्रण का उदाहरण है",
+                options: [
+                    "जल में घुली चीनी या नमक का विलयन",
+                    "रेत और लोहे के बुरादे का मिश्रण",
+                    "तेल और जल का मिश्रण",
+                    "मिट्टी और कंकड़ का मिश्रण"
+                ],
+                ans: 0,
+                explanation: "समांगी मिश्रण वह मिश्रण है जिसका संघटन और गुण संपूर्ण मिश्रण में एक समान रहते हैं और इसके अवयवों को नग्न आँखों से अलग-अलग नहीं देखा जा सकता। चीनी या नमक का जलीय विलयन इसका स्पष्ट उदाहरण है।",
+                oneLiners: [
+                    "विषमांगी मिश्रण में अवयव समान रूप से वितरित नहीं होते और उनकी भिन्न-भिन्न अवस्थाएँ या कण दिखाई दे सकते हैं।",
+                    "किसी विलयन में जो घटक अधिक मात्रा में उपस्थित होता है उसे विलायक और जो कम मात्रा में घुला होता है उसे विलेय कहते हैं।",
+                    "दूध और कोहरा कोलाइडी विलयन के उदाहरण हैं जिनमें टिंडल प्रभाव देखा जा सकता है।"
+                ]
+            },
+            {
+                pdfNum: 22,
+                topic: "जीव विज्ञान — पाचन तंत्र एवं पित्त रस",
+                q: "मानव शरीर में पित्त रस किस पदार्थ के पाचन में प्रमुख भूमिका निभाता है",
+                options: ["वसा", "सेलुलोज", "काइटिन", "लिग्निन"],
+                ans: 0,
+                explanation: "पित्त रस में उपस्थित पित्त लवण बड़ी वसा गोलिकाओं को छोटे-छोटे कणों में तोड़ देते हैं, जिसे वसा का पायसीकरण कहा जाता है। इससे लाइपेज एंजाइम के लिए वसा को वसीय अम्लों और ग्लिसरॉल में पचाना आसान हो जाता है।",
+                oneLiners: [
+                    "मानव शरीर में सेलुलोज का पाचन नहीं होता क्योंकि मनुष्यों में सेलुलेज एंजाइम नहीं बनता और यह आहार में रेशे या रुक्षांश के रूप में कार्य करता है।",
+                    "वसा का पूर्ण पाचन छोटी आंत में होता है।",
+                    "अतिरिक्त ऊर्जा शरीर में वसा के रूप में वसीय ऊतक में संचित होती है।"
+                ]
+            },
+            {
+                pdfNum: 23,
+                topic: "आधुनिक भारतीय इतिहास — बंगाल विभाजन 1905",
+                q: "वर्ष 1905 में बंगाल विभाजन की घोषणा किस वायसराय के समय की गई थी",
+                options: [
+                    "लॉर्ड कर्जन",
+                    "लॉर्ड मिंटो द्वितीय",
+                    "लॉर्ड हार्डिंग द्वितीय",
+                    "लॉर्ड चेम्सफोर्ड"
+                ],
+                ans: 0,
+                explanation: "भारत के वायसराय लॉर्ड कर्जन ने प्रशासनिक सुविधा का तर्क देते हुए वर्ष 1905 में बंगाल के विभाजन की घोषणा की थी। इसके विरोध में स्वदेशी और बहिष्कार आंदोलन प्रारंभ हुआ।",
+                oneLiners: [
+                    "बंगाल विभाजन 16 अक्टूबर 1905 को प्रभावी हुआ था और इस दिन को शोक दिवस के रूप में मनाया गया।",
+                    "वर्ष 1911 में दिल्ली दरबार के दौरान बंगाल विभाजन को रद्द करने की घोषणा की गई थी।",
+                    "वर्ष 1911 में ही भारत की राजधानी कलकत्ता से स्थानांतरित करके दिल्ली बनाने की घोषणा हुई।"
+                ]
+            },
+            {
+                pdfNum: 24,
+                topic: "भारतीय संविधान — भारत के महान्यायवादी (Attorney General)",
+                q: "भारत में महान्यायवादी की सहायता के लिए किस पद का प्रावधान है और भारत के प्रथम महान्यायवादी कौन थे",
+                options: [
+                    "एम. सी. शीतलवाड",
+                    "के. के. वेणुगोपाल",
+                    "सोली सोराबजी",
+                    "मुकुल रोहतगी"
+                ],
+                ans: 0,
+                explanation: "एम. सी. शीतलवाड स्वतंत्र भारत के प्रथम महान्यायवादी थे जिन्होंने सबसे लंबे समय तक इस पद पर कार्य किया। महान्यायवादी भारत सरकार को विधिक मामलों पर सलाह देते हैं और सर्वोच्च न्यायालय सहित विभिन्न न्यायालयों में भारत सरकार का पक्ष रखते हैं।",
+                oneLiners: [
+                    "महान्यायवादी संसद के किसी सदन के सदस्य नहीं होते, फिर भी उन्हें संसद की कार्यवाही और संयुक्त बैठकों में भाग लेने का अधिकार है।",
+                    "भारत सरकार के अन्य विधिक कार्यों में महान्यायवादी की सहायता के लिए सॉलिसिटर जनरल और अतिरिक्त सॉलिसिटर जनरल नियुक्त किए जाते हैं।",
+                    "महान्यायवादी का पद संविधान के अनुच्छेद 76 के अंतर्गत आता है।"
+                ]
+            },
+            {
+                pdfNum: 25,
+                topic: "भारतीय भूगोल — कर्क रेखा एवं मानक समय रेखा",
+                q: "भारत में किस राज्य से होकर कर्क रेखा और भारतीय मानक समय रेखा दोनों गुजरती हैं",
+                options: [
+                    "छत्तीसगढ़ और मध्य प्रदेश",
+                    "पंजाब और हरियाणा",
+                    "केरल और कर्नाटक",
+                    "हिमाचल प्रदेश और उत्तराखंड"
+                ],
+                ans: 0,
+                explanation: "कर्क रेखा भारत के 8 राज्यों से गुजरती है जबकि भारतीय मानक समय रेखा 82°30′ पूर्वी देशांतर उत्तर प्रदेश, मध्य प्रदेश, छत्तीसगढ़, ओडिशा और आंध्र प्रदेश से गुजरती है। इनमें मध्य प्रदेश और छत्तीसगढ़ ऐसे राज्य हैं जहाँ कर्क रेखा और मानक समय रेखा दोनों गुजरती हैं।",
+                oneLiners: [
+                    "छत्तीसगढ़ और मध्य प्रदेश के सीमावर्ती क्षेत्रों में मानक समय रेखा का प्रभाव स्पष्ट देखा जाता है।",
+                    "भारत का पूर्वी-पश्चिमी विस्तार लगभग 2933 किलोमीटर और उत्तरी-दक्षिणी विस्तार लगभग 3214 किलोमीटर है।",
+                    "भारत के सबसे पूर्वी राज्य अरुणाचल प्रदेश और सबसे पश्चिमी राज्य गुजरात के स्थानीय समय में लगभग दो घंटे का अंतर है, किंतु पूरे देश में एक ही मानक समय लागू है।"
+                ]
+            },
+            {
+                pdfNum: 26,
+                topic: "अर्थशास्त्र — भारतीय रिजर्व बैंक (RBI) के कार्य",
+                q: "अर्थशास्त्र में किस संस्था को भारत में बैंकों के बैंक और अंतिम ऋणदाता के रूप में जाना जाता है",
+                options: [
+                    "भारतीय रिजर्व बैंक",
+                    "नाबार्ड",
+                    "सिडबी",
+                    "एक्जिम बैंक"
+                ],
+                ans: 0,
+                explanation: "भारतीय रिजर्व बैंक वाणिज्यिक बैंकों की नकद आरक्षित आवश्यकताओं को संभालता है, अंतर-बैंक समाशोधन की सुविधा देता है और तरलता संकट के समय बैंकों को ऋण उपलब्ध कराकर अंतिम ऋणदाता की भूमिका निभाता है।",
+                oneLiners: [
+                    "नाबार्ड अर्थात राष्ट्रीय कृषि और ग्रामीण विकास बैंक की स्थापना 12 जुलाई 1982 को शिवरमन समिति की सिफारिश पर हुई थी।",
+                    "नाबार्ड का मुख्यालय मुंबई में स्थित है और यह कृषि व ग्रामीण ऋण से जुड़ा शीर्ष संस्थान है।",
+                    "सिडबी अर्थात भारतीय लघु उद्योग विकास बैंक सूक्ष्म, लघु और मध्यम उद्यमों के वित्तपोषण से संबंधित है।"
+                ]
+            },
+            {
+                pdfNum: 27,
+                topic: "समसामयिकी 2026 — निजी अंतरिक्ष क्षेत्र एवं इन-स्पेस",
+                q: "वर्ष 2026 में भारत के किस प्रमुख अंतरिक्ष या विज्ञान क्षेत्र में निजी अंतरिक्ष स्टार्टअप्स के प्रक्षेपण और उपग्रह निर्माण को विशेष प्रोत्साहन मिला",
+                options: [
+                    "भारतीय अंतरिक्ष नीति और इन-स्पेस समर्थित निजी अंतरिक्ष पारिस्थितिकी तंत्र",
+                    "केवल कोयला खनन लाइसेंस प्रणाली",
+                    "केवल पनबिजली टर्बाइन मरम्मत कार्यक्रम",
+                    "केवल कपास कताई सब्सिडी योजना"
+                ],
+                ans: 0,
+                explanation: "भारतीय अंतरिक्ष नीति और इन-स्पेस (IN-SPACe) के माध्यम से निजी भारतीय कंपनियों को उपग्रह निर्माण, प्रक्षेपण यान विकास और भू-स्टेशन संचालन के लिए प्रोत्साहन मिल रहा है, जिससे भारत का वाणिज्यिक अंतरिक्ष क्षेत्र तेजी से विकसित हो रहा है।",
+                oneLiners: [
+                    "इसरो की वाणिज्यिक शाखाओं में न्यूस्पेस इंडिया लिमिटेड (NSIL) प्रमुख है।",
+                    "विक्रम श्रृंखला के प्रक्षेपण यान और ध्रुवीय तथा भू-तुल्यकालिक उपग्रहों से भारत की अंतरिक्ष क्षमताएँ मजबूत हुई हैं।",
+                    "अंतरिक्ष में जाने वाले प्रथम व्यक्ति यूरी गागरिन थे जबकि चंद्रमा पर कदम रखने वाले प्रथम व्यक्ति नील आर्मस्ट्रांग थे।"
+                ]
+            },
+            {
+                pdfNum: 28,
+                topic: "कंप्यूटर — हार्डवेयर इंटरफेस एवं यूएसबी (USB)",
+                q: "कंप्यूटर में यूएसबी का पूर्ण रूप क्या है जिसका उपयोग कीबोर्ड, माउस, पेन ड्राइव और प्रिंटर जोड़ने के लिए होता है",
+                options: [
+                    "यूनिवर्सल सीरियल बस",
+                    "यूनिफाइड सिस्टम ब्रिज",
+                    "अल्ट्रा स्पीड बाइनरी",
+                    "यूजर स्टोरेज बैकअप"
+                ],
+                ans: 0,
+                explanation: "यूनिवर्सल सीरियल बस (USB) एक उद्योग मानक इंटरफेस और केबल कनेक्टर प्रणाली है जो कंप्यूटर और बाह्य उपकरणों के बीच संचार, डेटा स्थानांतरण और विद्युत आपूर्ति को सरल बनाती है। यह हॉट-स्वैपिंग अर्थात सिस्टम बंद किए बिना डिवाइस जोड़ने और हटाने की सुविधा देती है।",
+                oneLiners: [
+                    "यूएसबी टाइप-सी एक आधुनिक, रिवर्सिबल कनेक्टर है जो उच्च डेटा स्थानांतरण गति और तेज चार्जिंग का समर्थन करता है।",
+                    "एचडीएमआई केबल का उपयोग कंप्यूटर या सेट-टॉप बॉक्स से मॉनिटर या टीवी पर उच्च परिभाषा ऑडियो और वीडियो सिग्नल भेजने के लिए होता है।",
+                    "वीजीए और डिस्प्लेपोर्ट भी डिस्प्ले कनेक्शन के लिए प्रयुक्त होने वाले इंटरफेस हैं।"
+                ]
+            },
+            {
+                pdfNum: 29,
+                topic: "भौतिक विज्ञान — सरल लोलक एवं आवर्तकाल",
+                q: "सरल आवर्त गति करते हुए किसी सरल लोलक का आवर्तकाल किस कारक पर निर्भर करता है",
+                options: [
+                    "लोलक की प्रभावी लंबाई और गुरुत्वीय त्वरण पर",
+                    "लोलक के गोलक के द्रव्यमान पर",
+                    "लोलक के गोलक के रंग पर",
+                    "लोलक के बने पदार्थ के घनत्व पर"
+                ],
+                ans: 0,
+                explanation: "सरल लोलक के आवर्तकाल का सूत्र T = 2π√(l/g) होता है, जहाँ l लोलक की प्रभावी लंबाई और g गुरुत्वीय त्वरण है। इससे स्पष्ट है कि आवर्तकाल गोलक के द्रव्यमान पर निर्भर नहीं करता, बल्कि लंबाई बढ़ने पर बढ़ता है और g बढ़ने पर घटता है।",
+                oneLiners: [
+                    "यदि सरल लोलक को पृथ्वी से चंद्रमा पर ले जाया जाए जहाँ g कम है, तो उसका आवर्तकाल बढ़ जाएगा।",
+                    "सेकंड लोलक वह सरल लोलक है जिसका आवर्तकाल 2 सेकंड होता है।",
+                    "गर्मियों में धातु के तार की लंबाई बढ़ने से पेंडुलम घड़ी सुस्त हो जाती है।"
+                ]
+            },
+            {
+                pdfNum: 30,
+                topic: "रसायन विज्ञान — विद्युत बल्ब एवं निष्क्रिय गैसें",
+                q: "निम्नलिखित में से किस गैस का उपयोग विद्युत बल्बों के फिलामेंट को ऑक्सीकरण से बचाने के लिए किया जाता है",
+                options: [
+                    "निष्क्रिय गैस जैसे आर्गन या नाइट्रोजन",
+                    "शुद्ध ऑक्सीजन",
+                    "शुद्ध हाइड्रोजन",
+                    "क्लोरीन गैस"
+                ],
+                ans: 0,
+                explanation: "सामान्य तापदीप्त विद्युत बल्ब का फिलामेंट टंगस्टन धातु का बना होता है जिसे अत्यधिक उच्च तापमान पर गर्म किया जाता है। यदि बल्ब में ऑक्सीजन मौजूद रहे तो टंगस्टन जलकर नष्ट हो जाएगा, इसलिए बल्ब में रासायनिक रूप से निष्क्रिय आर्गन या नाइट्रोजन गैस भरी जाती है।",
+                oneLiners: [
+                    "टंगस्टन का गलनांक बहुत अधिक लगभग 3422 डिग्री सेल्सियस होता है और इसका रासायनिक प्रतीक W है।",
+                    "आधुनिक प्रकाश व्यवस्था में एलईडी बल्ब पारंपरिक तापदीप्त बल्बों की तुलना में बहुत कम विद्युत ऊर्जा खर्च करते हैं।",
+                    "फ्लोरोसेंट ट्यूब और सीएफएल में पारे के वाष्प और फॉस्फोर कोटिंग का उपयोग होता है।"
+                ]
+            },
+            {
+                pdfNum: 31,
+                topic: "जीव विज्ञान — मानव रक्त समूह",
+                q: "मानव शरीर में किस रक्त समूह को सर्वदाता कहा जाता है",
+                options: ["ओ नेगेटिव", "एबी पॉजिटिव", "बी पॉजिटिव", "ओ पॉजिटिव"],
+                ans: 0,
+                explanation: "लाल रक्त कणिकाओं की सतह पर ए और बी एंटीजन तथा आरएच कारक की अनुपस्थिति के कारण ओ नेगेटिव (O−) रक्त समूह को सार्वभौमिक दाता माना जाता है, क्योंकि इसका रक्त आपात स्थिति में अन्य रक्त समूहों को दिया जा सकता है।",
+                oneLiners: [
+                    "एबी पॉजिटिव (AB+) रक्त समूह में ए, बी और आरएच तीनों एंटीजन उपस्थित होते हैं तथा प्लाज्मा में ए व बी एंटीबॉडी नहीं होते, इसलिए इसे सार्वभौमिक ग्राही कहा जाता है।",
+                    "आरएच कारक की खोज कार्ल लैंडस्टीनर और वीनर ने रिसस बंदर में की थी।",
+                    "रक्त प्लाज्मा में लगभग 90 से 92 प्रतिशत जल होता है और शेष भाग में प्रोटीन, खनिज लवण व अन्य पदार्थ होते हैं।"
+                ]
+            },
+            {
+                pdfNum: 32,
+                topic: "आधुनिक भारतीय इतिहास — 1857 का विद्रोह एवं वायसराय",
+                q: "1857 के विद्रोह के समय भारत का गवर्नर-जनरल कौन था",
+                options: [
+                    "लॉर्ड कैनिंग",
+                    "लॉर्ड डलहौजी",
+                    "लॉर्ड कर्जन",
+                    "लॉर्ड माउंटबेटन"
+                ],
+                ans: 0,
+                explanation: "वर्ष 1857 के महान विद्रोह के समय लॉर्ड कैनिंग भारत के गवर्नर-जनरल थे। विद्रोह के बाद भारत सरकार अधिनियम, 1858 द्वारा ईस्ट इंडिया कंपनी का शासन समाप्त कर ब्रिटिश ताज का शासन लागू किया गया और लॉर्ड कैनिंग भारत के प्रथम वायसराय बने।",
+                oneLiners: [
+                    "1857 के विद्रोह का प्रतीक चिह्न कमल और रोटी माना जाता है।",
+                    "बहादुर शाह जफर द्वितीय को विद्रोहियों ने भारत का सम्राट घोषित किया था।",
+                    "विद्रोह के बाद भारतीय सेना के पुनर्गठन के लिए पील आयोग का गठन किया गया था।"
+                ]
+            },
+            {
+                pdfNum: 33,
+                topic: "भारतीय संविधान — राज्यसभा एवं मनोनयन (अनुच्छेद 80)",
+                q: "भारतीय संविधान के किस अनुच्छेद के अंतर्गत भारत के राष्ट्रपति द्वारा लोकसभा के सदस्यों के अलावा राज्यसभा में 12 सदस्य मनोनीत किए जाते हैं",
+                options: ["अनुच्छेद 80", "अनुच्छेद 81", "अनुच्छेद 79", "अनुच्छेद 83"],
+                ans: 0,
+                explanation: "संविधान के अनुच्छेद 80 के तहत राज्यसभा में राष्ट्रपति द्वारा साहित्य, विज्ञान, कला और समाज सेवा के क्षेत्र में विशेष ज्ञान या व्यावहारिक अनुभव रखने वाले 12 सदस्य मनोनीत किए जाते हैं।",
+                oneLiners: [
+                    "अनुच्छेद 79 में संसद के गठन का प्रावधान है जिसमें राष्ट्रपति, लोकसभा और राज्यसभा शामिल हैं।",
+                    "अनुच्छेद 81 लोकसभा की संरचना से संबंधित है।",
+                    "राज्यसभा एक स्थायी सदन है जो कभी भंग नहीं होता, और इसके एक-तिहाई सदस्य प्रत्येक दो वर्ष में सेवानिवृत्त होते हैं।"
+                ]
+            },
+            {
+                pdfNum: 34,
+                topic: "भारतीय भूगोल — लोकटक झील एवं फुमदी",
+                q: "भारत में किस राज्य में लोकटक झील स्थित है और इस झील की प्रमुख विशेषता क्या है",
+                options: [
+                    "मणिपुर और तैरती हुई फुमदी वनस्पति द्वीप",
+                    "राजस्थान और खारे पानी का वाष्पीकरण",
+                    "हिमाचल प्रदेश और हिमानी कटोरा",
+                    "गोवा और ज्वारीय मुहाना"
+                ],
+                ans: 0,
+                explanation: "लोकतक झील मणिपुर में स्थित है जिसकी सबसे अनूठी विशेषता झील की सतह पर तैरती हुई जैविक वनस्पति, मिट्टी और कार्बनिक पदार्थों की मोटी परतें हैं जिन्हें फुमदी कहा जाता है।",
+                oneLiners: [
+                    "लोकतक झील मणिपुर की जीवनरेखा मानी जाती है और यह मत्स्य पालन व जलविद्युत के लिए महत्वपूर्ण है।",
+                    "यह मोंट्रेक्स रिकॉर्ड में सूचीबद्ध भारतीय आर्द्रभूमियों में शामिल रही है।",
+                    "केइबुल लामजाओ राष्ट्रीय उद्यान इसी झील पर स्थित है।"
+                ]
+            },
+            {
+                pdfNum: 35,
+                topic: "अर्थशास्त्र — उपभोक्ता व्यवहार एवं सीमांत उपयोगिता",
+                q: "अर्थशास्त्र में किस अवधारणा का अर्थ किसी वस्तु या सेवा के एक अतिरिक्त इकाई के उपभोग से प्राप्त होने वाली अतिरिक्त संतुष्टि है",
+                options: ["सीमांत उपयोगिता", "कुल व्यय", "स्थिर लागत", "औसत आगम"],
+                ans: 0,
+                explanation: "सीमांत उपयोगिता किसी वस्तु की एक अतिरिक्त इकाई का उपभोग करने से कुल उपयोगिता में होने वाले परिवर्तन को दर्शाती है। उपभोक्ता व्यवहार के नियम के अनुसार जैसे-जैसे किसी वस्तु की अतिरिक्त इकाइयों का उपभोग बढ़ाया जाता है, उससे प्राप्त सीमांत उपयोगिता घटती जाती है।",
+                oneLiners: [
+                    "इसे सीमांत उपयोगिता ह्रास नियम या गोसेन का प्रथम नियम भी कहा जाता है।",
+                    "कुल उपयोगिता तब अधिकतम होती है जब सीमांत उपयोगिता शून्य हो जाती है।",
+                    "उपभोक्ता संतुलन की स्थिति में किसी वस्तु की सीमांत उपयोगिता उसकी कीमत के अनुपात में संतुलित होती है।"
+                ]
+            },
+            {
+                pdfNum: 36,
+                topic: "समसामयिकी 2026 — पीएम ई-ड्राइव एवं स्वच्छ गतिशीलता",
+                q: "वर्ष 2026 में भारत के किस प्रमुख अंतर्राष्ट्रीय या राष्ट्रीय अभियान के अंतर्गत स्वच्छ ऊर्जा और इलेक्ट्रिक गतिशीलता के विस्तार पर विशेष ध्यान दिया गया",
+                options: [
+                    "पीएम ई-ड्राइव और स्वच्छ परिवहन अवसंरचना विस्तार",
+                    "केवल कोयला वाष्प इंजन नवीनीकरण",
+                    "केवल कागजी टिकट प्रणाली",
+                    "केवल केरोसिन लालटेन वितरण"
+                ],
+                ans: 0,
+                explanation: "इलेक्ट्रिक वाहनों को अपनाने, सार्वजनिक चार्जिंग स्टेशनों का नेटवर्क बढ़ाने और स्वच्छ शहरी परिवहन को प्रोत्साहन देने के लिए पीएम ई-ड्राइव जैसी योजनाओं ने वायु प्रदूषण घटाने और ऊर्जा सुरक्षा को मजबूत करने में योगदान दिया है।",
+                oneLiners: [
+                    "इलेक्ट्रिक वाहन जीवाश्म ईंधन की खपत और शहरी कार्बन उत्सर्जन को कम करने में सहायक हैं।",
+                    "चार्जिंग अवसंरचना का विस्तार अंतर-शहरी और शहरी ई-मोबिलिटी के लिए आवश्यक आधार है।",
+                    "नवीकरणीय ऊर्जा स्रोतों से विद्युत उत्पादन स्वच्छ गतिशीलता को और अधिक हरित बनाता है।"
+                ]
+            },
+            {
+                pdfNum: 37,
+                topic: "कंप्यूटर — सिस्टम सॉफ्टवेयर एवं ऑपरेटिंग सिस्टम",
+                q: "कंप्यूटर में ऑपरेटिंग सिस्टम का मुख्य कार्य क्या होता है",
+                options: [
+                    "हार्डवेयर और सॉफ्टवेयर संसाधनों का प्रबंधन करना तथा उपयोगकर्ता और कंप्यूटर के बीच इंटरफेस प्रदान करना",
+                    "केवल मदरबोर्ड की बैटरी चार्ज करना",
+                    "केवल कीबोर्ड के अक्षर छापना",
+                    "इंटरनेट के तारों को जोड़ना"
+                ],
+                ans: 0,
+                explanation: "ऑपरेटिंग सिस्टम एक आवश्यक सिस्टम सॉफ्टवेयर है जो कंप्यूटर बूट होने पर मेमोरी में लोड होता है और सीपीयू शेड्यूलिंग, मेमोरी प्रबंधन, फाइल सिस्टम तथा इनपुट-आउटपुट उपकरणों का नियंत्रण करते हुए उपयोगकर्ता को ग्राफिकल या कमांड लाइन इंटरफेस देता है।",
+                oneLiners: [
+                    "विंडोज, लिनक्स, मैकओएस, एंड्रॉयड और आईओएस प्रमुख ऑपरेटिंग सिस्टम हैं।",
+                    "बैच, टाइम-शेयरिंग, रियल-टाइम और डिस्ट्रीब्यूटेड ऑपरेटिंग सिस्टम के प्रमुख प्रकार हैं।",
+                    "मल्टीटास्किंग ऑपरेटिंग सिस्टम एक साथ कई कार्यों या प्रक्रियाओं को प्रबंधित कर सकता है।"
+                ]
+            },
+            {
+                pdfNum: 38,
+                topic: "भौतिक विज्ञान — अवतल दर्पण द्वारा प्रतिबिंब निर्माण",
+                q: "किसी अवतल दर्पण द्वारा किसी वस्तु का प्रतिबिंब आभासी, सीधा और आवर्धित कब बनता है",
+                options: [
+                    "जब वस्तु दर्पण के ध्रुव और मुख्य फोकस के बीच रखी हो",
+                    "जब वस्तु अनंत पर रखी हो",
+                    "जब वस्तु वक्रता केंद्र से परे रखी हो",
+                    "जब वस्तु वक्रता केंद्र पर रखी हो"
+                ],
+                ans: 0,
+                explanation: "अवतल दर्पण सामान्यतः वास्तविक और उल्टे प्रतिबिंब बनाता है, किंतु जब वस्तु को दर्पण के ध्रुव और मुख्य फोकस के बीच रखा जाता है, तो परावर्तित किरणें दर्पण के पीछे मिलती हुई प्रतीत होती हैं और वस्तु से बड़ा, आभासी व सीधा प्रतिबिंब बनता है।",
+                oneLiners: [
+                    "इसी गुण के कारण अवतल दर्पण का उपयोग हजामती दर्पण या दंत चिकित्सक के दर्पण के रूप में किया जाता है।",
+                    "दर्पण के ध्रुव और मुख्य फोकस के बीच की दूरी को फोकस दूरी कहते हैं।",
+                    "गोलीय दर्पण की वक्रता त्रिज्या उसकी फोकस दूरी की दोगुनी होती है, अर्थात R = 2f।"
+                ]
+            },
+            {
+                pdfNum: 39,
+                topic: "जीव विज्ञान — पादप ऊतक (फ्लोएम एवं जाइलम)",
+                q: "पौधों में भोजन का स्थानांतरण पत्तियों से पौधे के अन्य भागों तक किस ऊतक द्वारा होता है",
+                options: ["फ्लोएम", "जाइलम", "एपिडर्मिस", "पैलिसेड ऊतक"],
+                ans: 0,
+                explanation: "फ्लोएम एक जटिल संवहनी ऊतक है जो प्रकाश संश्लेषण द्वारा पत्तियों में निर्मित सुक्रोज और अन्य खाद्य पदार्थों का स्थानांतरण पौधे की जड़ों, तनों, फलों और भंडारण अंगों तक करता है। इस प्रक्रिया को स्थानांतरण या ट्रांसलोकेशन कहते हैं।",
+                oneLiners: [
+                    "फ्लोएम चालनी नलिकाओं, सहचर कोशिकाओं, फ्लोएम पैरेन्काइमा और फ्लोएम रेशों से मिलकर बना होता है।",
+                    "फ्लोएम में भोजन का परिवहन ऊर्जा अर्थात एटीपी के उपयोग से होता है और यह बहुदिशीय या द्विदिशीय हो सकता है।",
+                    "जड़ों से जल और खनिज पहुँचाने का कार्य जाइलम ऊतक करता है।"
+                ]
+            },
+            {
+                pdfNum: 40,
+                topic: "भारतीय संविधान — वित्त आयोग (अनुच्छेद 280)",
+                q: "भारतीय संविधान के किस अनुच्छेद के अंतर्गत भारत के राष्ट्रपति द्वारा वित आयोग का गठन किया जाता है",
+                options: ["अनुच्छेद 280", "अनुच्छेद 265", "अनुच्छेद 270", "अनुच्छेद 292"],
+                ans: 0,
+                explanation: "भारतीय संविधान के अनुच्छेद 280 के तहत राष्ट्रपति प्रत्येक पाँच वर्ष में या उससे पहले आवश्यकतानुसार एक वित्त आयोग का गठन करते हैं, जिसमें एक अध्यक्ष और चार अन्य सदस्य होते हैं। यह संघ और राज्यों के बीच करों की शुद्ध आय के वितरण पर सिफारिश देता है।",
+                oneLiners: [
+                    "वित्त आयोग राज्यों को भारत की संचित निधि से सहायता अनुदान देने के सिद्धांतों पर भी सिफारिश करता है।",
+                    "अनुच्छेद 265 के अनुसार विधि के प्राधिकार के बिना कोई कर उद्गृहीत या संग्रहीत नहीं किया जा सकता।",
+                    "अनुच्छेद 266 भारत की संचित निधि और लोक लेखा से संबंधित है।"
+                ]
+            }
+        ];
+
+        const labels = ["A", "B", "C", "D"];
+        const BEST_SCORE_KEY = "nks_galaxy_rrb_ntpc_mock7_best_v1";
+        let selectedQuestionLimit = 40;
+        let selectedTimeMinutes = 40;
+        let quizData = [];
+        let userStates = [];
+        let currentIndex = 0;
+        let totalTime = 40 * 60;
+        let mainTimerInterval;
+        let activeSubTimers = [];
+        let isTestFinished = false;
+        let hideStudyAns = false;
+        let autoSpeakEnabled = false;
+        let preferredHindiVoice = null;
+
+        /* Fisher-Yates Array Shuffle Utility */
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        /* Strong Hindi & Indian English Voice Engine */
+        function loadPreferredVoices() {
+            if (!('speechSynthesis' in window)) return;
+            const voices = window.speechSynthesis.getVoices();
+            if (!voices || voices.length === 0) return;
+            preferredHindiVoice =
+                voices.find(v => v.lang === 'hi-IN' && /google|microsoft|hemant|kalpana|swara|madhur/i.test(v.name)) ||
+                voices.find(v => v.lang === 'hi-IN') ||
+                voices.find(v => v.lang && v.lang.toLowerCase().startsWith('hi')) ||
+                voices.find(v => v.lang === 'en-IN') ||
+                null;
+        }
+        if ('speechSynthesis' in window) {
+            loadPreferredVoices();
+            window.speechSynthesis.onvoiceschanged = loadPreferredVoices;
+        }
+        function stopAllAudio() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+        }
+        function speakText(text, lang = 'hi-IN', event) {
+            if (event) event.stopPropagation();
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const cleanText = text
+                .replace(/\(A\)/g, 'विकल्प A, ')
+                .replace(/\(B\)/g, 'विकल्प B, ')
+                .replace(/\(C\)/g, 'विकल्प C, ')
+                .replace(/\(D\)/g, 'विकल्प D, ')
+                .replace(/'\.\.\.\.\.'/g, 'रिक्त स्थान')
+                .replace(/\.\.\.\.\./g, 'रिक्त स्थान');
+            const utter = new SpeechSynthesisUtterance(cleanText);
+            if (preferredHindiVoice) {
+                utter.voice = preferredHindiVoice;
+                utter.lang = preferredHindiVoice.lang;
+            } else {
+                utter.lang = lang;
+            }
+            utter.rate = 0.94;
+            utter.pitch = 1.0;
+            window.speechSynthesis.speak(utter);
+        }
+        function speakQuestionWithOptions(item, event) {
+            if (event) event.stopPropagation();
+            const fullSpeech = `${item.q} ... विकल्प A: ${item.options[0]}. विकल्प B: ${item.options[1]}. विकल्प C: ${item.options[2]}. विकल्प D: ${item.options[3]}.`;
+            speakText(fullSpeech, 'hi-IN');
+        }
+        function toggleAutoSpeak() {
+            autoSpeakEnabled = !autoSpeakEnabled;
+            const btn = document.getElementById('auto-speak-btn');
+            if (btn) {
+                btn.textContent = autoSpeakEnabled ? "🔊 Auto Audio: ON" : "🔇 Auto Audio: OFF";
+                btn.style.background = autoSpeakEnabled ? "#1a237e" : "#e8eaf6";
+                btn.style.color = autoSpeakEnabled ? "#ffeb3b" : "#1a237e";
+            }
+            if (autoSpeakEnabled && quizData[currentIndex]) {
+                speakQuestionWithOptions(quizData[currentIndex]);
+            } else {
+                stopAllAudio();
+            }
+        }
+
+        /* Pre-Test Study & Revision List Logic */
+        function toggleStudyAnswers() {
+            hideStudyAns = !hideStudyAns;
+            const btn = document.getElementById('toggle-ans-study-btn');
+            btn.classList.toggle('active', hideStudyAns);
+            btn.textContent = hideStudyAns ? "👁️ उत्तर व व्याख्या दिखाएँ" : "🙈 उत्तर व व्याख्या छुपाएँ";
+            renderPreStudyList();
+        }
+        function renderPreStudyList() {
+            const container = document.getElementById('pre-study-list');
+            const query = (document.getElementById('study-search').value || '').trim().toLowerCase();
+            const filtered = mock7Data.filter(item => {
+                if (!query) return true;
+                return (
+                    item.q.toLowerCase().includes(query) ||
+                    item.topic.toLowerCase().includes(query) ||
+                    item.explanation.toLowerCase().includes(query) ||
+                    item.options.some(o => o.toLowerCase().includes(query)) ||
+                    (item.oneLiners && item.oneLiners.some(f => f.toLowerCase().includes(query))) ||
+                    String(item.pdfNum) === query
+                );
+            });
+            document.getElementById('study-count-badge').textContent = `दिखाए गए: ${filtered.length} / 40 प्रश्न`;
+            if (filtered.length === 0) {
+                container.innerHTML = `<div style="text-align:center; padding:24px; color:#555; font-weight:700;">कोई प्रश्न नहीं मिला।</div>`;
+                return;
+            }
+            container.innerHTML = filtered.map((item) => {
+                const ansLabel = labels[item.ans];
+                const ansText = item.options[item.ans];
+                const oneLinerText = (item.oneLiners && item.oneLiners.length > 0) ? " महत्वपूर्ण तथ्य: " + item.oneLiners.join(" ") : "";
+                const safeQSpeak = `प्रश्न ${item.pdfNum}. ${item.q}`.replace(/'/g, "\\'");
+                const safeAnsExpSpeak = `सही उत्तर है विकल्प ${ansLabel}, ${ansText}. व्याख्या: ${item.explanation}${oneLinerText}`.replace(/'/g, "\\'");
+                const oneLinersHTML = (item.oneLiners && item.oneLiners.length > 0)
+                    ? `<ul class="study-oneliners">${item.oneLiners.map(f => `<li>${f}</li>`).join('')}</ul>`
+                    : '';
+                return `
+                    <div class="study-card">
+                        <div class="study-q-title">
+                            <span style="background:#1a237e; color:#ffeb3b; padding:2px 8px; border-radius:6px; font-size:0.78rem; margin-right:6px;">Q.${item.pdfNum}</span>
+                            ${item.q}
+                        </div>
+                        <div class="study-ans-box ${hideStudyAns ? 'blurred' : ''}">
+                            ✅ सही उत्तर: (${ansLabel}) ${ansText}
+                        </div>
+                        <div class="study-exp-box ${hideStudyAns ? 'blurred' : ''}">
+                            💡 <strong>व्याख्या:</strong> ${item.explanation}
+                            ${oneLinersHTML}
+                        </div>
+                        <div class="study-card-actions">
+                            <button type="button" class="btn-study-speak" onclick="speakText('${safeQSpeak}', 'hi-IN', event)">🔊 प्रश्न सुनें</button>
+                            <button type="button" class="btn-study-speak" onclick="speakText('${safeAnsExpSpeak}', 'hi-IN', event)">🔊 उत्तर व व्याख्या सुनें</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        function syncRecommendedTime() {
+            const qCount = parseInt(document.getElementById('q-count-select').value, 10);
+            const timeEl = document.getElementById('time-select');
+            timeEl.value = String(qCount);
+        }
+        function getBestScoreData() {
+            try {
+                return JSON.parse(localStorage.getItem(BEST_SCORE_KEY)) || null;
+            } catch (e) {
+                return null;
+            }
+        }
+        function saveAndDisplayBestScore(score, total, pct) {
+            const prev = getBestScoreData();
+            const pctNum = parseFloat(pct);
+            let best = prev;
+            let isNewRecord = false;
+            if (!prev || pctNum > parseFloat(prev.pct) || (pctNum === parseFloat(prev.pct) && score > prev.score)) {
+                best = { score, total, pct, date: new Date().toLocaleDateString('hi-IN') };
+                localStorage.setItem(BEST_SCORE_KEY, JSON.stringify(best));
+                isNewRecord = true;
+            }
+            const startBanner = document.getElementById('start-best-record');
+            const resBanner = document.getElementById('result-best-record');
+            const text = `🏆 सर्वश्रेष्ठ रिकॉर्ड: ${best.score}/${best.total} (${best.pct}%)`;
+            if (startBanner) {
+                startBanner.textContent = text;
+                startBanner.style.display = 'block';
+            }
+            if (resBanner) {
+                resBanner.textContent = isNewRecord ? `🎉 नया रिकॉर्ड! ${text}` : text;
+            }
+        }
+
+        /* Always randomize questions AND shuffle options on every test attempt */
+        function prepareQuizData(limitCount) {
+            const randomizedPool = shuffleArray(mock7Data).slice(0, limitCount);
+            quizData = randomizedPool.map((item, idx) => {
+                const indexedOptions = item.options.map((text, oIdx) => ({
+                    text,
+                    isCorrect: oIdx === item.ans
+                }));
+                const shuffledOptions = shuffleArray(indexedOptions);
+                const newCorrectIndex = shuffledOptions.findIndex(opt => opt.isCorrect);
+                return {
+                    pdfNum: item.pdfNum,
+                    topic: item.topic,
+                    q: item.q,
+                    options: shuffledOptions.map(opt => opt.text),
+                    ans: newCorrectIndex,
+                    explanation: item.explanation,
+                    oneLiners: item.oneLiners ? [...item.oneLiners] : [],
+                    displayNo: idx + 1
+                };
+            });
+            userStates = quizData.map(() => ({
+                status: 'unanswered',
+                selected: null,
+                countdown: 3,
+                markedReview: false
+            }));
+        }
+
+        /* Web Audio API Sound Effects */
+        let audioCtx;
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+        function playBeep(freq, duration, type = 'sine', vol = 0.25, delay = 0) {
+            if (!audioCtx) return;
+            const startTime = audioCtx.currentTime + delay;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, startTime);
+            gain.gain.setValueAtTime(vol, startTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(startTime);
+            osc.stop(startTime + duration);
+        }
+        function playLastTenSecBeep() { playBeep(980, 0.22, 'square', 0.28, 0); }
+        function playSuspenseTick() { playBeep(600, 0.06, 'sine', 0.12); }
+        function playCorrectSound() {
+            playBeep(523.25, 0.15, 'triangle', 0.25, 0);
+            playBeep(659.25, 0.25, 'triangle', 0.25, 0.12);
+        }
+        function playWrongSound() {
+            playBeep(220, 0.25, 'sawtooth', 0.2, 0);
+            playBeep(160, 0.35, 'sawtooth', 0.2, 0.18);
+        }
+        function playTimeUpSound() {
+            initAudio();
+            playBeep(784, 0.18, 'sawtooth', 0.28, 0);
+            playBeep(659.25, 0.18, 'sawtooth', 0.28, 0.20);
+            playBeep(523.25, 0.22, 'sawtooth', 0.28, 0.40);
+            playBeep(392, 0.45, 'square', 0.30, 0.65);
+        }
+        function updateRealTimeClock() {
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('hi-IN', { day: '2-digit', month: 'short' });
+            const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+            document.getElementById('real-time-clock').innerHTML = `📅 ${dateStr}<br>🕒 ${timeStr}`;
+        }
+        setInterval(updateRealTimeClock, 1000);
+        updateRealTimeClock();
+
+        function toggleReviewMark(idx) {
+            userStates[idx].markedReview = !userStates[idx].markedReview;
+            renderCurrentQuestion();
+        }
+        function renderPalette() {
+            const p = document.getElementById('question-palette');
+            p.innerHTML = '';
+            quizData.forEach((_, idx) => {
+                const st = userStates[idx];
+                let cls = 'palette-btn';
+                if (idx === currentIndex) cls += ' active';
+                if (st.status === 'pending') cls += ' p-pending';
+                else if (st.status === 'revealed') {
+                    cls += (st.selected === quizData[idx].ans) ? ' p-correct' : ' p-wrong';
+                }
+                if (st.markedReview) cls += ' p-review';
+                p.innerHTML += `<button class="${cls}" onclick="jumpToQuestion(${idx})">${idx + 1}</button>`;
+            });
+        }
+        function jumpToQuestion(idx) {
+            currentIndex = idx;
+            renderCurrentQuestion();
+            if (autoSpeakEnabled && quizData[currentIndex]) {
+                speakQuestionWithOptions(quizData[currentIndex]);
+            }
+        }
+        function renderCurrentQuestion() {
+            const box = document.getElementById('single-question-box');
+            const item = quizData[currentIndex];
+            const state = userStates[currentIndex];
+            let statusText = "अनसुलझा (Pending)";
+            let statusStyle = "background:#e8eaf6; color:#1a237e;";
+            let borderTopColor = "#1a237e";
+            if (state.status === 'pending') {
+                statusText = "जाँच हो रही है...";
+                statusStyle = "background:#fff3e0; color:#e65100;";
+                borderTopColor = "#ff9800";
+            } else if (state.status === 'revealed') {
+                if (state.selected === item.ans) {
+                    statusText = "✅ सही (Correct)";
+                    statusStyle = "background:#e8f5e9; color:#2e7d32;";
+                    borderTopColor = "#2e7d32";
+                } else {
+                    statusText = "❌ गलत (Wrong)";
+                    statusStyle = "background:#ffebee; color:#c62828;";
+                    borderTopColor = "#c62828";
+                }
+            }
+            box.style.borderTopColor = borderTopColor;
+            let optionsHTML = '';
+            const isLocked = (state.status !== 'unanswered' || isTestFinished);
+            item.options.forEach((optText, oIdx) => {
+                let btnClass = 'option-btn';
+                if (state.status === 'pending' && state.selected === oIdx) {
+                    btnClass += ' opt-selected-pending';
+                } else if (state.status === 'revealed') {
+                    if (oIdx === item.ans) btnClass += ' opt-correct';
+                    else if (oIdx === state.selected) btnClass += ' opt-wrong';
+                }
+                optionsHTML += `
+                    <button class="${btnClass}" ${isLocked ? 'disabled' : ''} onclick="selectOption(${currentIndex}, ${oIdx})">
+                        <span class="opt-label">${labels[oIdx]}</span>
+                        <span>${optText}</span>
+                    </button>
+                `;
+            });
+            let suspenseContentHTML = '<div class="suspense-placeholder"></div>';
+            const oneLinerSpeech = (item.oneLiners && item.oneLiners.length > 0) ? " महत्वपूर्ण तथ्य: " + item.oneLiners.join(" ") : "";
+            const safeExpAudio = `सही उत्तर है विकल्प ${labels[item.ans]}, ${item.options[item.ans]}. व्याख्या: ${item.explanation}${oneLinerSpeech}`.replace(/'/g, "\\'");
+            const oneLinersHTML = (item.oneLiners && item.oneLiners.length > 0)
+                ? `<ul class="oneliner-list-box">${item.oneLiners.map(f => `<li>${f}</li>`).join('')}</ul>`
+                : '';
+            const explanationHTML = `
+                <div class="explanation-highlight">
+                    💡 <strong>व्याख्या (Explanation):</strong> ${item.explanation}
+                    ${oneLinersHTML}
+                    <div class="exp-audio-bar">
+                        <button type="button" class="btn-mini-speak" onclick="speakText('${safeExpAudio}', 'hi-IN', event)">🔊 व्याख्या सुनें</button>
+                    </div>
+                </div>
+            `;
+            if (state.status === 'pending') {
+                suspenseContentHTML = `
+                    <div class="suspense-box pending-center">
+                        ⏳ उत्तर की जाँच हो रही है... <strong>${state.countdown}</strong> सेकंड रुकें!
+                    </div>
+                `;
+            } else if (state.status === 'revealed') {
+                if (state.selected === item.ans) {
+                    suspenseContentHTML = `
+                        <div class="suspense-box" style="background:#e8f5e9; border-color:#2e7d32; color:#1b5e20;">
+                            <div>🎉 <strong>शाबाश!</strong> आपका उत्तर <strong>(${labels[state.selected]}) ${item.options[item.ans]}</strong> बिल्कुल सही है!</div>
+                            ${explanationHTML}
+                        </div>
+                    `;
+                } else {
+                    suspenseContentHTML = `
+                        <div class="suspense-box" style="background:#ffebee; border-color:#c62828; color:#b71c1c;">
+                            <div>❌ <strong>गलत!</strong> आपने <strong>(${labels[state.selected]}) ${item.options[state.selected]}</strong> चुना। सही उत्तर <strong>(${labels[item.ans]}) ${item.options[item.ans]}</strong> है।</div>
+                            ${explanationHTML}
+                        </div>
+                    `;
+                }
+            }
+            const isFirst = (currentIndex === 0);
+            const isLast = (currentIndex === quizData.length - 1);
+            const nextOrSubmitBtn = isLast
+                ? `<button class="nav-btn btn-submit" onclick="finishTest()">🏁 सबमिट</button>`
+                : `<button class="nav-btn btn-next" onclick="nextQuestion()">अगला ➡️</button>`;
+            const reviewBtnClass = state.markedReview ? 'btn-review marked' : 'btn-review';
+            const reviewBtnLabel = state.markedReview ? '🔖 Marked' : '🔖 Review';
+            const safeQOnly = item.q.replace(/'/g, "\\'");
+            box.innerHTML = `
+                <div>
+                    <div class="q-header">
+                        <div class="q-header-left">
+                            <span class="q-number-tag">प्रश्न ${currentIndex + 1} / ${quizData.length} (Set#7 Q.${item.pdfNum})</span>
+                            <span class="q-type-tag">${item.topic}</span>
+                        </div>
+                        <div class="q-header-right">
+                            <button type="button" class="${reviewBtnClass}" onclick="toggleReviewMark(${currentIndex})">${reviewBtnLabel}</button>
+                            <span class="q-status" style="${statusStyle}">${statusText}</span>
+                        </div>
+                    </div>
+                    <div class="q-title-row">
+                        <div class="q-title">${currentIndex + 1}. ${item.q}</div>
+                        <div class="audio-btns-group">
+                            <button type="button" class="btn-q-speak" onclick="speakText('${safeQOnly}', 'hi-IN', event)">🔊 प्रश्न सुनें</button>
+                            <button type="button" class="btn-q-speak" onclick="speakQuestionWithOptions(quizData[${currentIndex}], event)">🎧 प्रश्न + विकल्प</button>
+                        </div>
+                    </div>
+                    <div class="options-grid">
+                        ${optionsHTML}
+                    </div>
+                    <div class="suspense-slot">
+                        ${suspenseContentHTML}
+                    </div>
+                </div>
+                <div class="nav-controls">
+                    <button class="nav-btn btn-back" ${isFirst ? 'disabled' : ''} onclick="prevQuestion()">⬅️ पिछला</button>
+                    <button class="nav-btn btn-submit" onclick="finishTest()">🏁 Finish</button>
+                    ${nextOrSubmitBtn}
+                </div>
+            `;
+            renderPalette();
+        }
+        function nextQuestion() {
+            if (currentIndex < quizData.length - 1) {
+                currentIndex++;
+                renderCurrentQuestion();
+                if (autoSpeakEnabled && quizData[currentIndex]) {
+                    speakQuestionWithOptions(quizData[currentIndex]);
+                }
+            }
+        }
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderCurrentQuestion();
+                if (autoSpeakEnabled && quizData[currentIndex]) {
+                    speakQuestionWithOptions(quizData[currentIndex]);
+                }
+            }
+        }
+        document.addEventListener('keydown', (e) => {
+            if (isTestFinished) return;
+            const startScreen = document.getElementById('start-screen');
+            if (startScreen && startScreen.style.display !== 'none') return;
+            const key = e.key.toUpperCase();
+            const optMap = { A: 0, B: 1, C: 2, D: 3 };
+            if (key in optMap) {
+                const st = userStates[currentIndex];
+                if (st && st.status === 'unanswered') {
+                    selectOption(currentIndex, optMap[key]);
+                }
+            } else if (e.key === 'ArrowRight') {
+                nextQuestion();
+            } else if (e.key === 'ArrowLeft') {
+                prevQuestion();
+            }
+        });
+        function launchTestWithConfig(qLimit, timeMins) {
+            stopAllAudio();
+            selectedQuestionLimit = qLimit;
+            selectedTimeMinutes = timeMins;
+            initAudio();
+            prepareQuizData(selectedQuestionLimit);
+            currentIndex = 0;
+            totalTime = selectedTimeMinutes * 60;
+            isTestFinished = false;
+            const minsStr = String(selectedTimeMinutes).padStart(2, '0');
+            document.getElementById('main-timer').textContent = `${minsStr}:00`;
+            document.getElementById('main-timer-box').classList.remove('timer-danger');
+            document.getElementById('header-sub-title').textContent = `RRB NTPC 2026 Mock 7 (${selectedQuestionLimit} Random MCQs • ${selectedTimeMinutes} Min)`;
+            document.getElementById('total-q-display').textContent = selectedQuestionLimit;
+            document.getElementById('start-screen').style.display = 'none';
+            updateStats();
+            renderCurrentQuestion();
+            startMainTimer();
+            if (autoSpeakEnabled && quizData[0]) {
+                speakQuestionWithOptions(quizData[0]);
+            }
+        }
+        function startCustomTest() {
+            const qCount = parseInt(document.getElementById('q-count-select').value, 10) || 40;
+            const mins = parseInt(document.getElementById('time-select').value, 10) || 40;
+            launchTestWithConfig(qCount, mins);
+        }
+        function startFullTest() {
+            launchTestWithConfig(40, 40);
+        }
+        function restartSameSettings() {
+            clearInterval(mainTimerInterval);
+            activeSubTimers.forEach(t => clearInterval(t));
+            activeSubTimers = [];
+            stopAllAudio();
+            document.getElementById('result-modal').style.display = 'none';
+            launchTestWithConfig(selectedQuestionLimit, selectedTimeMinutes);
+        }
+        function openSetupScreen() {
+            clearInterval(mainTimerInterval);
+            activeSubTimers.forEach(t => clearInterval(t));
+            activeSubTimers = [];
+            stopAllAudio();
+            document.getElementById('result-modal').style.display = 'none';
+            document.getElementById('start-screen').style.display = 'block';
+        }
+        function startMainTimer() {
+            clearInterval(mainTimerInterval);
+            const timerDisplay = document.getElementById('main-timer');
+            const timerBox = document.getElementById('main-timer-box');
+            mainTimerInterval = setInterval(() => {
+                if (isTestFinished) {
+                    clearInterval(mainTimerInterval);
+                    return;
+                }
+                totalTime--;
+                const mins = Math.floor(Math.max(totalTime, 0) / 60);
+                const secs = Math.max(totalTime, 0) % 60;
+                timerDisplay.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+                if (totalTime <= 10 && totalTime > 0) {
+                    timerBox.classList.add('timer-danger');
+                    playLastTenSecBeep();
+                }
+                if (totalTime <= 0) {
+                    clearInterval(mainTimerInterval);
+                    timerDisplay.textContent = "00:00";
+                    finishTest(true);
+                }
+            }, 1000);
+        }
+        function selectOption(qIdx, selectedIdx) {
+            const state = userStates[qIdx];
+            if (state.status !== 'unanswered' || isTestFinished) return;
+            state.status = 'pending';
+            state.selected = selectedIdx;
+            state.countdown = 3;
+            playSuspenseTick();
+            if (currentIndex === qIdx) renderCurrentQuestion();
+            const subTimer = setInterval(() => {
+                if (isTestFinished) {
+                    clearInterval(subTimer);
+                    return;
+                }
+                state.countdown--;
+                if (state.countdown > 0) {
+                    playSuspenseTick();
+                    if (currentIndex === qIdx) renderCurrentQuestion();
+                } else {
+                    clearInterval(subTimer);
+                    state.status = 'revealed';
+                    const item = quizData[qIdx];
+                    if (state.selected === item.ans) {
+                        playCorrectSound();
+                    } else {
+                        playWrongSound();
+                    }
+                    updateStats();
+                    if (currentIndex === qIdx) {
+                        renderCurrentQuestion();
+                        if (autoSpeakEnabled) {
+                            speakText(`सही उत्तर है विकल्प ${labels[item.ans]}, ${item.options[item.ans]}. ${item.explanation}`, 'hi-IN');
+                        }
+                    } else {
+                        renderPalette();
+                    }
+                }
+            }, 1000);
+            activeSubTimers.push(subTimer);
+        }
+        function updateStats() {
+            let attempted = 0, correct = 0, wrong = 0;
+            userStates.forEach((st, idx) => {
+                if (st.status === 'revealed') {
+                    attempted++;
+                    if (st.selected === quizData[idx].ans) correct++;
+                    else wrong++;
+                }
+            });
+            document.getElementById('attempted-count').textContent = attempted;
+            document.getElementById('correct-count').textContent = correct;
+            document.getElementById('wrong-count').textContent = wrong;
+            const percent = (attempted / quizData.length) * 100;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+        }
+        function switchResultView(viewName) {
+            const scoreBtn = document.getElementById('tab-btn-score');
+            const keyBtn = document.getElementById('tab-btn-key');
+            const scorePanel = document.getElementById('score-panel');
+            const keyPanel = document.getElementById('answer-key-panel');
+            if (viewName === 'score') {
+                scoreBtn.classList.add('active');
+                keyBtn.classList.remove('active');
+                scorePanel.style.display = 'block';
+                keyPanel.style.display = 'none';
+            } else {
+                keyBtn.classList.add('active');
+                scoreBtn.classList.remove('active');
+                scorePanel.style.display = 'none';
+                keyPanel.style.display = 'block';
+            }
+            document.getElementById('result-modal').scrollTop = 0;
+        }
+        function renderAnswerKey(filterType = 'all') {
+            const listEl = document.getElementById('answer-key-list');
+            listEl.innerHTML = '';
+            let shownCount = 0;
+            quizData.forEach((item, idx) => {
+                const st = userStates[idx];
+                let category = 'skipped';
+                if (st.status !== 'unanswered' && st.selected !== null) {
+                    category = (st.selected === item.ans) ? 'correct' : 'wrong';
+                }
+                const isWeak = (category === 'wrong' || category === 'skipped');
+                if (filterType === 'weak') {
+                    if (!isWeak) return;
+                } else if (filterType !== 'all' && filterType !== category) {
+                    return;
+                }
+                shownCount++;
+                let cardClass = 'ak-item ';
+                let badgeHTML = '';
+                let userAnsHTML = '';
+                const correctText = item.options[item.ans];
+                const allOptionsHTML = `
+                    <div class="ak-options-grid">
+                        ${item.options.map((opt, oIdx) => {
+                            let optCls = 'ak-opt-pill';
+                            let tag = '';
+                            if (oIdx === item.ans) {
+                                optCls += ' ak-opt-right';
+                                tag = '<span>✅ सही उत्तर</span>';
+                            } else if (st.selected === oIdx && oIdx !== item.ans) {
+                                optCls += ' ak-opt-user-wrong';
+                                tag = '<span>❌ आपका उत्तर</span>';
+                            }
+                            return `<div class="${optCls}"><span><strong>(${labels[oIdx]})</strong> ${opt}</span>${tag}</div>`;
+                        }).join('')}
+                    </div>
+                `;
+                if (category === 'correct') {
+                    cardClass += 'ak-correct';
+                    badgeHTML = `<span class="ak-badge badge-correct">✅ सही (Correct)</span>`;
+                    userAnsHTML = `<div style="color:#1b5e20;"><strong>आपका उत्तर:</strong> (${labels[st.selected]}) ${correctText} (बिल्कुल सही)</div>`;
+                } else if (category === 'wrong') {
+                    cardClass += 'ak-wrong';
+                    badgeHTML = `<span class="ak-badge badge-wrong">❌ गलत (Wrong)</span>`;
+                    userAnsHTML = `
+                        <div style="color:#c62828;"><strong>आपका उत्तर:</strong> (${labels[st.selected]}) ${item.options[st.selected]}</div>
+                        <div style="color:#2e7d32;"><strong>सही उत्तर:</strong> (${labels[item.ans]}) ${correctText}</div>
+                    `;
+                } else {
+                    cardClass += 'ak-skipped';
+                    badgeHTML = `<span class="ak-badge badge-skipped">⏭️ छोड़ा गया (Skipped)</span>`;
+                    userAnsHTML = `
+                        <div style="color:#ef6c00;"><strong>आपका उत्तर:</strong> कोई विकल्प नहीं चुना गया</div>
+                        <div style="color:#2e7d32;"><strong>सही उत्तर:</strong> (${labels[item.ans]}) ${correctText}</div>
+                    `;
+                }
+                const oneLinerSpeech = (item.oneLiners && item.oneLiners.length > 0) ? " महत्वपूर्ण तथ्य: " + item.oneLiners.join(" ") : "";
+                const safeQSpeak = `प्रश्न ${idx + 1}. ${item.q}`.replace(/'/g, "\\'");
+                const safeFullSpeak = `सही उत्तर है विकल्प ${labels[item.ans]}, ${correctText}. व्याख्या: ${item.explanation}${oneLinerSpeech}`.replace(/'/g, "\\'");
+                const oneLinersHTML = (item.oneLiners && item.oneLiners.length > 0)
+                    ? `<ul class="oneliner-list-box" style="margin-top:6px;">${item.oneLiners.map(f => `<li>${f}</li>`).join('')}</ul>`
+                    : '';
+                listEl.innerHTML += `
+                    <div class="${cardClass}">
+                        <div class="ak-q-top">
+                            <div class="ak-q-text">प्रश्न ${idx + 1} (Set#7 Q.${item.pdfNum} • ${item.topic}): ${item.q}</div>
+                            ${badgeHTML}
+                        </div>
+                        ${allOptionsHTML}
+                        <div class="ak-ans-row">
+                            ${userAnsHTML}
+                            <div class="ak-note-text">
+                                💡 <strong>व्याख्या (Explanation):</strong> ${item.explanation}
+                                ${oneLinersHTML}
+                            </div>
+                        </div>
+                        <div class="ak-actions-row">
+                            <button type="button" class="btn-mini-speak" onclick="speakText('${safeQSpeak}', 'hi-IN', event)">🔊 प्रश्न सुनें</button>
+                            <button type="button" class="btn-mini-speak" onclick="speakText('${safeFullSpeak}', 'hi-IN', event)">🔊 सही उत्तर व व्याख्या सुनें</button>
+                        </div>
+                    </div>
+                `;
+            });
+            if (shownCount === 0) {
+                listEl.innerHTML = `<div style="text-align:center; padding:24px; color:#666; font-weight:600;">इस श्रेणी में कोई प्रश्न नहीं है।</div>`;
+            }
+        }
+        function filterAnswerKey(type, btnEl) {
+            const buttons = document.querySelectorAll('#ak-filter-tabs .filter-btn');
+            buttons.forEach(b => b.className = 'filter-btn');
+            btnEl.classList.add(`active-${type}`);
+            renderAnswerKey(type);
+        }
+        function finishTest(timeUp = false) {
+            isTestFinished = true;
+            clearInterval(mainTimerInterval);
+            activeSubTimers.forEach(t => clearInterval(t));
+            activeSubTimers = [];
+            stopAllAudio();
+            if (timeUp) {
+                playTimeUpSound();
+            }
+            let attempted = 0, correct = 0, wrong = 0;
+            userStates.forEach((st, idx) => {
+                if (st.status !== 'unanswered' && st.selected !== null) {
+                    attempted++;
+                    if (st.selected === quizData[idx].ans) correct++;
+                    else wrong++;
+                }
+            });
+            const skipped = quizData.length - attempted;
+            const weakCount = wrong + skipped;
+            const percentage = Number(((correct / quizData.length) * 100).toFixed(1));
+            const pctDisplay = `${percentage}`.replace(/\.0$/, '') + '%';
+            const accuracy = attempted > 0 ? Number(((correct / attempted) * 100).toFixed(1)) : 0;
+            const accDisplay = `${accuracy}`.replace(/\.0$/, '') + '%';
+            document.getElementById('result-heading').textContent = timeUp ? "⏰ समय समाप्त! (Time's Up!)" : "🎉 Mock 7 पूरा हुआ!";
+            document.getElementById('final-score').textContent = `${correct}/${quizData.length}`;
+            document.getElementById('final-percentage').textContent = pctDisplay;
+            document.getElementById('final-accuracy').textContent = accDisplay;
+            document.getElementById('res-total').textContent = quizData.length;
+            document.getElementById('res-correct').textContent = correct;
+            document.getElementById('res-wrong').textContent = wrong;
+            document.getElementById('res-skipped').textContent = skipped;
+            document.getElementById('tab-all-count').textContent = quizData.length;
+            document.getElementById('tab-correct-count').textContent = correct;
+            document.getElementById('tab-wrong-count').textContent = wrong;
+            document.getElementById('tab-skipped-count').textContent = skipped;
+            document.getElementById('tab-weak-count').textContent = weakCount;
+            saveAndDisplayBestScore(correct, quizData.length, pctDisplay.replace('%', ''));
+            let remark = "";
+            if (percentage >= 80) remark = `🌟 शानदार प्रदर्शन! ${quizData.length} में से बहुत बेहतरीन स्कोर है।`;
+            else if (percentage >= 60) remark = "👍 बहुत बढ़िया! Answer Key से व्याख्या दोहराएँ।";
+            else remark = "📚 स्टडी बोर्ड और Answer Key में जाकर सभी प्रश्नों की व्याख्या का अभ्यास करें।";
+            document.getElementById('result-remark').textContent = remark;
+            const tabs = document.querySelectorAll('#ak-filter-tabs .filter-btn');
+            tabs.forEach(b => b.className = 'filter-btn');
+            tabs[0].classList.add('active-all');
+            renderAnswerKey('all');
+            switchResultView('score');
+            document.getElementById('result-modal').style.display = 'flex';
+        }
+        // Initialize Start Screen & Pre-Study List on Load
+        (function initApp() {
+            renderPreStudyList();
+            const best = getBestScoreData();
+            if (best) {
+                const el = document.getElementById('start-best-record');
+                if (el) {
+                    el.textContent = `🏆 पिछला सर्वश्रेष्ठ रिकॉर्ड: ${best.score}/${best.total} (${best.pct}%)`;
+                    el.style.display = 'block';
+                }
+            }
+        })();
+    </script>
+</body>
+</html>
