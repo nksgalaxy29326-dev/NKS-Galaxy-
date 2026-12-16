@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/sitemap.xml
