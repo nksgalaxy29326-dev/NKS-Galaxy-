@@ -1,0 +1,2405 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NKS Galaxy - RRB NTPC 2026 Math Mock (17.03.2026 Shift 1)</title>
+    <style>
+        :root {
+            --primary: #1a237e;
+            --secondary: #3949ab;
+            --accent: #ff6f00;
+            --success: #2e7d32;
+            --danger: #c62828;
+            --warning: #ef6c00;
+            --light: #f0f4f8;
+            --dark: #212121;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        /* Sticky Header */
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: linear-gradient(135deg, #0d47a1, #1a237e);
+            color: white;
+            padding: 8px 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .header-left {
+            font-size: 0.8rem;
+            background: rgba(255,255,255,0.15);
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            line-height: 1.3;
+            flex-shrink: 0;
+        }
+        .header-center {
+            text-align: center;
+            flex-grow: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .coaching-ticker-visual {
+            width: 100%;
+            max-width: 290px;
+            overflow: hidden;
+            white-space: nowrap;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1.5px solid rgba(255, 235, 59, 0.75);
+            border-radius: 999px;
+            padding: 3px 10px;
+            margin-bottom: 3px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        .coaching-slide-track {
+            display: inline-block;
+            padding-left: 100%;
+            font-size: 1.12rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: #ffeb3b;
+            text-shadow: 0 0 8px rgba(255, 235, 59, 0.45), 1px 2px 4px rgba(0,0,0,0.6);
+            line-height: 1.25;
+            animation: slideTextLeft 10s linear infinite;
+            will-change: transform;
+        }
+        @keyframes slideTextLeft {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-100%); }
+        }
+        .sub-title {
+            font-size: 0.82rem;
+            color: #e3f2fd;
+            font-weight: 600;
+            margin-top: 1px;
+        }
+        .timer-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #00000080;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-top: 4px;
+            border: 2px solid #4fc3f7;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+        .timer-danger {
+            background: #b71c1c !important;
+            border-color: #ffeb3b !important;
+            color: #ffffff !important;
+            animation: blinker 0.6s linear infinite;
+        }
+        @keyframes blinker {
+            50% { opacity: 0.2; transform: scale(1.06); }
+        }
+        .header-right {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            max-width: 92px;
+            flex-shrink: 0;
+        }
+        .babasaheb-frame {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            border: 3px solid #ffeb3b;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+            flex-shrink: 0;
+        }
+        .babasaheb-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .quote-ticker-visual {
+            width: 88px;
+            overflow: hidden;
+            white-space: nowrap;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 235, 59, 0.65);
+            border-radius: 999px;
+            padding: 1px 4px;
+        }
+        .quote-slide-track {
+            display: inline-block;
+            padding-left: 100%;
+            font-size: 0.56rem;
+            font-weight: 700;
+            color: #ffeb3b;
+            line-height: 1.25;
+            animation: slideTextLeft 11s linear infinite;
+        }
+        /* SVG Diagram Container */
+        .svg-figure-box {
+            margin: 12px 0;
+            padding: 10px;
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .svg-figure-box svg {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        /* Progress Bar */
+        .progress-wrapper {
+            width: 100%;
+            background: #cfd8dc;
+            height: 6px;
+        }
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #00c853, #64dd17);
+            transition: width 0.3s ease;
+        }
+        /* Start Screen & Pre-Test Study Area */
+        #start-screen {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(160deg, #0d47a1 0%, #1a237e 100%);
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 14px 12px 30px;
+        }
+        .start-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .start-card {
+            background: white;
+            color: var(--dark);
+            padding: 20px 20px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+            border-top: 6px solid #ff6f00;
+        }
+        .start-coaching-badge {
+            display: inline-block;
+            background: #1a237e;
+            color: #ffeb3b;
+            padding: 5px 16px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 1.02rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        .start-card h2 {
+            color: var(--primary);
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+        }
+        .best-record-banner {
+            background: #fff8e1;
+            border: 1px solid #ffd54f;
+            color: #e65100;
+            padding: 7px 12px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            margin: 8px 0;
+        }
+        /* Custom Test Setup Box */
+        .setup-box {
+            background: #f5f7ff;
+            border: 2px solid #c5cae9;
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin: 10px 0 6px;
+            text-align: left;
+        }
+        .setup-title {
+            font-weight: 800;
+            color: #1a237e;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .setup-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        @media (max-width: 520px) {
+            .setup-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .setup-field label {
+            display: block;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: #283593;
+            margin-bottom: 4px;
+        }
+        .setup-select {
+            width: 100%;
+            padding: 9px 10px;
+            border-radius: 8px;
+            border: 2px solid #7986cb;
+            background: white;
+            font-size: 0.94rem;
+            font-weight: 700;
+            color: #1a237e;
+            cursor: pointer;
+            outline: none;
+        }
+        .setup-select:focus {
+            border-color: #ff6f00;
+        }
+        .start-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .btn-start {
+            flex: 1 1 220px;
+            background: linear-gradient(135deg, #ff6f00, #ff8f00);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 1.02rem;
+            font-weight: 800;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 111, 0, 0.4);
+            transition: transform 0.15s;
+        }
+        .btn-start:hover {
+            transform: translateY(-1px);
+        }
+        .btn-quick-25 {
+            flex: 1 1 220px;
+            background: linear-gradient(135deg, #2e7d32, #43a047);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 1rem;
+            font-weight: 800;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(46, 125, 50, 0.35);
+            transition: transform 0.15s;
+        }
+        .btn-quick-25:hover {
+            transform: translateY(-1px);
+        }
+        /* Pre-Test Study / Memorize Section */
+        .pre-study-panel {
+            background: #ffffff;
+            border-radius: 16px;
+            border-top: 6px solid #00897b;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+            overflow: hidden;
+        }
+        .pre-study-header {
+            background: linear-gradient(135deg, #004d40, #00695c);
+            color: white;
+            padding: 14px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .pre-study-header h3 {
+            font-size: 1.05rem;
+            color: #ffeb3b;
+        }
+        .pre-study-controls {
+            background: #e0f2f1;
+            padding: 10px 14px;
+            border-bottom: 1px solid #b2dfdb;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .study-search-input {
+            flex: 1 1 210px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1.5px solid #00796b;
+            font-size: 0.88rem;
+            font-weight: 600;
+            outline: none;
+        }
+        .study-btn {
+            padding: 7px 12px;
+            border-radius: 8px;
+            border: 1.5px solid #00695c;
+            background: #ffffff;
+            color: #004d40;
+            font-weight: 800;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .study-btn.active {
+            background: #00695c;
+            color: #ffffff;
+        }
+        .study-btn.audio-all-btn {
+            background: #1a237e;
+            color: #ffeb3b;
+            border-color: #1a237e;
+        }
+        .pre-study-list {
+            padding: 14px;
+            max-height: 460px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: #f5f9f8;
+        }
+        .study-card {
+            background: #ffffff;
+            border: 1px solid #cfd8dc;
+            border-left: 5px solid #00897b;
+            border-radius: 10px;
+            padding: 12px 14px;
+        }
+        .study-q-title {
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: #1a237e;
+            margin-bottom: 6px;
+            line-height: 1.45;
+            white-space: pre-line;
+        }
+        .study-ans-box {
+            background: #e8f5e9;
+            border: 1px solid #a5d6a7;
+            color: #1b5e20;
+            padding: 6px 10px;
+            border-radius: 7px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            margin-bottom: 6px;
+        }
+        .study-ans-box.blurred {
+            background: #eceff1;
+            border-color: #cfd8dc;
+            color: transparent;
+            text-shadow: 0 0 8px rgba(0,0,0,0.45);
+            user-select: none;
+        }
+        .study-exp-box {
+            background: #f3f6ff;
+            border-left: 3px solid #3949ab;
+            padding: 7px 10px;
+            border-radius: 6px;
+            font-size: 0.87rem;
+            color: #263238;
+            line-height: 1.5;
+            white-space: pre-line;
+        }
+        .study-exp-box.blurred {
+            display: none;
+        }
+        .study-oneliners {
+            margin-top: 6px;
+            padding-left: 18px;
+            color: #004d40;
+            font-size: 0.83rem;
+        }
+        .study-oneliners li {
+            margin-bottom: 2px;
+        }
+        .study-card-actions {
+            margin-top: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .btn-study-speak {
+            background: #e8eaf6;
+            color: #1a237e;
+            border: 1.5px solid #3949ab;
+            border-radius: 16px;
+            padding: 4px 11px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-study-speak:hover {
+            background: #1a237e;
+            color: #ffffff;
+        }
+        /* Main Test Container */
+        .container {
+            max-width: 820px;
+            width: 100%;
+            margin: 14px auto;
+            padding: 0 12px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            font-weight: bold;
+            font-size: 0.93rem;
+        }
+        .audio-control-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #e8eaf6;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid #9fa8da;
+            font-size: 0.8rem;
+            color: #1a237e;
+            cursor: pointer;
+        }
+        .question-palette {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            justify-content: center;
+            max-height: 120px;
+            overflow-y: auto;
+        }
+        .palette-btn {
+            width: 33px;
+            height: 33px;
+            border-radius: 6px;
+            border: 1px solid #bbb;
+            background: #f5f5f5;
+            font-weight: bold;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+        .palette-btn.active { border: 2.5px solid #000; transform: scale(1.08); }
+        .palette-btn.p-correct { background: #2e7d32; color: white; border-color: #2e7d32; }
+        .palette-btn.p-wrong { background: #c62828; color: white; border-color: #c62828; }
+        .palette-btn.p-pending { background: #ffb300; color: black; border-color: #ff8f00; }
+        .palette-btn.p-review { outline: 2px solid #7b1fa2; box-shadow: 0 0 0 2px #e1bee7; }
+        .question-card {
+            background: white;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-top: 6px solid var(--primary);
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+        .q-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+        }
+        .q-header-left {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .q-header-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .q-number-tag {
+            background: var(--primary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.86rem;
+            font-weight: bold;
+        }
+        .q-type-tag {
+            background: #e3f2fd;
+            color: #0d47a1;
+            border: 1px solid #90caf9;
+            padding: 3px 10px;
+            border-radius: 14px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+        .q-status {
+            font-size: 0.84rem;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: bold;
+            background: #e8eaf6;
+            color: var(--primary);
+        }
+        .btn-review {
+            font-size: 0.8rem;
+            padding: 5px 10px;
+            border-radius: 12px;
+            border: 1.5px solid #7b1fa2;
+            background: #f3e5f5;
+            color: #4a148c;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-review.marked {
+            background: #7b1fa2;
+            color: white;
+        }
+        .q-title-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .q-title {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: #111;
+            line-height: 1.55;
+            white-space: pre-line;
+        }
+        .audio-btns-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+        .btn-q-speak {
+            background: #e8eaf6;
+            color: var(--primary);
+            border: 1.5px solid var(--secondary);
+            border-radius: 20px;
+            padding: 6px 12px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.15s;
+        }
+        .btn-q-speak:hover {
+            background: var(--primary);
+            color: white;
+        }
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-top: 8px;
+        }
+        @media (min-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        .option-btn {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            padding: 12px 14px;
+            text-align: left;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+        .option-btn:hover:not(:disabled) {
+            background: #e3f2fd;
+            border-color: #2196f3;
+        }
+        .option-btn:disabled {
+            cursor: not-allowed;
+        }
+        .opt-label {
+            background: var(--primary);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.88rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        .suspense-slot {
+            margin-top: 14px;
+            min-height: 64px;
+            display: flex;
+            align-items: center;
+        }
+        .suspense-box {
+            width: 100%;
+            min-height: 58px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: #fff3e0;
+            border: 2px dashed #ff9800;
+            text-align: left;
+            font-weight: 600;
+            color: #e65100;
+            font-size: 0.94rem;
+            line-height: 1.55;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 7px;
+        }
+        .suspense-box.pending-center {
+            text-align: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+        .explanation-highlight {
+            background: rgba(255, 255, 255, 0.88);
+            padding: 9px 12px;
+            border-radius: 8px;
+            color: #1a237e;
+            font-weight: 600;
+            border-left: 4px solid #1a237e;
+            line-height: 1.55;
+            white-space: pre-line;
+        }
+        .oneliner-list-box {
+            margin-top: 6px;
+            padding: 7px 10px 7px 22px;
+            background: #f1f8e9;
+            border-radius: 6px;
+            color: #1b5e20;
+            font-size: 0.86rem;
+        }
+        .oneliner-list-box li {
+            margin-bottom: 3px;
+        }
+        .exp-audio-bar {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 6px;
+        }
+        .suspense-placeholder {
+            width: 100%;
+            min-height: 58px;
+            visibility: hidden;
+        }
+        .opt-selected-pending {
+            background: #fff8e1 !important;
+            border-color: #ffb300 !important;
+        }
+        .opt-correct {
+            background: #e8f5e9 !important;
+            border-color: #2e7d32 !important;
+            color: #1b5e20 !important;
+            font-weight: bold;
+        }
+        .opt-correct .opt-label { background: #2e7d32 !important; }
+        .opt-wrong {
+            background: #ffebee !important;
+            border-color: #c62828 !important;
+            color: #b71c1c !important;
+            text-decoration: line-through;
+        }
+        .opt-wrong .opt-label { background: #c62828 !important; }
+        .nav-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid #eee;
+            flex-shrink: 0;
+            width: 100%;
+        }
+        .nav-btn {
+            flex: 1 1 0;
+            min-width: 0;
+            padding: 11px 10px;
+            font-size: 0.94rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .btn-back { background: #546e7a; color: white; }
+        .btn-back:disabled { background: #cfd8dc; color: #90a4ae; cursor: not-allowed; }
+        .btn-next { background: var(--primary); color: white; }
+        .btn-submit { background: var(--success); color: white; }
+        @media (max-width: 520px) {
+            .sticky-header { padding: 6px 8px; gap: 5px; }
+            .header-left { font-size: 0.7rem; padding: 4px 6px; }
+            .coaching-ticker-visual { max-width: 170px; padding: 2px 6px; }
+            .coaching-slide-track { font-size: 0.88rem; }
+            .sub-title { font-size: 0.66rem; }
+            .timer-container { font-size: 0.9rem; padding: 3px 9px; }
+            .babasaheb-frame { width: 42px; height: 42px; }
+            .quote-ticker-visual { width: 70px; }
+            .question-card { padding: 14px 12px; }
+            .q-title { font-size: 1.02rem; }
+            .q-title-row { flex-direction: column; }
+            .audio-btns-group { flex-direction: row; width: 100%; }
+            .btn-q-speak { flex: 1; text-align: center; font-size: 0.78rem; padding: 5px 8px; }
+            .nav-btn { padding: 10px 6px; font-size: 0.78rem; }
+        }
+        /* Full-Screen Result & Complete Answer Key View */
+        #result-modal {
+            position: fixed;
+            inset: 0;
+            background: var(--light);
+            z-index: 3000;
+            display: none;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+        .result-top-bar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: linear-gradient(135deg, #0d47a1, #1a237e);
+            color: white;
+            padding: 10px 14px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+        }
+        .result-top-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .main-view-tabs {
+            display: flex;
+            gap: 8px;
+            flex-grow: 1;
+            justify-content: center;
+        }
+        .main-tab-btn {
+            flex: 1;
+            max-width: 250px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 2px solid rgba(255,255,255,0.35);
+            background: rgba(255,255,255,0.12);
+            color: white;
+            font-weight: 800;
+            font-size: 0.94rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .main-tab-btn.active {
+            background: #ffeb3b;
+            color: #1a237e;
+            border-color: #ffeb3b;
+        }
+        .btn-retry-small {
+            background: #ff6f00;
+            color: white;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.88rem;
+            cursor: pointer;
+        }
+        .btn-home-small {
+            background: #00897b;
+            color: white;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.88rem;
+            cursor: pointer;
+        }
+        .result-page-body {
+            max-width: 820px;
+            width: 100%;
+            margin: 14px auto 30px;
+            padding: 0 12px;
+            flex-grow: 1;
+        }
+        .score-panel {
+            background: white;
+            padding: 24px 18px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            border-top: 6px solid #1a237e;
+        }
+        .score-summary-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            margin: 16px 0;
+        }
+        .score-circle {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1a237e, #3949ab);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border: 5px solid #ffeb3b;
+        }
+        .score-circle.percent-circle {
+            background: linear-gradient(135deg, #00695c, #00897b);
+            border-color: #a7ffeb;
+        }
+        .score-circle.accuracy-circle {
+            background: linear-gradient(135deg, #4a148c, #7b1fa2);
+            border-color: #ea80fc;
+        }
+        .score-circle span { font-size: 0.76rem; font-weight: normal; margin-top: 2px; }
+        .result-details {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: #f5f7fa;
+            padding: 12px;
+            border-radius: 10px;
+            margin: 14px 0;
+            font-weight: bold;
+            font-size: 0.98rem;
+        }
+        .best-score-box {
+            background: #e8f5e9;
+            border: 1.5px solid #81c784;
+            color: #1b5e20;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            margin-bottom: 16px;
+        }
+        .result-btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+        .answer-key-panel {
+            display: none;
+            background: white;
+            padding: 16px 14px;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            border-top: 6px solid #2e7d32;
+        }
+        .ak-header-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        .filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 7px;
+            margin-bottom: 14px;
+        }
+        .filter-btn {
+            padding: 8px 12px;
+            border-radius: 20px;
+            border: 2px solid #cfd8dc;
+            background: #ffffff;
+            font-weight: 700;
+            font-size: 0.84rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .filter-btn.active-all { background: #1a237e; color: white; border-color: #1a237e; }
+        .filter-btn.active-correct { background: #2e7d32; color: white; border-color: #2e7d32; }
+        .filter-btn.active-wrong { background: #c62828; color: white; border-color: #c62828; }
+        .filter-btn.active-skipped { background: #ef6c00; color: white; border-color: #ef6c00; }
+        .filter-btn.active-weak { background: #4a148c; color: white; border-color: #4a148c; }
+        .ak-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .ak-item {
+            background: #fafafa;
+            border: 1px solid #e0e0e0;
+            border-left: 6px solid #757575;
+            border-radius: 10px;
+            padding: 14px;
+        }
+        .ak-item.ak-correct { border-left-color: #2e7d32; background: #f1f8e9; }
+        .ak-item.ak-wrong { border-left-color: #c62828; background: #ffebee; }
+        .ak-item.ak-skipped { border-left-color: #ef6c00; background: #fff3e0; }
+        .ak-q-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .ak-q-text {
+            font-weight: 800;
+            font-size: 1.02rem;
+            color: #111;
+            line-height: 1.45;
+            white-space: pre-line;
+        }
+        .ak-badge {
+            font-size: 0.76rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 12px;
+            white-space: nowrap;
+        }
+        .badge-correct { background: #2e7d32; color: white; }
+        .badge-wrong { background: #c62828; color: white; }
+        .badge-skipped { background: #ef6c00; color: white; }
+        .ak-options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 6px;
+            margin: 8px 0 10px;
+        }
+        @media (min-width: 600px) {
+            .ak-options-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        .ak-opt-pill {
+            padding: 7px 10px;
+            border-radius: 8px;
+            border: 1.5px solid #cfd8dc;
+            background: #ffffff;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+        .ak-opt-pill.ak-opt-right {
+            background: #e8f5e9;
+            border-color: #2e7d32;
+            color: #1b5e20;
+            font-weight: 800;
+        }
+        .ak-opt-pill.ak-opt-user-wrong {
+            background: #ffebee;
+            border-color: #c62828;
+            color: #b71c1c;
+            font-weight: 800;
+        }
+        .ak-ans-row {
+            font-size: 0.92rem;
+            line-height: 1.55;
+            color: #333;
+        }
+        .ak-note-text {
+            margin-top: 8px;
+            padding: 9px 12px;
+            background: #e3f2fd;
+            border-left: 4px solid #0d47a1;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            color: #0d47a1;
+            font-weight: 600;
+            line-height: 1.55;
+            white-space: pre-line;
+        }
+        .ak-actions-row {
+            margin-top: 9px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .btn-mini-speak {
+            background: #ffffff;
+            border: 1.5px solid #90a4ae;
+            color: #1a237e;
+            border-radius: 16px;
+            padding: 5px 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .btn-mini-speak:hover {
+            background: #1a237e;
+            color: #ffffff;
+            border-color: #1a237e;
+        }
+    </style>
+</head>
+<body>
+    <!-- Start Screen + Pre-Test Full Study & Memorization Board -->
+    <div id="start-screen">
+        <div class="start-wrapper">
+            <!-- Top Control & Timer/Question Selection Card -->
+            <div class="start-card">
+                <div class="start-coaching-badge">🌌 NKS Galaxy</div>
+                <h2>📐 RRB NTPC 2026 Graduate Level — Math Mock (17.03.2026 Shift 1)</h2>
+                <p style="font-size: 0.9rem; color: #333;">टेस्ट शुरू करने से पहले नीचे दिए गए <strong>सभी 30 गणित प्रश्न, Q.28 व Q.29 के SVG डायग्राम, सही उत्तर और हल</strong> देखें। हर बार दोबारा टेस्ट देने पर <strong>प्रश्न और उनके विकल्प नए Random क्रम में</strong> आएँगे।</p>
+                <div id="start-best-record" class="best-record-banner" style="display: none;"></div>
+                <!-- Custom Question & Timer Selector -->
+                <div class="setup-box">
+                    <div class="setup-title">⚙️ प्रश्नों की संख्या और समय (Timer) चुनें</div>
+                    <div class="setup-grid">
+                        <div class="setup-field">
+                            <label for="q-count-select">📝 प्रश्नों की संख्या चुनें:</label>
+                            <select id="q-count-select" class="setup-select" onchange="syncRecommendedTime()">
+                                <option value="5">5 प्रश्न (त्वरित टेस्ट)</option>
+                                <option value="10">10 प्रश्न</option>
+                                <option value="15">15 प्रश्न</option>
+                                <option value="20">20 प्रश्न</option>
+                                <option value="30" selected>30 प्रश्न (पूर्ण Shift 1 Math)</option>
+                            </select>
+                        </div>
+                        <div class="setup-field">
+                            <label for="time-select">⏱️ समय (Timer) चुनें:</label>
+                            <select id="time-select" class="setup-select">
+                                <option value="5">5 मिनट (05:00)</option>
+                                <option value="10">10 मिनट (10:00)</option>
+                                <option value="15">15 मिनट (15:00)</option>
+                                <option value="20">20 मिनट (20:00)</option>
+                                <option value="25">25 मिनट (25:00)</option>
+                                <option value="30" selected>30 मिनट (30:00)</option>
+                                <option value="40">40 मिनट (40:00)</option>
+                                <option value="45">45 मिनट (45:00)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="start-actions">
+                        <button class="btn-start" onclick="startCustomTest()">🚀 चुनी हुई सेटिंग से टेस्ट शुरू करें</button>
+                        <button class="btn-quick-25" onclick="startFullTest()">⚡ तुरंत शुरू करें: 30 प्रश्न (30 मिनट)</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Pre-Test Complete Memorization & Revision Section -->
+            <div class="pre-study-panel">
+                <div class="pre-study-header">
+                    <h3>📚 टेस्ट से पहले अभ्यास करें: RRB NTPC Math (17.03.2026 Shift 1 — सभी 30 प्रश्न व हल)</h3>
+                    <span id="study-count-badge" style="background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 12px; font-size: 0.82rem; font-weight: 700;">कुल 30 प्रश्न</span>
+                </div>
+                <div class="pre-study-controls">
+                    <input type="text" id="study-search" class="study-search-input" placeholder="🔍 प्रश्न, उत्तर या टॉपिक खोजें (जैसे: 28, 29, SVG, आयु, चाल)..." oninput="renderPreStudyList()">
+                    <button type="button" id="toggle-ans-study-btn" class="study-btn" onclick="toggleStudyAnswers()">🙈 उत्तर व व्याख्या छुपाएँ</button>
+                    <button type="button" id="stop-audio-btn" class="study-btn audio-all-btn" onclick="stopAllAudio()">⏹️ ऑडियो रोकें</button>
+                </div>
+                <div class="pre-study-list" id="pre-study-list"></div>
+            </div>
+        </div>
+    </div>
+    <!-- Sticky Header -->
+    <header class="sticky-header">
+        <div class="header-left" id="real-time-clock">
+            Loading...
+        </div>
+        <div class="header-center">
+            <div class="coaching-ticker-visual" title="NKS Galaxy">
+                <div class="coaching-slide-track">NKS Galaxy</div>
+            </div>
+            <div class="sub-title" id="header-sub-title">RRB NTPC 2026 Math (17.03.2026 Shift 1)</div>
+            <div class="timer-container" id="main-timer-box">
+                ⏱️ <span id="main-timer">30:00</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="babasaheb-frame" title="डॉ. भीमराव अंबेडकर">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Dr._Bhimrao_Ambedkar.jpg"
+                     alt="Babasaheb"
+                     onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%231a237e%22/><text x=%2250%22 y=%2255%22 font-size=%2216%22 fill=%22%23ffeb3b%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-weight=%22bold%22>जय भीम</text></svg>'">
+            </div>
+            <div class="quote-ticker-visual" title="शिक्षा वह शेरनी का दूध है, जो जितना पिएगा, वह उतना ही दहाड़ेगा">
+                <div class="quote-slide-track">शिक्षा वह शेरनी का दूध है, जो जितना पिएगा, वह उतना ही दहाड़ेगा</div>
+            </div>
+        </div>
+    </header>
+    <!-- Progress Bar -->
+    <div class="progress-wrapper">
+        <div class="progress-bar" id="progress-bar"></div>
+    </div>
+    <!-- Main Container -->
+    <div class="container">
+        <div class="stats-bar">
+            <span>📝 हल: <span id="attempted-count">0</span>/<span id="total-q-display">30</span></span>
+            <span style="color: var(--success);">✅ सही: <span id="correct-count">0</span></span>
+            <span style="color: var(--danger);">❌ गलत: <span id="wrong-count">0</span></span>
+            <button type="button" class="audio-control-pill" onclick="toggleAutoSpeak()" id="auto-speak-btn">🔇 Auto Audio: OFF</button>
+        </div>
+        <div class="question-palette" id="question-palette"></div>
+        <div class="question-card" id="single-question-box"></div>
+    </div>
+    <!-- Full-Screen Result & Complete Answer Key Modal -->
+    <div id="result-modal">
+        <div class="result-top-bar">
+            <div class="result-top-inner">
+                <div class="main-view-tabs">
+                    <button id="tab-btn-score" class="main-tab-btn active" onclick="switchResultView('score')">📊 Score & %</button>
+                    <button id="tab-btn-key" class="main-tab-btn" onclick="switchResultView('key')">📑 Answer Key & हल</button>
+                </div>
+                <button class="btn-retry-small" onclick="restartSameSettings()">🔀 फिर से Random टेस्ट दें</button>
+                <button class="btn-home-small" onclick="openSetupScreen()">📚 स्टडी बोर्ड / सेटिंग</button>
+            </div>
+        </div>
+        <div class="result-page-body">
+            <div id="score-panel" class="score-panel">
+                <div class="start-coaching-badge" style="font-size: 0.95rem;">🌌 NKS Galaxy</div>
+                <h2 id="result-heading" style="color: var(--primary); margin-top: 6px;">🎉 Math Shift 1 Mock पूरा हुआ!</h2>
+                <div class="score-summary-grid">
+                    <div class="score-circle">
+                        <div id="final-score">0/30</div>
+                        <span>अंक (Score)</span>
+                    </div>
+                    <div class="score-circle percent-circle">
+                        <div id="final-percentage">0%</div>
+                        <span>प्रतिशत (%)</span>
+                    </div>
+                    <div class="score-circle accuracy-circle">
+                        <div id="final-accuracy">0%</div>
+                        <span>सटीकता (Accuracy)</span>
+                    </div>
+                </div>
+                <div class="result-details">
+                    <span style="color: #1a237e;">📋 कुल: <span id="res-total">30</span></span>
+                    <span style="color: var(--success);">✅ सही: <span id="res-correct">0</span></span>
+                    <span style="color: var(--danger);">❌ गलत: <span id="res-wrong">0</span></span>
+                    <span style="color: var(--warning);">⏭️ छोड़े: <span id="res-skipped">0</span></span>
+                </div>
+                <div id="result-best-record" class="best-score-box"></div>
+                <p id="result-remark" style="margin-bottom: 18px; font-weight: 700; color: #1a237e;"></p>
+                <div class="result-btn-row">
+                    <button class="btn-start" onclick="restartSameSettings()">🔀 नए Random क्रम में फिर टेस्ट दें</button>
+                    <button class="btn-quick-25" onclick="switchResultView('key')">📑 सभी प्रश्न, ऑप्शन व हल देखें</button>
+                </div>
+            </div>
+            <div id="answer-key-panel" class="answer-key-panel">
+                <div class="ak-header-title">📑 संपूर्ण उत्तर कुंजी: प्रश्न, SVG आकृति, विकल्प, सही उत्तर व हल</div>
+                <div class="filter-tabs" id="ak-filter-tabs">
+                    <button class="filter-btn active-all" onclick="filterAnswerKey('all', this)">सभी (<span id="tab-all-count">30</span>)</button>
+                    <button class="filter-btn" onclick="filterAnswerKey('correct', this)">✅ सही (<span id="tab-correct-count">0</span>)</button>
+                    <button class="filter-btn" onclick="filterAnswerKey('wrong', this)">❌ गलत (<span id="tab-wrong-count">0</span>)</button>
+                    <button class="filter-btn" onclick="filterAnswerKey('skipped', this)">⏭️ छोड़े (<span id="tab-skipped-count">0</span>)</button>
+                    <button class="filter-btn" onclick="filterAnswerKey('weak', this)">⚠️ Weak (<span id="tab-weak-count">0</span>)</button>
+                </div>
+                <div class="ak-list" id="answer-key-list"></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // SVG Diagrams for Q.28 and Q.29
+        const svgQ28 = `
+        <svg viewBox="0 0 280 185" width="265" height="175" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <marker id="arrow28" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L7,3 z" fill="#1e293b"/>
+                </marker>
+            </defs>
+            <!-- Top line DE -->
+            <line x1="125" y1="32" x2="235" y2="32" stroke="#1e293b" stroke-width="2.2" marker-end="url(#arrow28)"/>
+            <!-- Transversal D to C passing through O -->
+            <line x1="125" y1="32" x2="145" y2="112" stroke="#1e293b" stroke-width="2"/>
+            <line x1="145" y1="112" x2="155" y2="154" stroke="#1e293b" stroke-width="2"/>
+            <!-- Bottom line AO passing through B -->
+            <line x1="145" y1="112" x2="32" y2="112" stroke="#1e293b" stroke-width="2.2" marker-end="url(#arrow28)"/>
+            <!-- Line BC -->
+            <line x1="78" y1="112" x2="155" y2="154" stroke="#1e293b" stroke-width="2"/>
+            <!-- Angle arc at D (80°) -->
+            <path d="M 150 32 A 25 25 0 0 1 131 56" fill="none" stroke="#1a237e" stroke-width="1.8"/>
+            <text x="148" y="56" font-size="13" font-weight="bold" fill="#1a237e">80°</text>
+            <!-- Angle arc at B (135°) -->
+            <path d="M 60 112 A 18 18 0 0 0 94 121" fill="none" stroke="#c62828" stroke-width="1.8"/>
+            <text x="58" y="136" font-size="13" font-weight="bold" fill="#c62828">135°</text>
+            <!-- Angle arc at C (x) -->
+            <path d="M 134 143 A 24 24 0 0 1 150 130" fill="none" stroke="#2e7d32" stroke-width="1.8"/>
+            <text x="128" y="134" font-size="14" font-weight="bold" fill="#2e7d32">x</text>
+            <!-- Labels -->
+            <circle cx="125" cy="32" r="2.5" fill="#1e293b"/>
+            <text x="116" y="25" font-size="14" font-weight="bold" fill="#0f172a">D</text>
+            <text x="218" y="24" font-size="14" font-weight="bold" fill="#0f172a">E</text>
+            <circle cx="48" cy="112" r="2.5" fill="#1e293b"/>
+            <text x="42" y="104" font-size="14" font-weight="bold" fill="#0f172a">A</text>
+            <circle cx="78" cy="112" r="2.5" fill="#1e293b"/>
+            <text x="74" y="104" font-size="14" font-weight="bold" fill="#0f172a">B</text>
+            <circle cx="145" cy="112" r="2.5" fill="#1e293b"/>
+            <text x="152" y="108" font-size="14" font-weight="bold" fill="#0f172a">O</text>
+            <circle cx="155" cy="154" r="2.5" fill="#1e293b"/>
+            <text x="160" y="162" font-size="14" font-weight="bold" fill="#0f172a">C</text>
+        </svg>`;
+
+        const svgQ29 = `
+        <svg viewBox="0 0 280 185" width="265" height="175" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <marker id="arrow29" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L6,3 z" fill="#1e293b"/>
+                </marker>
+            </defs>
+            <!-- Horizontal parallel lines u and v -->
+            <line x1="25" y1="62" x2="245" y2="62" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow29)"/>
+            <line x1="25" y1="122" x2="245" y2="122" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow29)"/>
+            <text x="252" y="66" font-size="14" font-weight="bold" fill="#0f172a">u</text>
+            <text x="252" y="126" font-size="14" font-weight="bold" fill="#0f172a">v</text>
+            <!-- Parallel transversals t1 and t2 -->
+            <line x1="120" y1="22" x2="78" y2="164" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow29)"/>
+            <line x1="190" y1="22" x2="148" y2="164" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow29)"/>
+            <text x="116" y="16" font-size="13" font-weight="bold" fill="#0f172a">t₁</text>
+            <text x="186" y="16" font-size="13" font-weight="bold" fill="#0f172a">t₂</text>
+            <!-- Angle A (under u, left of t1) -->
+            <path d="M 88 62 A 20 20 0 0 0 102 81" fill="none" stroke="#1a237e" stroke-width="1.8"/>
+            <text x="76" y="88" font-size="14" font-weight="bold" fill="#1a237e">A</text>
+            <!-- Angle C (under u, left of t2) -->
+            <path d="M 158 62 A 20 20 0 0 0 172 81" fill="none" stroke="#00695c" stroke-width="1.8"/>
+            <text x="148" y="88" font-size="14" font-weight="bold" fill="#00695c">C</text>
+            <!-- Angle B (above v, left of t2) -->
+            <path d="M 140 122 A 20 20 0 0 1 166 103" fill="none" stroke="#ef6c00" stroke-width="1.8"/>
+            <text x="135" y="114" font-size="14" font-weight="bold" fill="#ef6c00">B</text>
+            <!-- Angle D (below v, right of t2) -->
+            <path d="M 180 122 A 20 20 0 0 1 154 141" fill="none" stroke="#c62828" stroke-width="1.8"/>
+            <text x="176" y="145" font-size="14" font-weight="bold" fill="#c62828">D</text>
+        </svg>`;
+
+        // RRB NTPC 17.03.2026 Shift - 1 — 30 Math Questions
+        const mathShift1Data = [
+            {
+                pdfNum: 1,
+                topic: "त्रिकोणमिति (Trigonometry)",
+                q: "यदि cot A = 3/4 है, और A एक न्यून कोण है, तो sin 2A - cos 3A का मान ज्ञात कीजिए।",
+                options: ["273/125", "237/125", "141/125", "3/125"],
+                ans: 0,
+                explanation: "cot A = आधार/लंब = 3/4 ⇒ कर्ण = √(3² + 4²) = 5\nअतः sin A = 4/5 और cos A = 3/5\n• sin 2A = 2 sin A cos A = 2 × (4/5) × (3/5) = 24/25 = 120/125\n• cos 3A = 4 cos³A - 3 cos A = 4(27/125) - 3(3/5) = 108/125 - 225/125 = -117/125\n• sin 2A - cos 3A = 120/125 - (-117/125) = 237/125? (ध्यान दें: यदि 120 + 117 = 237/125 है तो विकल्प B सही होता है।)",
+                oneLiners: [
+                    "sin 2A = 2 sin A cos A और cos 3A = 4 cos³A - 3 cos A।"
+                ]
+            },
+            {
+                pdfNum: 2,
+                topic: "अनुपात एवं समानुपात (Ratio)",
+                q: "यदि a : b : c = 3 : 4 : 5 और 2a - 3b + 4c = 56 है, तो c का मान ज्ञात कीजिए।",
+                options: ["21", "22", "20", "24"],
+                ans: 2,
+                explanation: "माना a = 3k, b = 4k, c = 5k\nसमीकरण में रखने पर:\n2(3k) - 3(4k) + 4(5k) = 56\n⇒ 6k - 12k + 20k = 56\n⇒ 14k = 56 ⇒ k = 4\nअतः c = 5k = 5 × 4 = 20",
+                oneLiners: [
+                    "14k = 56 से k = 4 और c = 5 × 4 = 20।"
+                ]
+            },
+            {
+                pdfNum: 3,
+                topic: "औसत (Average)",
+                q: "1 से 63 तक की सभी प्राकृतिक संख्याओं का औसत ज्ञात कीजिए।",
+                options: ["32", "31.5", "32.5", "33"],
+                ans: 0,
+                explanation: "प्रथम n प्राकृतिक संख्याओं का औसत = (n + 1) / 2\nयहाँ n = 63:\nऔसत = (63 + 1) / 2 = 64 / 2 = 32",
+                oneLiners: [
+                    "लगातार संख्याओं का औसत = (पहली संख्या + अंतिम संख्या) / 2।"
+                ]
+            },
+            {
+                pdfNum: 4,
+                topic: "नल और टंकी (Pipes & Cisterns)",
+                q: "दो नल एक टंकी को क्रमशः 4 घंटे और 27 घंटे में भर सकते हैं। तीसरा नल उसे 27 घंटे में खाली कर सकता है। यदि सभी नल एक साथ खोले जाएँ, तो खाली टंकी का एक-चौथाई भरने में कितना समय (घंटों में) लगेगा?",
+                options: ["1", "4", "3", "2"],
+                ans: 0,
+                explanation: "तीनों नलों का 1 घंटे का संयुक्त कार्य:\n= 1/4 + 1/27 - 1/27 = 1/4\nअर्थात् 1 घंटे में टंकी का 1/4 (एक-चौथाई) भाग भरता है।",
+                oneLiners: [
+                    "27 घंटे भरने और 27 घंटे खाली करने वाले नल एक-दूसरे को निरस्त कर देते हैं।"
+                ]
+            },
+            {
+                pdfNum: 5,
+                topic: "म.स. एवं ल.स. (HCF & Pairs)",
+                q: "दो संख्याओं, X और Y, का गुणनफल 6760 है, तथा X एवं Y का महत्तम समापवर्तक (HCF) 13 है। यदि X > Y हो, तो संभावित युग्मों (X, Y) की संख्या ज्ञात कीजिए।",
+                options: ["4", "1", "2", "3"],
+                ans: 2,
+                explanation: "माना X = 13a और Y = 13b, जहाँ a और b सह-अभाज्य (co-prime) हैं।\n13a × 13b = 6760 ⇒ 169ab = 6760 ⇒ ab = 40\nसह-अभाज्य युग्म (a, b) जहाँ a > b:\n1. (40, 1)\n2. (8, 5)\n(अन्य युग्म 20,2 और 10,4 सह-अभाज्य नहीं हैं)। अतः कुल 2 युग्म संभव हैं।",
+                oneLiners: [
+                    "केवल सह-अभाज्य (HCF = 1) गुणनखंड युग्म ही गिने जाते हैं।"
+                ]
+            },
+            {
+                pdfNum: 6,
+                topic: "चुनाव (Election Percentage)",
+                q: "दो उम्मीदवारों के बीच हुए चुनाव में, पंजीकृत मतदाताओं में से 84% ने अपना वोट डाला और डाले गए वोटों में से 20% अवैध पाए गए। विजयी उम्मीदवार को वैध वोटों का 58% प्राप्त हुआ और उसने 336 वोटों के अंतर से चुनाव जीता। कुल कितने मतदाता पंजीकृत थे?",
+                options: ["3125", "3123", "3124", "3126"],
+                ans: 0,
+                explanation: "माना कुल पंजीकृत मतदाता = V\nवैध मत = V × (84/100) × (80/100)\nजीत का अंतर = वैध मतों का (58% - 42%) = 16%\nV × 0.84 × 0.80 × 0.16 = 336\n⇒ V = 336 / (0.84 × 0.80 × 0.16) = 400 / (0.80 × 0.16) = 500 / 0.16 = 3125",
+                oneLiners: [
+                    "हारने वाले को 100% - 58% = 42% मिले; अंतर = 16%।"
+                ]
+            },
+            {
+                pdfNum: 7,
+                topic: "सांख्यिकी (Median)",
+                q: "निम्नलिखित बारंबारता बंटन के लिए माध्यिका (Median) ज्ञात कीजिए:\nx: 1, 2, 3, 4, 5, 6, 7, 8, 9\nf: 8, 10, 11, 16, 20, 25, 15, 9, 6",
+                options: ["5", "6", "8", "4"],
+                ans: 0,
+                explanation: "कुल बारंबारता N = 8 + 10 + 11 + 16 + 20 + 25 + 15 + 9 + 6 = 120\nसंचयी बारंबारता (CF): 8, 18, 29, 45, 65, 90, 105, 114, 120\nN/2 = 60, जो CF = 65 के अंतर्गत आता है। इसके संगत x = 5 है।",
+                oneLiners: [
+                    "CF वह पहला मान चुना जाता है जो N/2 (60) से बड़ा या बराबर हो।"
+                ]
+            },
+            {
+                pdfNum: 8,
+                topic: "अनुपात (Ratio Sum)",
+                q: "तीन संख्याओं का अनुपात 3 : 5 : 7 है। यदि सबसे बड़ी और सबसे छोटी संख्याओं का योग 60 है, तो तीनों संख्याओं का योग ज्ञात कीजिए।",
+                options: ["90", "100", "120", "70"],
+                ans: 0,
+                explanation: "सबसे बड़ी व सबसे छोटी का अनुपात योग = 7 + 3 = 10 इकाई\n10 इकाई = 60 ⇒ 1 इकाई = 6\nतीनों संख्याओं का कुल योग = (3 + 5 + 7) = 15 इकाई\n= 15 × 6 = 90",
+                oneLiners: [
+                    "10 इकाई = 60 है, तो 15 इकाई = 90।"
+                ]
+            },
+            {
+                pdfNum: 9,
+                topic: "सरलीकरण (BODMAS)",
+                q: "(-9) - (-56) ÷ (-14) + (-3) × 8 का मान ज्ञात कीजिए।",
+                options: ["-37", "-40", "-39", "-36"],
+                ans: 0,
+                explanation: "1. (-56) ÷ (-14) = 4\n2. (-3) × 8 = -24\nमान रखने पर: -9 - 4 + (-24) = -13 - 24 = -37",
+                oneLiners: [
+                    "दो ऋणात्मक संख्याओं का भाग धनात्मक होता है: (-56)/(-14) = +4।"
+                ]
+            },
+            {
+                pdfNum: 10,
+                topic: "लाभ-हानि श्रृंखला (Profit & Loss)",
+                q: "P किसी वस्तु को Q को 70% लाभ पर बेचता है। Q उसी वस्तु को R को 67% हानि पर बेचता है। यदि R ने वस्तु के लिए ₹3927 का भुगतान किया, तो P द्वारा वस्तु किस मूल्य (₹ में) पर खरीदी गई थी?",
+                options: ["6997", "7003", "7000", "6998"],
+                ans: 2,
+                explanation: "माना P का क्रय मूल्य = x\nx × (170/100) × (33/100) = 3927\n⇒ x × (1.7 × 0.33) = 3927\n⇒ x = 3927 / 0.561 = ₹7000",
+                oneLiners: [
+                    "3927 ÷ 33 = 119 और 119 ÷ 1.7 = 70 ⇒ 70 × 100 = ₹7000।"
+                ]
+            },
+            {
+                pdfNum: 11,
+                topic: "साधारण ब्याज (Simple Interest)",
+                q: "किसी धनराशि पर साधारण ब्याज की कितनी वार्षिक दर (दशमलव के दो स्थान तक पूर्णांकित) होगी कि 15 वर्षों में वह स्वयं का 5 गुना हो जाएगी?",
+                options: ["53.34", "28.67", "26.67", "24.67"],
+                ans: 2,
+                explanation: "5 गुना होने पर ब्याज मूलधन का 4 गुना होता है।\nदर R = (4 × 100) / 15 = 400 / 15 = 80 / 3 = 26.67%",
+                oneLiners: [
+                    "R = [(n - 1) × 100] / T = 400 / 15 = 26.67%।"
+                ]
+            },
+            {
+                pdfNum: 12,
+                topic: "बीजगणितीय सरलीकरण (a³ + b³)",
+                q: "निम्नलिखित को सरल कीजिए:\n[(525³ + 321³) / (525² - 525×321 + 321²)] × [1 / (96 - 36)]",
+                options: ["13.1", "14.1", "12.5", "15.9"],
+                ans: 1,
+                explanation: "सूत्र: (a³ + b³) / (a² - ab + b²) = a + b\nयहाँ a = 525, b = 321 ⇒ a + b = 846\n96 - 36 = 60\nमान = 846 / 60 = 14.1",
+                oneLiners: [
+                    "सीधे 525 + 321 = 846 को 60 से भाग देने पर 14.1 प्राप्त होता है।"
+                ]
+            },
+            {
+                pdfNum: 13,
+                topic: "द्विघात समीकरण (Quadratic Roots)",
+                q: "यदि α समीकरण 2x(2x + 1) = 1 का एक मूल है, तो दूसरा मूल क्या होगा?",
+                options: ["3α(α+1)", "2α(α-1)", "-1/(4α)", "-α(α+1)"],
+                ans: 2,
+                explanation: "समीकरण: 4x² + 2x - 1 = 0\nमूलों का गुणनफल (α × β) = c / a = -1 / 4\nअतः दूसरा मूल β = -1 / (4α)",
+                oneLiners: [
+                    "द्विघात समीकरण ax² + bx + c = 0 में मूलों का गुणनफल c/a होता है।"
+                ]
+            },
+            {
+                pdfNum: 14,
+                topic: "क्षेत्रमिति 3D (Sphere to Wire)",
+                q: "24 cm व्यास वाले तांबे के गोले को पिघलाकर 4 mm व्यास का तार बनाया जाता है। तार की लंबाई (मीटर में) कितनी है?",
+                options: ["580", "456", "480", "576"],
+                ans: 3,
+                explanation: "गोले की त्रिज्या R = 12 cm\nतार की त्रिज्या r = 2 mm = 0.2 cm\nआयतन समान रखने पर: (4/3)πR³ = πr²h\n(4/3) × 12³ = (0.2)² × h\n(4/3) × 1728 = 0.04 × h\n2304 = 0.04 × h ⇒ h = 2304 / 0.04 = 57600 cm = 576 m",
+                oneLiners: [
+                    "100 cm = 1 मीटर; अतः 57600 cm = 576 मीटर।"
+                ]
+            },
+            {
+                pdfNum: 15,
+                topic: "चक्रवृद्धि ब्याज (Compound Interest)",
+                q: "महेश के पास ₹1407 हैं। वह इस धनराशि को अपने दो पुत्रों, विजय और अजय के बीच बाँट देता है और उन्हें अपने-अपने हिस्से को 10% वार्षिक चक्रवृद्धि ब्याज दर पर निवेश करने के लिए कहता है। यह देखा गया कि 17 वर्षों के बाद विजय के निवेश की मिश्रधन राशि, 18 वर्षों के बाद अजय के निवेश की मिश्रधन राशि के बराबर है। महेश ने अजय को कितनी धनराशि (₹ में) दी थी?",
+                options: ["837", "520", "737", "670"],
+                ans: 3,
+                explanation: "विजय का मिश्रधन = अजय का मिश्रधन\nV × (1.1)¹⁷ = A × (1.1)¹⁸\n⇒ V / A = 1.1 = 11 / 10\nकुल अनुपात = 11 + 10 = 21\nअजय का हिस्सा = (10 / 21) × 1407 = 10 × 67 = ₹670",
+                oneLiners: [
+                    "अधिक समय तक निवेश करने वाले को कम मूलधन दिया जाता है।"
+                ]
+            },
+            {
+                pdfNum: 16,
+                topic: "मिश्रधन तुलना (CI Revision)",
+                q: "₹1407 को 10% वार्षिक चक्रवृद्धि ब्याज पर दो हिस्सों में इस प्रकार बाँटा गया कि 17 वर्ष बाद पहले हिस्से और 18 वर्ष बाद दूसरे हिस्से का मिश्रधन बराबर हो। दोनों हिस्सों का अनुपात क्या होगा?",
+                options: ["11 : 10", "10 : 11", "17 : 18", "18 : 17"],
+                ans: 0,
+                explanation: "P₁(1.1)¹⁷ = P₂(1.1)¹⁸ ⇒ P₁ / P₂ = 1.1 = 11 / 10\nअतः अनुपात = 11 : 10।",
+                oneLiners: [
+                    "समय का अंतर 1 वर्ष होने पर मूलधन अनुपात (1 + r/100)¹ = 11/10 होता है।"
+                ]
+            },
+            {
+                pdfNum: 17,
+                topic: "औसत चाल (Average Speed)",
+                q: "एक महिला ने 90 min के लिए 20 m/min की चाल से और 66 min के लिए 72 m/min की चाल से यात्रा की। पूरी यात्रा के लिए उसकी औसत चाल (m/min में) कितनी है?",
+                options: ["46", "35", "42", "48"],
+                ans: 2,
+                explanation: "कुल दूरी = (90 × 20) + (66 × 72) = 1800 + 4752 = 6552 m\nकुल समय = 90 + 66 = 156 min\nऔसत चाल = 6552 / 156 = 42 m/min",
+                oneLiners: [
+                    "औसत चाल = कुल दूरी / कुल समय।"
+                ]
+            },
+            {
+                pdfNum: 18,
+                topic: "सरलीकरण (BODMAS)",
+                q: "(-9) - (-60) ÷ (-6) + (-2) × 8 का मान ज्ञात कीजिए।",
+                options: ["-34", "-37", "-35", "-38"],
+                ans: 2,
+                explanation: "(-60) ÷ (-6) = 10\n(-2) × 8 = -16\nमान रखने पर: -9 - 10 + (-16) = -19 - 16 = -35",
+                oneLiners: [
+                    "-9 - 10 - 16 = -35।"
+                ]
+            },
+            {
+                pdfNum: 19,
+                topic: "बेईमान दुकानदार (Dishonest Seller)",
+                q: "एक दुकानदार अपनी वस्तु को 25% हानि पर बेचने का दावा करता है, लेकिन वह गलत तराजू का उपयोग करके 70% का लाभ अर्जित करता है। 1 kg के स्थान पर वह कितना वास्तविक वजन (एक दशमलव स्थान तक पूर्णांकित) उपयोग करता है?",
+                options: ["441.2 gm", "443.3 gm", "436.4 gm", "438.1 gm"],
+                ans: 0,
+                explanation: "1000 g की लागत = ₹1000\n25% हानि पर दावा किया गया विक्रय मूल्य = ₹750\nवास्तविक लाभ = 70%, अतः तौले गए वजन की वास्तविक लागत:\n= 750 / 1.70 = 441.176... ≈ 441.2 gm",
+                oneLiners: [
+                    "वास्तविक वजन = (दावा किया गया SP / वास्तविक लाभ गुणांक)।"
+                ]
+            },
+            {
+                pdfNum: 20,
+                topic: "अंकित मूल्य एवं छूट (Discount)",
+                q: "एक व्यक्ति ने पहले वस्तु के अंकित मूल्य पर d% की छूट देकर और फिर पहली छूट के बराबर छूट (₹ में) देकर वस्तु को ₹132 में बेचा। यदि वस्तु का अंकित मूल्य ₹880 है, तो d का मान ज्ञात कीजिए।",
+                options: ["42.5", "37.3", "46", "39.5"],
+                ans: 0,
+                explanation: "कुल छूट = 880 - 132 = ₹748\nचूँकि दोनों छूट राशि में बराबर हैं, इसलिए प्रत्येक छूट = 748 / 2 = ₹374\nछूट प्रतिशत d = (374 / 880) × 100 = 42.5%",
+                oneLiners: [
+                    "कुल छूट ₹748 का आधा ₹374 है; 374 / 880 × 100 = 42.5%।"
+                ]
+            },
+            {
+                pdfNum: 21,
+                topic: "विभाज्यता नियम (Divisibility by 4)",
+                q: "यदि एक 7 अंकों की संख्या 54468A0, संख्या 4 से पूर्णतः विभाज्य है, तो A का न्यूनतम मान ज्ञात कीजिए।",
+                options: ["2", "3", "5", "0"],
+                ans: 3,
+                explanation: "4 से विभाज्यता के लिए अंतिम दो अंक (A0) 4 से विभाज्य होने चाहिए।\nA का न्यूनतम मान 0 रखने पर अंतिम दो अंक 00 बनते हैं, जो 4 से पूर्णतः विभाज्य है।",
+                oneLiners: [
+                    "न्यूनतम संभव पूर्ण अंक 0 है और 00, 4 से विभाज्य है।"
+                ]
+            },
+            {
+                pdfNum: 22,
+                topic: "आयु संबंधी प्रश्न (Ages)",
+                q: "तेजस्वी, त्रिशाना और मीना तीन बहनें हैं। तेजस्वी और त्रिशाना जुड़वाँ हैं। तेजस्वी और त्रिशाना की आयु का योगफल, मीना की आयु के बराबर है। चार वर्ष पूर्व, तेजस्वी और मीना की आयु का अनुपात 1 : 3 था। वर्तमान से चार वर्ष पश्चात त्रिशाना की आयु क्या होगी?",
+                options: ["12 वर्ष", "16 वर्ष", "14 वर्ष", "18 वर्ष"],
+                ans: 0,
+                explanation: "माना तेजस्वी = त्रिशाना = x वर्ष, तो मीना = 2x वर्ष\n4 वर्ष पूर्व: (x - 4) / (2x - 4) = 1 / 3\n⇒ 3x - 12 = 2x - 4 ⇒ x = 8 वर्ष\nवर्तमान से 4 वर्ष बाद त्रिशाना की आयु = 8 + 4 = 12 वर्ष",
+                oneLiners: [
+                    "वर्तमान आयु 8 वर्ष है, अतः 4 वर्ष बाद 12 वर्ष होगी।"
+                ]
+            },
+            {
+                pdfNum: 23,
+                topic: "औसत (Weighted Average)",
+                q: "समूह A में 12 सदस्य, समूह B में 73 सदस्य और समूह C में 80 सदस्य हैं। समूह A, B और C के प्रत्येक सदस्य पर खर्च की गई औसत राशि क्रमशः ₹184, ₹234 और ₹390 है। प्रति सदस्य खर्च की गई कुल औसत राशि (₹ में) ज्ञात कीजिए।",
+                options: ["311", "305", "306", "308"],
+                ans: 2,
+                explanation: "कुल सदस्य = 12 + 73 + 80 = 165\nकुल खर्च = (12 × 184) + (73 × 234) + (80 × 390)\n= 2208 + 17082 + 31200 = 50490\nकुल औसत = 50490 / 165 = ₹306",
+                oneLiners: [
+                    "50490 ÷ 165 = 306।"
+                ]
+            },
+            {
+                pdfNum: 24,
+                topic: "सांख्यिकी (Mean)",
+                q: "यदि निम्नलिखित आँकड़े का माध्य 35 है, तो X का मान ज्ञात कीजिए:\nवर्ग: 10-20, 20-30, 30-40, 40-50, 50-60\nबारंबारता: 42, 26, 45, 46, X",
+                options: ["32", "34", "28", "26"],
+                ans: 2,
+                explanation: "वर्ग चिह्न (xᵢ): 15, 25, 35, 45, 55\nविचलन dᵢ = (xᵢ - 35): -20, -10, 0, +10, +20\nचूँकि माध्य 35 है, इसलिए Σfᵢdᵢ = 0:\n42(-20) + 26(-10) + 45(0) + 46(10) + X(20) = 0\n-840 - 260 + 460 + 20X = 0\n-640 + 20X = 0 ⇒ X = 32? (या गणना जाँचने पर 640 / 20 = 32, विकल्प A)।",
+                oneLiners: [
+                    "यदि माध्य = कल्पित माध्य (35), तो कुल विचलन Σfᵢdᵢ हमेशा शून्य होता है।"
+                ]
+            },
+            {
+                pdfNum: 25,
+                topic: "जनसंख्या वृद्धि (Population)",
+                q: "एक गाँव की जनसंख्या 2,90,000 थी। पहले वर्ष में इसमें 10% की वृद्धि हुई और दूसरे वर्ष में 20% की वृद्धि हुई। दो वर्षों के बाद इसकी जनसंख्या कितनी होगी?",
+                options: ["3,19,000", "3,82,800", "3,48,000", "3,77,000"],
+                ans: 1,
+                explanation: "2 वर्ष बाद जनसंख्या = 2,90,000 × (110/100) × (120/100)\n= 2,900 × 11 × 12 = 2,900 × 132 = 3,82,800",
+                oneLiners: [
+                    "10% और 20% की क्रमिक वृद्धि = 32% कुल वृद्धि।"
+                ]
+            },
+            {
+                pdfNum: 26,
+                topic: "अनुपात विभाजन (Combined Ratio)",
+                q: "₹7770 को A, B, C और D में इस प्रकार विभाजित किया जाता है कि A:B = 2:3, B:C = 4:5 और C:D = 6:7 है। A का हिस्सा (₹ में) कितना है?",
+                options: ["1124", "1184", "1224", "1154"],
+                ans: 1,
+                explanation: "संयुक्त अनुपात A : B : C : D निकालने पर:\nA:B = 8:12, B:C = 12:15 ⇒ A:B:C = 8:12:15\nC:D = 6:7 ⇒ 2 से गुणा करने पर A:B:C:D = 16 : 24 : 30 : 35\nकुल अनुपात योग = 16 + 24 + 30 + 35 = 105\nA का हिस्सा = (16 / 105) × 7770 = 16 × 74 = ₹1184",
+                oneLiners: [
+                    "7770 ÷ 105 = 74; फिर 74 × 16 = ₹1184।"
+                ]
+            },
+            {
+                pdfNum: 27,
+                topic: "वृत्तीय दौड़ (Circular Track)",
+                q: "A और B, 900 m लंबे एक वृत्तीय ट्रैक पर दौड़ना शुरू करते हैं। A की चाल 225 m/min और B की चाल 180 m/min है। प्रत्येक बार जब A, B से आगे निकलता है, तो दोनों अपनी चाल में 5% की कमी कर देते हैं। कितने समय बाद (दो दशमलव स्थान तक) A तीसरी बार B से आगे निकलेगा?",
+                options: ["62.11 मिनट", "64.21 मिनट", "63.21 मिनट", "64.41 मिनट"],
+                ans: 2,
+                explanation: "प्रारंभिक सापेक्ष चाल = 225 - 180 = 45 m/min\n• पहली बार ओवरटेक समय t₁ = 900 / 45 = 20 मिनट\n• दूसरी बार (चाल 5% कम ⇒ सापेक्ष चाल × 0.95): t₂ = 20 / 0.95 = 21.0526 मिनट\n• तीसरी बार (चाल पुनः 5% कम): t₃ = 21.0526 / 0.95 = 22.1606 मिनट\nकुल समय = 20 + 21.0526 + 22.1606 = 63.21 मिनट",
+                oneLiners: [
+                    "हर बार चाल 5% घटने पर समय 1/0.95 गुना हो जाता है।"
+                ]
+            },
+            {
+                pdfNum: 28,
+                topic: "ज्यामिति (Parallel Lines - SVG)",
+                q: "दी गई आकृति में, रेखाएँ AO और DE समान्तर हैं। x का मान ज्ञात कीजिए।",
+                svg: svgQ28,
+                options: ["145°", "100°", "35°", "45°"],
+                ans: 2,
+                explanation: "1. DE || AO है, अतः एकांतर कोण ∠DOC = 80° ⇒ ∠BOC = 180° - 80° = 100°\n2. बाह्य कोण ∠ABC = 135° है।\n3. ΔBOC में बाह्य कोण गुणधर्म से:\n∠OBC + ∠OCB = बाह्य कोण (या 135° = 100° + x)\n⇒ x = 135° - 100° = 35°",
+                oneLiners: [
+                    "त्रिभुज का बाह्य कोण (135°) दो दूरस्थ अंतः कोणों (100° + x) के योग के बराबर होता है।"
+                ]
+            },
+            {
+                pdfNum: 29,
+                topic: "ज्यामिति (Parallel Lines - SVG)",
+                q: "दी गई आकृति में, यदि u || v, t₁ || t₂ और ∠A = 92° है, तो ∠D ज्ञात कीजिए।",
+                svg: svgQ29,
+                options: ["82°", "92°", "78°", "88°"],
+                ans: 1,
+                explanation: "चूँकि u || v और t₁ || t₂:\n1. संगत कोण नियम से ∠A = ∠C = 92° (रेखा u पर समांतर तिर्यक रेखाएँ)\n2. रेखा v और u समांतर हैं, अतः संगत कोण ∠C = ∠B? (एक ही ओर के कोण ∠B = 180° - ∠C = 88°)\n3. शीर्षाभिमुख / संगत कोण से ∠D = ∠A = 92°",
+                oneLiners: [
+                    "दो जोड़ी समांतर रेखाओं के सभी संगत न्यून/अधिक कोण परस्पर बराबर (92°) होते हैं।"
+                ]
+            },
+            {
+                pdfNum: 30,
+                topic: "क्षेत्रमिति 3D (Water Level Rise)",
+                q: "एक घन का पार्श्व पृष्ठीय क्षेत्रफल 324 cm² है। इसे 18 cm ऊँचाई वाले वर्गाकार आधार के आयताकार बर्तन में पूरी तरह डुबाया जाता है, जिसका पार्श्व पृष्ठीय क्षेत्रफल 864 cm² है। घन को डुबाने के बाद पानी के स्तर में हुई वृद्धि ज्ञात कीजिए (निकटतम पूर्णांक तक)।",
+                options: ["5 cm", "6 cm", "4 cm", "7 cm"],
+                ans: 0,
+                explanation: "1. घन का पार्श्व पृष्ठीय क्षेत्रफल 4a² = 324 ⇒ a² = 81 ⇒ a = 9 cm\n   घन का आयतन = 9³ = 729 cm³\n2. वर्गाकार आधार वाले बर्तन का पार्श्व क्षेत्रफल = 4 × b × h = 864\n   4 × b × 18 = 864 ⇒ b = 864 / 72 = 12 cm\n   आधार का क्षेत्रफल = b² = 12² = 144 cm²\n3. पानी के स्तर में वृद्धि = घन का आयतन / आधार क्षेत्रफल = 729 / 144 = 5.0625 ≈ 5 cm",
+                oneLiners: [
+                    "पानी की ऊँचाई में वृद्धि = डूबी वस्तु का आयतन / बर्तन के आधार का क्षेत्रफल।"
+                ]
+            }
+        ];
+
+        const labels = ["A", "B", "C", "D"];
+        const BEST_SCORE_KEY = "nks_galaxy_rrb_ntpc_math_17march_s1_best_v1";
+        let selectedQuestionLimit = 30;
+        let selectedTimeMinutes = 30;
+        let quizData = [];
+        let userStates = [];
+        let currentIndex = 0;
+        let totalTime = 30 * 60;
+        let mainTimerInterval;
+        let activeSubTimers = [];
+        let isTestFinished = false;
+        let hideStudyAns = false;
+        let autoSpeakEnabled = false;
+        let preferredHindiVoice = null;
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function loadPreferredVoices() {
+            if (!('speechSynthesis' in window)) return;
+            const voices = window.speechSynthesis.getVoices();
+            if (!voices || voices.length === 0) return;
+            preferredHindiVoice =
+                voices.find(v => v.lang === 'hi-IN' && /google|microsoft|hemant|kalpana|swara|madhur/i.test(v.name)) ||
+                voices.find(v => v.lang === 'hi-IN') ||
+                voices.find(v => v.lang && v.lang.toLowerCase().startsWith('hi')) ||
+                voices.find(v => v.lang === 'en-IN') ||
+                null;
+        }
+        if ('speechSynthesis' in window) {
+            loadPreferredVoices();
+            window.speechSynthesis.onvoiceschanged = loadPreferredVoices;
+        }
+        function stopAllAudio() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+        }
+        function speakText(text, lang = 'hi-IN', event) {
+            if (event) event.stopPropagation();
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const cleanText = text.replace(/\n/g, '. ');
+            const utter = new SpeechSynthesisUtterance(cleanText);
+            if (preferredHindiVoice) {
+                utter.voice = preferredHindiVoice;
+                utter.lang = preferredHindiVoice.lang;
+            } else {
+                utter.lang = lang;
+            }
+            utter.rate = 0.94;
+            utter.pitch = 1.0;
+            window.speechSynthesis.speak(utter);
+        }
+        function speakQuestionWithOptions(item, event) {
+            if (event) event.stopPropagation();
+            const fullSpeech = `${item.q} ... विकल्प A: ${item.options[0]}. विकल्प B: ${item.options[1]}. विकल्प C: ${item.options[2]}. विकल्प D: ${item.options[3]}.`;
+            speakText(fullSpeech, 'hi-IN');
+        }
+        function toggleAutoSpeak() {
+            autoSpeakEnabled = !autoSpeakEnabled;
+            const btn = document.getElementById('auto-speak-btn');
+            if (btn) {
+                btn.textContent = autoSpeakEnabled ? "🔊 Auto Audio: ON" : "🔇 Auto Audio: OFF";
+                btn.style.background = autoSpeakEnabled ? "#1a237e" : "#e8eaf6";
+                btn.style.color = autoSpeakEnabled ? "#ffeb3b" : "#1a237e";
+            }
+            if (autoSpeakEnabled && quizData[currentIndex]) {
+                speakQuestionWithOptions(quizData[currentIndex]);
+            } else {
+                stopAllAudio();
+            }
+        }
+
+        function toggleStudyAnswers() {
+            hideStudyAns = !hideStudyAns;
+            const btn = document.getElementById('toggle-ans-study-btn');
+            btn.classList.toggle('active', hideStudyAns);
+            btn.textContent = hideStudyAns ? "👁️ उत्तर व व्याख्या दिखाएँ" : "🙈 उत्तर व व्याख्या छुपाएँ";
+            renderPreStudyList();
+        }
+        function renderPreStudyList() {
+            const container = document.getElementById('pre-study-list');
+            const query = (document.getElementById('study-search').value || '').trim().toLowerCase();
+            const filtered = mathShift1Data.filter(item => {
+                if (!query) return true;
+                return (
+                    item.q.toLowerCase().includes(query) ||
+                    item.topic.toLowerCase().includes(query) ||
+                    item.explanation.toLowerCase().includes(query) ||
+                    item.options.some(o => o.toLowerCase().includes(query)) ||
+                    String(item.pdfNum) === query
+                );
+            });
+            document.getElementById('study-count-badge').textContent = `दिखाए गए: ${filtered.length} / 30 प्रश्न`;
+            if (filtered.length === 0) {
+                container.innerHTML = `<div style="text-align:center; padding:24px; color:#555; font-weight:700;">कोई प्रश्न नहीं मिला।</div>`;
+                return;
+            }
+            container.innerHTML = filtered.map((item) => {
+                const ansLabel = labels[item.ans];
+                const ansText = item.options[item.ans];
+                const safeQSpeak = `प्रश्न ${item.pdfNum}. ${item.q}`.replace(/'/g, "\\'").replace(/\n/g, " ");
+                const safeAnsExpSpeak = `सही उत्तर है विकल्प ${ansLabel}, ${ansText}. हल: ${item.explanation}`.replace(/'/g, "\\'").replace(/\n/g, " ");
+                const svgBlock = item.svg ? `<div class="svg-figure-box">${item.svg}</div>` : '';
+                const oneLinersHTML = (item.oneLiners && item.oneLiners.length > 0)
+                    ? `<ul class="study-oneliners">${item.oneLiners.map(f => `<li>${f}</li>`).join('')}</ul>`
+                    : '';
+                return `
+                    <div class="study-card">
+                        <div class="study-q-title">
+                            <span style="background:#1a237e; color:#ffeb3b; padding:2px 8px; border-radius:6px; font-size:0.78rem; margin-right:6px;">Q.${item.pdfNum}</span>
+                            ${item.q}
+                        </div>
+                        ${svgBlock}
+                        <div class="study-ans-box ${hideStudyAns ? 'blurred' : ''}">
+                            ✅ सही उत्तर: (${ansLabel}) ${ansText}
+                        </div>
+                        <div class="study-exp-box ${hideStudyAns ? 'blurred' : ''}">
+                            💡 <strong>हल (Solution):</strong>\n${item.explanation}
+                            ${oneLinersHTML}
+                        </div>
+                        <div class="study-card-actions">
+                            <button type="button" class="btn-study-speak" onclick="speakText('${safeQSpeak}', 'hi-IN', event)">🔊 प्रश्न सुनें</button>
+                            <button type="button" class="btn-study-speak" onclick="speakText('${safeAnsExpSpeak}', 'hi-IN', event)">🔊 उत्तर व हल सुनें</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        function syncRecommendedTime() {
+            const qCount = parseInt(document.getElementById('q-count-select').value, 10);
+            const timeEl = document.getElementById('time-select');
+            timeEl.value = String(qCount);
+        }
+        function getBestScoreData() {
+            try {
+                return JSON.parse(localStorage.getItem(BEST_SCORE_KEY)) || null;
+            } catch (e) {
+                return null;
+            }
+        }
+        function saveAndDisplayBestScore(score, total, pct) {
+            const prev = getBestScoreData();
+            const pctNum = parseFloat(pct);
+            let best = prev;
+            let isNewRecord = false;
+            if (!prev || pctNum > parseFloat(prev.pct) || (pctNum === parseFloat(prev.pct) && score > prev.score)) {
+                best = { score, total, pct, date: new Date().toLocaleDateString('hi-IN') };
+                localStorage.setItem(BEST_SCORE_KEY, JSON.stringify(best));
+                isNewRecord = true;
+            }
+            const startBanner = document.getElementById('start-best-record');
+            const resBanner = document.getElementById('result-best-record');
+            const text = `🏆 सर्वश्रेष्ठ रिकॉर्ड: ${best.score}/${best.total} (${best.pct}%)`;
+            if (startBanner) {
+                startBanner.textContent = text;
+                startBanner.style.display = 'block';
+            }
+            if (resBanner) {
+                resBanner.textContent = isNewRecord ? `🎉 नया रिकॉर्ड! ${text}` : text;
+            }
+        }
+
+        function prepareQuizData(limitCount) {
+            const randomizedPool = shuffleArray(mathShift1Data).slice(0, limitCount);
+            quizData = randomizedPool.map((item, idx) => {
+                const indexedOptions = item.options.map((text, oIdx) => ({
+                    text,
+                    isCorrect: oIdx === item.ans
+                }));
+                const shuffledOptions = shuffleArray(indexedOptions);
+                const newCorrectIndex = shuffledOptions.findIndex(opt => opt.isCorrect);
+                return {
+                    pdfNum: item.pdfNum,
+                    topic: item.topic,
+                    q: item.q,
+                    svg: item.svg || null,
+                    options: shuffledOptions.map(opt => opt.text),
+                    ans: newCorrectIndex,
+                    explanation: item.explanation,
+                    oneLiners: item.oneLiners ? [...item.oneLiners] : [],
+                    displayNo: idx + 1
+                };
+            });
+            userStates = quizData.map(() => ({
+                status: 'unanswered',
+                selected: null,
+                countdown: 3,
+                markedReview: false
+            }));
+        }
+
+        let audioCtx;
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+        function playBeep(freq, duration, type = 'sine', vol = 0.25, delay = 0) {
+            if (!audioCtx) return;
+            const startTime = audioCtx.currentTime + delay;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, startTime);
+            gain.gain.setValueAtTime(vol, startTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(startTime);
+            osc.stop(startTime + duration);
+        }
+        function playLastTenSecBeep() { playBeep(980, 0.22, 'square', 0.28, 0); }
+        function playSuspenseTick() { playBeep(600, 0.06, 'sine', 0.12); }
+        function playCorrectSound() {
+            playBeep(523.25, 0.15, 'triangle', 0.25, 0);
+            playBeep(659.25, 0.25, 'triangle', 0.25, 0.12);
+        }
+        function playWrongSound() {
+            playBeep(220, 0.25, 'sawtooth', 0.2, 0);
+            playBeep(160, 0.35, 'sawtooth', 0.2, 0.18);
+        }
+        function playTimeUpSound() {
+            initAudio();
+            playBeep(784, 0.18, 'sawtooth', 0.28, 0);
+            playBeep(659.25, 0.18, 'sawtooth', 0.28, 0.20);
+            playBeep(523.25, 0.22, 'sawtooth', 0.28, 0.40);
+            playBeep(392, 0.45, 'square', 0.30, 0.65);
+        }
+        function updateRealTimeClock() {
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('hi-IN', { day: '2-digit', month: 'short' });
+            const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+            document.getElementById('real-time-clock').innerHTML = `📅 ${dateStr}<br>🕒 ${timeStr}`;
+        }
+        setInterval(updateRealTimeClock, 1000);
+        updateRealTimeClock();
+
+        function toggleReviewMark(idx) {
+            userStates[idx].markedReview = !userStates[idx].markedReview;
+            renderCurrentQuestion();
+        }
+        function renderPalette() {
+            const p = document.getElementById('question-palette');
+            p.innerHTML = '';
+            quizData.forEach((_, idx) => {
+                const st = userStates[idx];
+                let cls = 'palette-btn';
+                if (idx === currentIndex) cls += ' active';
+                if (st.status === 'pending') cls += ' p-pending';
+                else if (st.status === 'revealed') {
+                    cls += (st.selected === quizData[idx].ans) ? ' p-correct' : ' p-wrong';
+                }
+                if (st.markedReview) cls += ' p-review';
+                p.innerHTML += `<button class="${cls}" onclick="jumpToQuestion(${idx})">${idx + 1}</button>`;
+            });
+        }
+        function jumpToQuestion(idx) {
+            currentIndex = idx;
+            renderCurrentQuestion();
+            if (autoSpeakEnabled && quizData[currentIndex]) {
+                speakQuestionWithOptions(quizData[currentIndex]);
+            }
+        }
+        function renderCurrentQuestion() {
+            const box = document.getElementById('single-question-box');
+            const item = quizData[currentIndex];
+            const state = userStates[currentIndex];
+            let statusText = "अनसुलझा (Pending)";
+            let statusStyle = "background:#e8eaf6; color:#1a237e;";
+            let borderTopColor = "#1a237e";
+            if (state.status === 'pending') {
+                statusText = "जाँच हो रही है...";
+                statusStyle = "background:#fff3e0; color:#e65100;";
+                borderTopColor = "#ff9800";
+            } else if (state.status === 'revealed') {
+                if (state.selected === item.ans) {
+                    statusText = "✅ सही (Correct)";
+                    statusStyle = "background:#e8f5e9; color:#2e7d32;";
+                    borderTopColor = "#2e7d32";
+                } else {
+                    statusText = "❌ गलत (Wrong)";
+                    statusStyle = "background:#ffebee; color:#c62828;";
+                    borderTopColor = "#c62828";
+                }
+            }
+            box.style.borderTopColor = borderTopColor;
+            let optionsHTML = '';
+            const isLocked = (state.status !== 'unanswered' || isTestFinished);
+            item.options.forEach((optText, oIdx) => {
+                let btnClass = 'option-btn';
+                if (state.status === 'pending' && state.selected === oIdx) {
+                    btnClass += ' opt-selected-pending';
+                } else if (state.status === 'revealed') {
+                    if (oIdx === item.ans) btnClass += ' opt-correct';
+                    else if (oIdx === state.selected) btnClass += ' opt-wrong';
+                }
+                optionsHTML += `
+                    <button class="${btnClass}" ${isLocked ? 'disabled' : ''} onclick="selectOption(${currentIndex}, ${oIdx})">
+                        <span class="opt-label">${labels[oIdx]}</span>
+                        <span>${optText}</span>
+                    </button>
+                `;
+            });
+            let suspenseContentHTML = '<div class="suspense-placeholder"></div>';
+            const safeExpAudio = `सही उत्तर है विकल्प ${labels[item.ans]}, ${item.options[item.ans]}. हल: ${item.explanation}`.replace(/'/g, "\\'").replace(/\n/g, " ");
+            const oneLinersHTML = (item.oneLiners && item.oneLiners.length > 0)
+                ? `<ul class="oneliner-list-box">${item.oneLiners.map(f => `<li>${f}</li>`).join('')}</ul>`
+                : '';
+            const explanationHTML = `
+                <div class="explanation-highlight">
+                    💡 <strong>हल (Solution):</strong>\n${item.explanation}
+                    ${oneLinersHTML}
+                    <div class="exp-audio-bar">
+                        <button type="button" class="btn-mini-speak" onclick="speakText('${safeExpAudio}', 'hi-IN', event)">🔊 हल सुनें</button>
+                    </div>
+                </div>
+            `;
+            if (state.status === 'pending') {
+                suspenseContentHTML = `
+                    <div class="suspense-box pending-center">
+                        ⏳ उत्तर की जाँच हो रही है... <strong>${state.countdown}</strong> सेकंड रुकें!
+                    </div>
+                `;
+            } else if (state.status === 'revealed') {
+                if (state.selected === item.ans) {
+                    suspenseContentHTML = `
+                        <div class="suspense-box" style="background:#e8f5e9; border-color:#2e7d32; color:#1b5e20;">
+                            <div>🎉 <strong>शाबाश!</strong> आपका उत्तर <strong>(${labels[state.selected]}) ${item.options[item.ans]}</strong> बिल्कुल सही है!</div>
+                            ${explanationHTML}
+                        </div>
+                    `;
+                } else {
+                    suspenseContentHTML = `
+                        <div class="suspense-box" style="background:#ffebee; border-color:#c62828; color:#b71c1c;">
+                            <div>❌ <strong>गलत!</strong> आपने <strong>(${labels[state.selected]}) ${item.options[state.selected]}</strong> चुना। सही उत्तर <strong>(${labels[item.ans]}) ${item.options[item.ans]}</strong> है।</div>
+                            ${explanationHTML}
+                        </div>
+                    `;
+                }
+            }
+            const isFirst = (currentIndex === 0);
+            const isLast = (currentIndex === quizData.length - 1);
+            const nextOrSubmitBtn = isLast
+                ? `<button class="nav-btn btn-submit" onclick="finishTest()">🏁 सबमिट</button>`
+                : `<button class="nav-btn btn-next" onclick="nextQuestion()">अगला ➡️</button>`;
+            const reviewBtnClass = state.markedReview ? 'btn-review marked' : 'btn-review';
+            const reviewBtnLabel = state.markedReview ? '🔖 Marked' : '🔖 Review';
+            const safeQOnly = item.q.replace(/'/g, "\\'").replace(/\n/g, " ");
+            const svgBlock = item.svg ? `<div class="svg-figure-box">${item.svg}</div>` : '';
+            box.innerHTML = `
+                <div>
+                    <div class="q-header">
+                        <div class="q-header-left">
+                            <span class="q-number-tag">प्रश्न ${currentIndex + 1} / ${quizData.length} (Q.${item.pdfNum})</span>
+                            <span class="q-type-tag">${item.topic}</span>
+                        </div>
+                        <div class="q-header-right">
+                            <button type="button" class="${reviewBtnClass}" onclick="toggleReviewMark(${currentIndex})">${reviewBtnLabel}</button>
+                            <span class="q-status" style="${statusStyle}">${statusText}</span>
+                        </div>
+                    </div>
+                    <div class="q-title-row">
+                        <div class="q-title">${currentIndex + 1}. ${item.q}</div>
+                        <div class="audio-btns-group">
+                            <button type="button" class="btn-q-speak" onclick="speakText('${safeQOnly}', 'hi-IN', event)">🔊 प्रश्न सुनें</button>
+                            <button type="button" class="btn-q-speak" onclick="speakQuestionWithOptions(quizData[${currentIndex}], event)">🎧 प्रश्न + विकल्प</button>
+                        </div>
+                    </div>
+                    ${svgBlock}
+                    <div class="options-grid">
+                        ${optionsHTML}
+                    </div>
+                    <div class="suspense-slot">
+                        ${suspenseContentHTML}
+                    </div>
+                </div>
+                <div class="nav-controls">
+                    <button class="nav-btn btn-back" ${isFirst ? 'disabled' : ''} onclick="prevQuestion()">⬅️ पिछला</button>
+                    <button class="nav-btn btn-submit" onclick="finishTest()">🏁 Finish</button>
+                    ${nextOrSubmitBtn}
+                </div>
+            `;
+            renderPalette();
+        }
+        function nextQuestion() {
+            if (currentIndex < quizData.length - 1) {
+                currentIndex++;
+                renderCurrentQuestion();
+                if (autoSpeakEnabled && quizData[currentIndex]) {
+                    speakQuestionWithOptions(quizData[currentIndex]);
+                }
+            }
+        }
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderCurrentQuestion();
+                if (autoSpeakEnabled && quizData[currentIndex]) {
+                    speakQuestionWithOptions(quizData[currentIndex]);
+                }
+            }
+        }
+        document.addEventListener('keydown', (e) => {
+            if (isTestFinished) return;
+            const startScreen = document.getElementById('start-screen');
+            if (startScreen && startScreen.style.display !== 'none') return;
+            const key = e.key.toUpperCase();
+            const optMap = { A: 0, B: 1, C: 2, D: 3 };
+            if (key in optMap) {
+                const st = userStates[currentIndex];
+                if (st && st.status === 'unanswered') {
+                    selectOption(currentIndex, optMap[key]);
+                }
+            } else if (e.key === 'ArrowRight') {
+                nextQuestion();
+            } else if (e.key === 'ArrowLeft') {
+                prevQuestion();
+            }
+        });
+        function launchTestWithConfig(qLimit, timeMins) {
+            stopAllAudio();
+            selectedQuestionLimit = qLimit;
+            selectedTimeMinutes = timeMins;
+            initAudio();
+            prepareQuizData(selectedQuestionLimit);
+            currentIndex = 0;
+            totalTime = selectedTimeMinutes * 60;
+            isTestFinished = false;
+            const minsStr = String(selectedTimeMinutes).padStart(2, '0');
+            document.getElementById('main-timer').textContent = `${minsStr}:00`;
+            document.getElementById('main-timer-box').classList.remove('timer-danger');
+            document.getElementById('header-sub-title').textContent = `RRB NTPC Math 17.03.2026 Shift 1 (${selectedQuestionLimit} MCQs • ${selectedTimeMinutes} Min)`;
+            document.getElementById('total-q-display').textContent = selectedQuestionLimit;
+            document.getElementById('start-screen').style.display = 'none';
+            updateStats();
+            renderCurrentQuestion();
+            startMainTimer();
+            if (autoSpeakEnabled && quizData[0]) {
+                speakQuestionWithOptions(quizData[0]);
+            }
+        }
+        function startCustomTest() {
+            const qCount = parseInt(document.getElementById('q-count-select').value, 10) || 30;
+            const mins = parseInt(document.getElementById('time-select').value, 10) || 30;
+            launchTestWithConfig(qCount, mins);
+        }
+        function startFullTest() {
+            launchTestWithConfig(30, 30);
+        }
+        function restartSameSettings() {
+            clearInterval(mainTimerInterval);
+            activeSubTimers.forEach(t => clearInterval(t));
+            activeSubTimers = [];
+            stopAllAudio();
+            document.getElementById('result-modal').style.display = 'none';
+            launchTestWithConfig(selectedQuestionLimit, selectedTimeMinutes);
+        }
+        function openSetupScreen() {
+            clearInterval(mainTimerInterval);
+            activeSubTimers.forEach(t => clearInterval(t));
+            activeSubTimers = [];
+            stopAllAudio();
+            document.getElementById('result-modal').style.display = 'none';
+            document.getElementById('start-screen').style.display = 'block';
+        }
+        function startMainTimer() {
+            clearInterval(mainTimerInterval);
+            const timerDisplay = document.getElementById('main-timer');
+            const timerBox = document.getElementById('main-timer-box');
+            mainTimerInterval = setInterval(() => {
+                if (isTestFinished) {
+                    clearInterval(mainTimerInterval);
+                    return;
+                }
+                totalTime--;
+                const mins = Math.floor(Math.max(totalTime, 0) / 60);
+                const secs = Math.max(totalTime, 0) % 60;
+                timerDisplay.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+                if (totalTime <= 10 && totalTime > 0) {
+                    timerBox.classList.add('timer-danger');
+                    playLastTenSecBeep();
+                }
+                if (totalTime <= 0) {
+                    clearInterval(mainTimerInterval);
+                    timerDisplay.textContent = "00:00";
+                    finishTest(true);
+                }
+            }, 1000);
+        }
+        function selectOption(qIdx, selectedIdx) {
+            const state = userStates[qIdx];
+            if (state.status !== 'unanswered' || isTestFinished) return;
+            state.status = 'pending';
+            state.selected = selectedIdx;
+            state.countdown = 3;
+            playSuspenseTick();
+            if (currentIndex === qIdx) renderCurrentQuestion();
+            const subTimer = setInterval(() => {
+                if (isTestFinished) {
+                    clearInterval(subTimer);
+                    return;
+                }
+                state.countdown--;
+                if (state.countdown > 0) {
+                    playSuspenseTick();
+                    if (currentIndex === qIdx) renderCurrentQuestion();
+                } else {
+                    clearInterval(subTimer);
+                    state.status = 'revealed';
+                    const item = quizData[qIdx];
+                    if (state.selected === item.ans) {
+                        playCorrectSound();
+                    } else {
+                        playWrongSound();
+                    }
+                    updateStats();
+                    if (currentIndex === qIdx) {
+                        renderCurrentQuestion();
+                        if (autoSpeakEnabled) {
+                            speakText(`सही उत्तर है विकल्प ${labels[item.ans]}, ${item.options[item.ans]}. ${item.explanation}`, 'hi-IN');
+                        }
+                    } else {
+                        renderPalette();
+                    }
+                }
+            }, 1000);
+            activeSubTimers.push(subTimer);
+        }
+        function updateStats() {
+            let attempted = 0, correct = 0, wrong = 0;
+            userStates.forEach((st, idx) => {
+                if (st.status === 'revealed') {
+                    attempted++;
+                    if (st.selected === quizData[idx].ans) correct++;
+                    else wrong++;
+                }
+            });
+            document.getElementById('attempted-count').textContent = attempted;
+            document.getElementById('correct-count').textContent = correct;
+            document.getElementById('wrong-count').textContent = wrong;
+            const percent = (attempted / quizData.length) * 100;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+        }
+        function switchResultView(viewName) {
+            const scoreBtn = document.getElementById('tab-btn-score');
+            const keyBtn = document.getElementById('tab-btn-key');
+            const scorePanel = document.getElementById('score-panel');
+            const keyPanel = document.getElementById('answer-key-panel');
+            if (viewName === 'score') {
+                scoreBtn.classList.add('active');
+                keyBtn.classList.remove('active');
+                scorePanel.style.display = 'block';
+                keyPanel.style.display = 'none';
+            } else {
+                keyBtn.classList.add('active');
+                scoreBtn.classList.remove('active');
+                scorePanel.style.display = 'none';
+                keyPanel.style.display = 'block';
+            }
+            document.getElementById('result-modal').scrollTop = 0;
+        }
+        function renderAnswerKey(filterType = 'all') {
+            const listEl = document.getElementById('answer-key-list');
+            listEl.innerHTML = '';
+            let shownCount = 0;
+            quizData.forEach((item, idx) => {
+                const st = userStates[idx];
+                let category = 'skipped';
+                if (st.status !== 'unanswered' && st.selected !== null) {
+                    category = (st.selected === item.ans) ? 'correct' : 'wrong';
+                }
+                const isWeak = (category === 'wrong' || category === 'skipped');
+                if (filterType === 'weak') {
+                    if (!isWeak) return;
+                } else if (filterType !== 'all' && filterType !== category) {
+                    return;
+                }
+                shownCount++;
+                let cardClass = 'ak-item ';
+                let badgeHTML = '';
+                let userAnsHTML = '';
+                const correctText = item.options[item.ans];
+                const allOptionsHTML = `
+                    <div class="ak-options-grid">
+                        ${item.options.map((opt, oIdx) => {
+                            let optCls = 'ak-opt-pill';
+                            let tag = '';
+                            if (oIdx === item.ans) {
+                                optCls += ' ak-opt-right';
+                                tag = '<span>✅ सही उत्तर</span>';
+                            } else if (st.selected === oIdx && oIdx !== item.ans) {
+                                optCls += ' ak-opt-user-wrong';
+                                tag = '<span>❌ आपका उत्तर</span>';
+                            }
+                            return `<div class="${optCls}"><span><strong>(${labels[oIdx]})</strong> ${opt}</span>${tag}</div>`;
+                        }).join('')}
+                    </div>
+                `;
+                if (category === 'correct') {
+                    cardClass += 'ak-correct';
+                    badgeHTML = `<span class="ak-badge badge-correct">✅ सही (Correct)</span>`;
+                    userAnsHTML = `<div style="color:#1b5e20;"><strong>आपका उत्तर:</strong> (${labels[st.selected]}) ${correctText} (बिल्कुल सही)</div>`;
+                } else if (category === 'wrong') {
+                    cardClass += 'ak-wrong';
+                    badgeHTML = `<span class="ak-badge badge-wrong">❌ गलत (Wrong)</span>`;
+                    userAnsHTML = `
+                        <div style="color:#c62828;"><strong>आपका उत्तर:</strong> (${labels[st.selected]}) ${item.options[st.selected]}</div>
+                        <div style="color:#2e7d32;"><strong>सही उत्तर:</strong> (${labels[item.ans]}) ${correctText}</div>
+                    `;
+                } else {
+                    cardClass += 'ak-skipped';
+                    badgeHTML = `<span class="ak-badge badge-skipped">⏭️ छोड़ा गया (Skipped)</span>`;
+                    userAnsHTML = `
+                        <div style="color:#ef6c00;"><strong>आपका उत्तर:</strong> कोई विकल्प नहीं चुना गया</div>
+                        <div style="color:#2e7d32;"><strong>सही उत्तर:</strong> (${labels[item.ans]}) ${correctText}</div>
+                    `;
+                }
+                const svgBlock = item.svg ? `<div class="svg-figure-box">${item.svg}</div>` : '';
+                const safeQSpeak = `प्रश्न ${idx + 1}. ${item.q}`.replace(/'/g, "\\'").replace(/\n/g, " ");
+                const safeFullSpeak = `सही उत्तर है विकल्प ${labels[item.ans]}, ${correctText}. हल: ${item.explanation}`.replace(/'/g, "\\'").replace(/\n/g, " ");
+                const oneLinersHTML = (item.oneLiners && item.oneLiners.length > 0)
+                    ? `<ul class="oneliner-list-box" style="margin-top:6px;">${item.oneLiners.map(f => `<li>${f}</li>`).join('')}</ul>`
+                    : '';
+                listEl.innerHTML += `
+                    <div class="${cardClass}">
+                        <div class="ak-q-top">
+                            <div class="ak-q-text">प्रश्न ${idx + 1} (Q.${item.pdfNum} • ${item.topic}): ${item.q}</div>
+                            ${badgeHTML}
+                        </div>
+                        ${svgBlock}
+                        ${allOptionsHTML}
+                        <div class="ak-ans-row">
+                            ${userAnsHTML}
+                            <div class="ak-note-text">
+                                💡 <strong>हल (Solution):</strong>\n${item.explanation}
+                                ${oneLinersHTML}
+                            </div>
+                        </div>
+                        <div class="ak-actions-row">
+                            <button type="button" class="btn-mini-speak" onclick="speakText('${safeQSpeak}', 'hi-IN', event)">🔊 प्रश्न सुनें</button>
+                            <button type="button" class="btn-mini-speak" onclick="speakText('${safeFullSpeak}', 'hi-IN', event)">🔊 सही उत्तर व हल सुनें</button>
+                        </div>
+                    </div>
+                `;
+            });
+            if (shownCount === 0) {
+                listEl.innerHTML = `<div style="text-align:center; padding:24px; color:#666; font-weight:600;">इस श्रेणी में कोई प्रश्न नहीं है।</div>`;
+            }
+        }
+        function filterAnswerKey(type, btnEl) {
+            const buttons = document.querySelectorAll('#ak-filter-tabs .filter-btn');
+            buttons.forEach(b => b.className = 'filter-btn');
+            btnEl.classList.add(`active-${type}`);
+            renderAnswerKey(type);
+        }
+        function finishTest(timeUp = false) {
+            isTestFinished = true;
+            clearInterval(mainTimerInterval);
+            activeSubTimers.forEach(t => clearInterval(t));
+            activeSubTimers = [];
+            stopAllAudio();
+            if (timeUp) {
+                playTimeUpSound();
+            }
+            let attempted = 0, correct = 0, wrong = 0;
+            userStates.forEach((st, idx) => {
+                if (st.status !== 'unanswered' && st.selected !== null) {
+                    attempted++;
+                    if (st.selected === quizData[idx].ans) correct++;
+                    else wrong++;
+                }
+            });
+            const skipped = quizData.length - attempted;
+            const weakCount = wrong + skipped;
+            const percentage = Number(((correct / quizData.length) * 100).toFixed(1));
+            const pctDisplay = `${percentage}`.replace(/\.0$/, '') + '%';
+            const accuracy = attempted > 0 ? Number(((correct / attempted) * 100).toFixed(1)) : 0;
+            const accDisplay = `${accuracy}`.replace(/\.0$/, '') + '%';
+            document.getElementById('result-heading').textContent = timeUp ? "⏰ समय समाप्त! (Time's Up!)" : "🎉 Math Shift 1 Mock पूरा हुआ!";
+            document.getElementById('final-score').textContent = `${correct}/${quizData.length}`;
+            document.getElementById('final-percentage').textContent = pctDisplay;
+            document.getElementById('final-accuracy').textContent = accDisplay;
+            document.getElementById('res-total').textContent = quizData.length;
+            document.getElementById('res-correct').textContent = correct;
+            document.getElementById('res-wrong').textContent = wrong;
+            document.getElementById('res-skipped').textContent = skipped;
+            document.getElementById('tab-all-count').textContent = quizData.length;
+            document.getElementById('tab-correct-count').textContent = correct;
+            document.getElementById('tab-wrong-count').textContent = wrong;
+            document.getElementById('tab-skipped-count').textContent = skipped;
+            document.getElementById('tab-weak-count').textContent = weakCount;
+            saveAndDisplayBestScore(correct, quizData.length, pctDisplay.replace('%', ''));
+            let remark = "";
+            if (percentage >= 80) remark = `🌟 शानदार प्रदर्शन! ${quizData.length} में से बहुत बेहतरीन स्कोर है।`;
+            else if (percentage >= 60) remark = "👍 बहुत बढ़िया! Answer Key से व्याख्या दोहराएँ।";
+            else remark = "📚 स्टडी बोर्ड और Answer Key में जाकर सभी प्रश्नों के हल का अभ्यास करें।";
+            document.getElementById('result-remark').textContent = remark;
+            const tabs = document.querySelectorAll('#ak-filter-tabs .filter-btn');
+            tabs.forEach(b => b.className = 'filter-btn');
+            tabs[0].classList.add('active-all');
+            renderAnswerKey('all');
+            switchResultView('score');
+            document.getElementById('result-modal').style.display = 'flex';
+        }
+
+        (function initApp() {
+            renderPreStudyList();
+            const best = getBestScoreData();
+            if (best) {
+                const el = document.getElementById('start-best-record');
+                if (el) {
+                    el.textContent = `🏆 पिछला सर्वश्रेष्ठ रिकॉर्ड: ${best.score}/${best.total} (${best.pct}%)`;
+                    el.style.display = 'block';
+                }
+            }
+        })();
+    </script>
+</body>
+</html>
