@@ -1,97 +1,112 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Main Portal -->
   <url>
     <loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
 
-  <!-- Live NTPC GK GS Mocks -->
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ntpc_gkgs1.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ntpc_gkgs2.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ntpc_gkgs3.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ntpc_gkgs4.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ntpc_gkgs5.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ntpc_gkgs6.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ntpc_gkgs7.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <!-- GK GS -->
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/gkgs1.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/gkgs2.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/gkgs3.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/gkgs4.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/gkgs5.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/gkgs6.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/gkgs7.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/gkgs8.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/gkgs9.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/gkgs10.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 
-  <!-- Live GK GS Tests -->
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/gkgs1.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/gkgs2.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/gkgs3.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/gkgs4.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/gkgs5.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/gkgs6.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/gkgs7.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/gkgs8.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/gkgs9.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/gkgs10.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <!-- One Word Substitution -->
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ows1.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ows2.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ows3.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ows4.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
 
-  <!-- Live Current Affairs 2026 Tests -->
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ca20261.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ca20262.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ca20263.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ca20264.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ca20265.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ca20266.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ca20267.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ca20268.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <!-- Antonym -->
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/antonym1.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/antonym2.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/antonym3.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/antonym4.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
 
-  <!-- Live Polity Tests -->
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/polity1.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/polity2.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/polity3.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/polity4.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/polity5.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <!-- Current Affairs 2026 -->
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ca20261.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ca20262.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ca20263.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ca20264.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ca20265.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ca20266.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ca20267.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ca20268.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 
-  <!-- Live Economy Tests -->
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/economy1.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/economy2.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/economy3.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/economy4.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/economy5.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <!-- NTPC GK GS & Math -->
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ntpc_gkgs1.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ntpc_gkgs2.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ntpc_gkgs3.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ntpc_gkgs4.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ntpc_gkgs5.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ntpc_gkgs6.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ntpc_gkgs7.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ntpc_gkgs8.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ntpc_gkgs9.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ntpc_gkgs10.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ntpc_gkgs11.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ntpc_math1.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ntpc_math2.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ntpc_math3.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ntpc_math4.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 
-  <!-- Live Environment Tests -->
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/environment1.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/environment2.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/environment3.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/environment4.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/environment5.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <!-- Spelling -->
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/spelling1.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/spelling2.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/spelling3.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/spelling4.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
 
-  <!-- Live Static GK Tests -->
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/staticgk1.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/staticgk2.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/staticgk3.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/staticgk4.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/staticgk5.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/staticgk6.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/staticgk7.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/staticgk8.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/staticgk9.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/staticgk10.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <!-- Polity -->
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/polity1.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/polity2.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/polity3.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/polity4.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/polity5.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
 
-  <!-- Live English Vocabulary Tests -->
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ows1.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ows2.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ows3.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/ows4.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/antonym1.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/antonym2.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/antonym3.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/antonym4.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/spelling1.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/spelling2.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/spelling3.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/spelling4.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/vocabmeaning1.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/vocabmeaning2.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/vocabmeaning3.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/vocabmeaning4.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/vocabmeaning5.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/vocabmeaning6.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/vocabmeaning7.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/vocabmeaning8.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/vocabmeaning9.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/vocabmeaning10.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <!-- Economy -->
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/economy1.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/economy2.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/economy3.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/economy4.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/economy5.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+
+  <!-- Environment -->
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/environment1.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/environment2.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/environment3.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/environment4.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/environment5.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+
+  <!-- Static GK -->
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/staticgk1.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/staticgk2.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/staticgk3.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/staticgk4.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/staticgk5.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/staticgk6.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/staticgk7.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/staticgk8.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/staticgk9.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/staticgk10.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+
+  <!-- Vocab Meaning -->
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/vocabmeaning1.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/vocabmeaning2.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/vocabmeaning3.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/vocabmeaning4.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/vocabmeaning5.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/vocabmeaning6.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/vocabmeaning7.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/vocabmeaning8.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/vocabmeaning9.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/vocabmeaning10.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
 </urlset>
