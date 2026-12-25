@@ -4,28 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-
   <!-- Primary SEO Meta Tags -->
   <title>NKS Galaxy - Online Test Series Portal | Railway NTPC, GK GS, English & Mock Tests</title>
-  <meta name="description" content="NKS Galaxy Online Examination & Test Series Portal पर Railway NTPC Graduate 2026 Mocks, GK GS, Reasoning, Math, Computer, Polity, History, Geography और English Vocabulary के प्रैक्टिस टेस्ट हल करें।">
-  <meta name="keywords" content="NKS Galaxy, Online Test Series, Railway NTPC 2026 Mock Test, GK GS Test, Computer Test, English Vocabulary, Polity, Geography, History, Current Affairs 2026, Current Affairs 2027, Free Mock Test Hindi">
+  <meta name="description" content="NKS Galaxy Online Examination & Test Series Portal पर Railway NTPC Graduate 2026 Mocks, Subject Wise Test For 2027 Exam, GK GS, Reasoning, Math, Computer, Polity, History, Geography और English Vocabulary के प्रैक्टिस टेस्ट हल करें।">
+  <meta name="keywords" content="NKS Galaxy, Online Test Series, Railway NTPC 2026 Mock Test, Subject Wise Test 2027, GK GS Test, Computer Test, English Vocabulary, Polity, Geography, History, Current Affairs 2026, Current Affairs 2027, Free Mock Test Hindi">
   <meta name="author" content="NKS Galaxy">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <link rel="canonical" href="https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/">
-
   <!-- Open Graph / Social Sharing Tags -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="hi_IN">
   <meta property="og:site_name" content="NKS Galaxy">
   <meta property="og:title" content="NKS Galaxy - Online Test Series & Mock Exam Portal">
-  <meta property="og:description" content="Railway NTPC 2026, GK GS, Computer, English Vocabulary और अन्य विषयों के ऑनलाइन टेस्ट व मॉक परीक्षाएँ दें।">
+  <meta property="og:description" content="Railway NTPC 2026, Subject Wise Test 2027, GK GS, Computer, English Vocabulary और अन्य विषयों के ऑनलाइन टेस्ट व मॉक परीक्षाएँ दें।">
   <meta property="og:url" content="https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/">
-
   <!-- Twitter Card Tags -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="NKS Galaxy - Online Test Series Portal">
   <meta name="twitter:description" content="Online Examination & Complete Test Series Portal for competitive exam preparation.">
-
   <!-- Structured Data (JSON-LD for Google Rich Results) -->
   <script type="application/ld+json">
   {
@@ -35,7 +31,7 @@
     "alternateName": "NKS Galaxy Online Test Series Portal",
     "url": "https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/",
     "inLanguage": ["hi", "en"],
-    "description": "Online Examination & Complete Test Series Portal with mock tests for Railway NTPC, GK GS, Computer, English, Science and Current Affairs.",
+    "description": "Online Examination & Complete Test Series Portal with mock tests for Railway NTPC, Subject Wise 2027 Exams, GK GS, Computer, English, Science and Current Affairs.",
     "potentialAction": {
       "@type": "SearchAction",
       "target": "https://nksgalaxy29326-dev.github.io/NKS-Galaxy-/?q={search_term_string}",
@@ -43,7 +39,6 @@
     }
   }
   </script>
-
   <style>
     :root {
       --primary: #0f4c81;
@@ -59,17 +54,39 @@
       --border: #cbd5e1;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 76px; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 76px; overflow-x: hidden; }
     .container { max-width: 1120px; margin: 0 auto; padding: 0 14px; }
 
-    /* Right-to-Left Animations */
+    /* Slide & Cool Animations */
     @keyframes slideFromRight {
-      0% { opacity: 0; transform: translateX(70px); }
+      0% { opacity: 0; transform: translateX(65px); }
       100% { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes viewSlideInRight {
+      0% { opacity: 0; transform: translateX(48px) scale(0.99); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes viewSlideInLeft {
+      0% { opacity: 0; transform: translateX(-48px) scale(0.99); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes cardPopSlide {
+      0% { opacity: 0; transform: translateY(18px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
     @keyframes marqueeScroll {
       0% { transform: translateX(100%); }
       100% { transform: translateX(-100%); }
+    }
+
+    .anim-slide-forward {
+      animation: viewSlideInRight 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .anim-slide-back {
+      animation: viewSlideInLeft 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .card-animate {
+      animation: cardPopSlide 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     /* Sticky Quick Action Bar */
@@ -113,6 +130,9 @@
       border-radius: 20px;
       white-space: nowrap;
       font-weight: 600;
+      max-width: 280px;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     /* Professional Hero Header */
@@ -166,8 +186,6 @@
       font-weight: 500;
       animation: slideFromRight 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
     }
-
-    /* Continuous Right-to-Left Professional Ticker */
     .ticker-wrap {
       margin-top: 14px;
       background: rgba(7, 37, 64, 0.55);
@@ -183,10 +201,9 @@
       font-size: 0.86rem;
       font-weight: 600;
       letter-spacing: 0.3px;
-      animation: marqueeScroll 22s linear infinite;
+      animation: marqueeScroll 24s linear infinite;
     }
     .ticker-wrap:hover .ticker-text { animation-play-state: paused; }
-
     .stats-row {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
@@ -241,7 +258,7 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
       gap: 15px;
       margin-top: 16px;
     }
@@ -256,15 +273,20 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
-    .card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(15, 23, 42, 0.11); }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 10px 22px rgba(15, 23, 42, 0.12); }
     .card.featured-card {
       border-top-color: var(--accent);
       background: linear-gradient(180deg, #fffbeb 0%, #ffffff 42%);
     }
-    .card h3 { color: var(--primary); margin-bottom: 8px; font-size: 1.06rem; font-weight: 700; }
+    .card.exam-2027-card {
+      border-top-color: #16a34a;
+      background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 45%);
+    }
+    .card h3 { color: var(--primary); margin-bottom: 8px; font-size: 1.04rem; font-weight: 700; }
     .card.featured-card h3 { color: #92400e; }
+    .card.exam-2027-card h3 { color: #166534; }
     .badge {
       display: inline-block;
       background: #e0f2fe;
@@ -276,8 +298,10 @@
       margin-bottom: 14px;
     }
     .featured-card .badge { background: #fef3c7; color: #92400e; }
+    .exam-2027-card .badge { background: #dcfce7; color: #166534; }
     .live { color: var(--success); font-size: 0.8rem; font-weight: 700; display: block; margin-bottom: 10px; }
-    .soon { color: var(--muted); font-size: 0.8rem; display: block; margin-bottom: 10px; word-break: break-all; }
+    .soon { color: var(--muted); font-size: 0.8rem; display: block; margin-bottom: 10px; word-break: break-word; }
+
     button {
       cursor: pointer;
       border: none;
@@ -286,9 +310,9 @@
       font-size: 0.9rem;
       font-weight: 600;
       width: 100%;
-      transition: all 0.15s ease;
+      transition: all 0.18s ease;
     }
-    button:active { transform: scale(0.98); }
+    button:active { transform: scale(0.97); }
     .btn-p { background: var(--primary-light); color: #fff; }
     .btn-p:hover { background: #1565c0; }
     .btn-w { background: var(--accent); color: #fff; }
@@ -305,6 +329,7 @@
       font-size: 0.86rem;
     }
     .btn-b:hover { background: var(--primary-dark); }
+
     .section-toolbar {
       display: flex;
       align-items: center;
@@ -312,6 +337,17 @@
       gap: 10px;
       flex-wrap: wrap;
       margin-bottom: 14px;
+    }
+    .breadcrumb-text {
+      font-size: 0.88rem;
+      color: var(--primary);
+      font-weight: 600;
+      background: #eff6ff;
+      padding: 6px 12px;
+      border-radius: 8px;
+      display: inline-block;
+      margin-bottom: 10px;
+      border: 1px solid #bfdbfe;
     }
 
     /* Bottom Action Dock */
@@ -344,12 +380,15 @@
     }
     .dock-btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
     .dock-btn.warn { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .dock-btn.green { background: #dcfce7; color: #166534; border-color: #86efac; }
+
     .hidden { display: none !important; }
     footer { text-align: center; padding: 22px 10px; color: var(--muted); font-size: 0.86rem; }
+
     @media (max-width: 600px) {
       .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
       .card { padding: 13px; }
-      .card h3 { font-size: 0.96rem; }
+      .card h3 { font-size: 0.94rem; }
       .search-input { width: 100%; min-width: 0; }
       .status-pill { display: none; }
     }
@@ -362,7 +401,8 @@
       <div class="nav-btns">
         <button type="button" class="q-btn" onclick="goBack()">← Back</button>
         <button type="button" class="q-btn" onclick="goHome()">🏠 Home</button>
-        <button type="button" class="q-btn gold" onclick="openQuickSubject('GAIM Railway NTPC Graduate 2026')">🚆 NTPC 2026</button>
+        <button type="button" class="q-btn gold" onclick="openQuickSubject('Subject Wise Test For 2027 Exam')">📚 2027 Exam</button>
+        <button type="button" class="q-btn" onclick="openQuickSubject('GAIM Railway NTPC Graduate 2026')">🚆 NTPC 2026</button>
         <button type="button" class="q-btn" onclick="openQuickSubject('GK GS')">⚡ GK GS</button>
       </div>
       <span class="status-pill" id="current-route-pill">🏠 Home</span>
@@ -376,11 +416,11 @@
       <h1>NKS Galaxy</h1>
       <p class="hero-sub">Online Examination &amp; Complete Test Series Portal</p>
       <div class="ticker-wrap">
-        <div class="ticker-text">✦ NKS Galaxy — Online Examination &amp; Complete Test Series Portal | GAIM Railway NTPC Graduate 2026 (150 Mocks) &amp; Computer Test Series अब उपलब्ध ✦</div>
+        <div class="ticker-text">✦ NKS Galaxy — Subject Wise Test For 2027 Exam (15 Subjects, Topic-Wise 10 Tests Each) एवं GAIM Railway NTPC Graduate 2026 (150 Mocks) अब उपलब्ध ✦</div>
       </div>
       <div class="stats-row">
         <div class="stat-box">
-          <strong id="stat-subjects">18</strong>
+          <strong id="stat-subjects">19</strong>
           <span>कुल विषय (Subjects)</span>
         </div>
         <div class="stat-box">
@@ -405,31 +445,49 @@
       <div class="banner">
         <div>
           <h2>अपनी तैयारी जाँचें और अपनी प्रगति जानें</h2>
-          <p id="home-subtitle">नीचे दिए गए 18 विषयों में से किसी एक को चुनें या नाम से खोजें</p>
+          <p id="home-subtitle">नीचे दिए गए 19 विषयों में से किसी एक को चुनें या नाम से खोजें</p>
         </div>
         <label for="home-search" class="hidden">विषय खोजें</label>
-        <input type="search" id="home-search" class="search-input" placeholder="विषय खोजें (जैसे: NTPC, Computer, Polity)..." oninput="filterSubjects()">
+        <input type="search" id="home-search" class="search-input" placeholder="विषय खोजें (जैसे: 2027, NTPC, Polity)..." oninput="filterSubjects()">
       </div>
       <div class="grid" id="subjects-container"></div>
     </section>
 
-    <!-- View 2: Sub-Categories -->
+    <!-- View 2: Sub-Categories / Subjects of 2027 Exam -->
     <section id="v2-sub" class="hidden" aria-label="Sub Categories">
       <div class="card-box">
         <div class="section-toolbar">
           <button type="button" class="btn-b" onclick="goBack()">← वापस जाएँ</button>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-            <input type="search" id="subcat-search" class="search-input" placeholder="कैटेगरी खोजें..." oninput="filterSubCategories()">
+            <input type="search" id="subcat-search" class="search-input" placeholder="कैटेगरी / विषय खोजें..." oninput="filterSubCategories()">
             <button type="button" class="btn-b" style="background:#475569" onclick="goHome()">🏠 Home</button>
           </div>
         </div>
+        <div class="breadcrumb-text" id="subcat-breadcrumb">Home &gt; Categories</div>
         <h2 id="selected-parent-title" style="color:var(--primary)">Category</h2>
         <p id="selected-parent-subtitle" style="color:var(--muted);margin-top:4px">नीचे दी गई कैटेगरी में से किसी एक को चुनें:</p>
         <div class="grid" id="subcategories-container"></div>
       </div>
     </section>
 
-    <!-- View 3: Tests of Selected Subject / Sub-Category -->
+    <!-- View 2B: Topics of Selected Subject (for 2027 Exam) -->
+    <section id="v2-topics" class="hidden" aria-label="Subject Topics">
+      <div class="card-box">
+        <div class="section-toolbar">
+          <button type="button" class="btn-b" onclick="goBack()">← वापस जाएँ</button>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <input type="search" id="topic-search" class="search-input" placeholder="टॉपिक खोजें..." oninput="filterTopics()">
+            <button type="button" class="btn-b" style="background:#475569" onclick="goHome()">🏠 Home</button>
+          </div>
+        </div>
+        <div class="breadcrumb-text" id="topic-breadcrumb">Home &gt; Subject Wise Test For 2027 Exam &gt; Topics</div>
+        <h2 id="selected-topic-parent-title" style="color:var(--primary)">Topics</h2>
+        <p id="selected-topic-parent-subtitle" style="color:var(--muted);margin-top:4px">किसी भी टॉपिक पर क्लिक करें (हर टॉपिक में 10 प्रैक्टिस टेस्ट उपलब्ध):</p>
+        <div class="grid" id="topics-container"></div>
+      </div>
+    </section>
+
+    <!-- View 3: Tests of Selected Subject / Topic -->
     <section id="v2" class="hidden" aria-label="Practice Tests">
       <div class="card-box">
         <div class="section-toolbar">
@@ -439,6 +497,7 @@
             <button type="button" class="btn-b" style="background:#475569" onclick="goHome()">🏠 Home</button>
           </div>
         </div>
+        <div class="breadcrumb-text" id="tests-breadcrumb">Home &gt; Tests</div>
         <h2 id="selected-subject-title" style="color:var(--primary)">विषय का नाम</h2>
         <p id="selected-subject-subtitle" style="color:var(--muted);margin-top:4px">उपलब्ध टेस्ट सीरीज</p>
         <div class="grid" id="tests-container"></div>
@@ -451,8 +510,8 @@
     <div class="bottom-dock-inner">
       <button type="button" class="dock-btn" onclick="goBack()">← Back</button>
       <button type="button" class="dock-btn primary" onclick="goHome()">🏠 Home</button>
+      <button type="button" class="dock-btn green" onclick="openQuickSubject('Subject Wise Test For 2027 Exam')">📚 2027 Exam</button>
       <button type="button" class="dock-btn warn" onclick="openQuickSubject('GAIM Railway NTPC Graduate 2026')">🚆 NTPC 2026</button>
-      <button type="button" class="dock-btn" onclick="openQuickSubject('Computer')">💻 Computer</button>
     </div>
   </nav>
 
@@ -461,7 +520,101 @@
   </footer>
 
   <script>
+    // File 2 Syllabus Data (Subject Wise Test For 2027 Exam)
+    const syllabus2027Data = {
+      "Static GK (71 Topics)": [
+        "1. संगीत वाद्य यंत्र और उनके वादक", "2. भारत की जनगणना (Census 2011)", "3. महत्वपूर्ण राष्ट्रीय एवं अंतरराष्ट्रीय दिवस",
+        "4. भारत के शास्त्रीय नृत्य एवं शास्त्रीय भाषाएँ", "5. प्रमुख मेले और त्योहार", "6. लोकप्रिय राष्ट्रीय एवं अंतरराष्ट्रीय पुरस्कार",
+        "7. भारतीय अंतरिक्ष विज्ञान (ISRO) के तथ्य", "8. भारत एवं विश्व की प्रमुख झीलें", "9. भारत के महत्वपूर्ण ऐतिहासिक स्थल",
+        "10. भारत के प्रमुख पर्वतीय दर्रे"
+      ],
+      "Ancient History (20 Topics)": [
+        "1. सिंधु घाटी सभ्यता (2350 ई.पू. – 1750 ई.पू.)", "2. प्रमुख हड़प्पा कालीन स्थल और खोजकर्ता", "3. हड़प्पा कालीन स्थल एवं नदी तट",
+        "4. वैदिक सभ्यता एवं संस्कृति", "5. वैदिक साहित्य: चारों वेद, ब्राह्मण, उपनिषद", "6. वैदिक कालीन नदियाँ एवं सामाजिक जीवन",
+        "7. महाजनपद काल (16 महाजनपद)", "8. जैन धर्म: महावीर स्वामी", "9. बौद्ध धर्म: गौतम बुद्ध", "10. मगध साम्राज्य का उत्कर्ष"
+      ],
+      "Medieval History (15 Topics)": [
+        "21. भारत पर अरबों और तुर्कों के आक्रमण", "22. दिल्ली सल्तनत: गुलाम वंश", "23. खिलजी वंश",
+        "24. तुगलक वंश", "25. सैयद वंश और लोदी वंश", "27. विजयनगर साम्राज्य", "30. मुगल साम्राज्य: बाबर और हुमायूँ",
+        "31. अकबर", "32. जहाँगीर, शाहजहाँ और औरंगज़ेब", "34. मराठा साम्राज्य: शिवाजी महाराज"
+      ],
+      "Modern History (17 Topics)": [
+        "36. यूरोपीय कंपनियों का भारत आगमन", "37. बंगाल पर ब्रिटिश विजय (प्लासी व बक्सर)", "38. ब्रिटिश गवर्नर और वायसराय",
+        "40. 1857 की क्रांति", "41. सामाजिक और धार्मिक सुधार आंदोलन", "43. भारतीय राष्ट्रीय कांग्रेस की स्थापना",
+        "44. बंगाल विभाजन और स्वदेशी आंदोलन", "46. गांधी युग की शुरुआत (चंपारण से जलियांवाला बाग)",
+        "47. असहयोग आंदोलन", "51. भारत छोड़ो आंदोलन और स्वतंत्रता"
+      ],
+      "Indian Polity (24 Topics)": [
+        "0. संविधान के सभी 22 भाग (Parts 1 to 22)", "1. भारत का संवैधानिक विकास", "2. संविधान सभा और निर्माण",
+        "3. संविधान के स्रोत और विशेषताएँ", "4. संविधान की प्रस्तावना", "5. संविधान की सभी 12 अनुसूचियाँ",
+        "8. मौलिक अधिकार (भाग 3)", "9. राज्य के नीति निदेशक तत्व व मौलिक कर्तव्य", "10. राष्ट्रपति एवं उपराष्ट्रपति",
+        "12. भारतीय संसद (लोकसभा और राज्यसभा)"
+      ],
+      "Geography (27 Topics)": [
+        "1. भारत का सामान्य परिचय एवं स्थिति", "2. भारत का भौतिक स्वरूप (हिमालय व पठार)", "3. भारत के प्रमुख पर्वतीय दर्रे",
+        "4. भारत का अपवाह तंत्र / प्रमुख नदियाँ", "5. प्रमुख झीलें, जलप्रपात और बांध", "6. भारत की जलवायु एवं मानसून",
+        "7. भारत की मिट्टियाँ", "9. राष्ट्रीय उद्यान, टाइगर रिजर्व व रामसर स्थल", "16. ब्रह्मांड एवं सौरमंडल", "21. वायुमंडल की संरचना"
+      ],
+      "Indian Economy (22 Topics)": [
+        "1. अर्थशास्त्र का परिचय एवं क्षेत्रक", "2. राष्ट्रीय आय (GDP, GNP, NNP)", "4. पंचवर्षीय योजनाएँ",
+        "5. नीति आयोग", "6. मुद्रा एवं बैंकिंग प्रणाली", "7. भारतीय रिजर्व बैंक (RBI) एवं मौद्रिक नीति",
+        "8. मुद्रास्फीति (Inflation)", "10. राजकोषीय नीति एवं केंद्रीय बजट", "11. भारत की कर प्रणाली एवं GST", "12. गरीबी एवं बेरोजगारी"
+      ],
+      "Biology (10 Topics)": [
+        "1. जीव विज्ञान का परिचय एवं वर्गीकरण", "2. कोशिका विज्ञान (Cell Biology)", "3. ऊतक (Tissues)",
+        "4. जंतु जगत का वर्गीकरण", "5. पादप जगत एवं आकारिकी", "6. पादप कार्यिकी",
+        "7. मानव शरीर के तंत्र (पाचन, श्वसन, परिसंचरण आदि)", "8. पोषण, विटामिन एवं खनिज", "9. मानव रोग एवं प्रतिरक्षा", "10. आनुवंशिकी एवं जैव विकास"
+      ],
+      "Physics (10 Topics)": [
+        "11. मात्रक, मापन एवं गति", "12. बल एवं गति के नियम", "13. कार्य, ऊर्जा एवं शक्ति",
+        "14. गुरुत्वाकर्षण", "15. पदार्थ के सामान्य गुण", "16. ऊष्मा एवं ऊष्मागतिकी",
+        "17. तरंग एवं ध्वनि", "18. प्रकाशिकी (Optics / Light)", "19. विद्युत धारा", "20. चुंबकत्व एवं आधुनिक भौतिकी"
+      ],
+      "Chemistry (8 Topics)": [
+        "21. पदार्थ की अवस्थाएँ एवं प्रकृति", "22. परमाणु संरचना", "23. रेडियोधर्मिता एवं रासायनिक बंधन",
+        "24. अम्ल, क्षार एवं लवण (pH स्केल)", "25. आवर्त सारणी (Periodic Table)", "26. धातु, अधातु एवं मिश्रधातु",
+        "27. प्रमुख रासायनिक यौगिक व सूत्र", "28. कार्बनिक रसायन एवं दैनिक जीवन में रसायन"
+      ],
+      "Mathematics (27 Topics)": [
+        "1. संख्या पद्धति (Number System)", "3. सरलीकरण (Simplification)", "4. LCM & HCF",
+        "5. प्रतिशत (Percentage)", "6. लाभ, हानि एवं बट्टा", "7. साधारण ब्याज (SI)", "8. चक्रवृद्धि ब्याज (CI)",
+        "9. अनुपात एवं समानुपात", "14. समय और कार्य", "19. बीजगणित (Algebra)", "20. त्रिकोणमिति (Trigonometry)", "22. ज्यामिति (Geometry)"
+      ],
+      "Reasoning (28 Topics)": [
+        "1. सादृश्यता (Analogy)", "2. वर्गीकरण (Odd One Out)", "3. श्रृंखला परीक्षण (Series)",
+        "4. कोडिंग-डिकोडिंग", "5. रक्त संबंध (Blood Relations)", "6. दिशा और दूरी",
+        "8. बैठने की व्यवस्था (Seating Arrangement)", "9. पहेली (Puzzle)", "10. न्याय निगमन (Syllogism)", "15. कैलेंडर और घड़ी"
+      ],
+      "World History (18 Topics)": [
+        "1. प्राचीन विश्व की सभ्यताएँ", "4. पुनर्जागरण (Renaissance)", "7. औद्योगिक क्रांति",
+        "8. अमेरिकी स्वतंत्रता संग्राम", "9. फ्रांसीसी क्रांति (1789)", "11. रूसी क्रांति (1917)",
+        "12. प्रथम विश्व युद्ध (1914-1918)", "14. द्वितीय विश्व युद्ध (1939-1945)"
+      ],
+      "English (25 Topics)": [
+        "2. Noun", "3. Pronoun", "4. Verb", "5. Tense", "6. Subject-Verb Agreement",
+        "9. Preposition", "13. Active & Passive Voice", "14. Direct & Indirect Speech",
+        "16. Synonyms & Antonyms", "18. One-Word Substitution", "19. Idioms & Phrases", "24. Cloze Test"
+      ],
+      "Current Affairs (25 Topics)": [
+        "1. प्रमुख राष्ट्रीय नियुक्तियाँ", "2. प्रमुख अंतरराष्ट्रीय नियुक्तियाँ", "3. पुरस्कार एवं सम्मान",
+        "4. खेलकूद करेंट अफेयर्स", "5. सैन्य अभ्यास एवं रक्षा", "6. अंतरिक्ष एवं विज्ञान (ISRO)",
+        "7. सरकारी योजनाएँ", "8. सम्मेलन एवं शिखर बैठकें", "9. सूचकांक एवं रिपोर्ट", "13. भारतीय रेलवे करेंट अफेयर्स"
+      ]
+    };
+
     const subjects = [
+      {
+        name: "Subject Wise Test For 2027 Exam",
+        isCategory: true,
+        isSyllabus2027: true,
+        itemLabel: "Test",
+        searchKeywords: "subject wise test for 2027 exam chapter wise topic wise static gk history polity geography economy biology physics chemistry math reasoning english current affairs",
+        subItems: Object.keys(syllabus2027Data).map(subjName => ({
+          name: subjName,
+          count: syllabus2027Data[subjName].length * 10,
+          topics: syllabus2027Data[subjName]
+        }))
+      },
       {
         name: "GAIM Railway NTPC Graduate 2026",
         isCategory: true,
@@ -519,8 +672,7 @@
       "vocabmeaning1.html", "vocabmeaning2.html", "vocabmeaning3.html", "vocabmeaning4.html", "vocabmeaning5.html", "vocabmeaning6.html", "vocabmeaning7.html", "vocabmeaning8.html", "vocabmeaning9.html", "vocabmeaning10.html"
     ];
 
-    const STORAGE_KEY = "nks_galaxy_nav_stack_v3";
-
+    const STORAGE_KEY = "nks_galaxy_nav_stack_v4";
     function loadSavedStack() {
       try {
         const raw = sessionStorage.getItem(STORAGE_KEY) || localStorage.getItem(STORAGE_KEY);
@@ -531,8 +683,8 @@
       } catch (e) {}
       return [{ view: "v1" }];
     }
-
     let navStack = loadSavedStack();
+    let lastDirection = "forward";
 
     function saveStack() {
       try {
@@ -542,12 +694,20 @@
       } catch (e) {}
     }
 
+    function escapeForAttr(str) {
+      return String(str).replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, "&quot;");
+    }
+
     function updateStats() {
       const uploadedSet = new Set(uploadedFiles);
       let totalTests = 0;
       let liveCount = 0;
       subjects.forEach(s => {
-        if (s.isCategory && Array.isArray(s.subItems)) {
+        if (s.isSyllabus2027) {
+          s.subItems.forEach(sub => {
+            totalTests += sub.count;
+          });
+        } else if (s.isCategory && Array.isArray(s.subItems)) {
           s.subItems.forEach(sub => {
             totalTests += sub.count;
             for (let i = 1; i <= sub.count; i++) {
@@ -575,6 +735,8 @@
       if (!pill) return;
       if (state && state.view === "v2-sub") {
         pill.textContent = `📚 ${state.name || "Categories"}`;
+      } else if (state && state.view === "v2-topics") {
+        pill.textContent = `🗂️ ${state.subjectName || "Topics"}`;
       } else if (state && state.view === "v2") {
         pill.textContent = `📘 ${state.name || "Tests"}`;
       } else {
@@ -583,14 +745,20 @@
     }
 
     function renderView(viewId) {
-      document.getElementById("v1").classList.add("hidden");
-      document.getElementById("v2-sub").classList.add("hidden");
-      document.getElementById("v2").classList.add("hidden");
-      document.getElementById(viewId).classList.remove("hidden");
-      window.scrollTo({ top: 0, behavior: "instant" });
+      ["v1", "v2-sub", "v2-topics", "v2"].forEach(id => {
+        const el = document.getElementById(id);
+        el.classList.add("hidden");
+        el.classList.remove("anim-slide-forward", "anim-slide-back");
+      });
+      const active = document.getElementById(viewId);
+      active.classList.remove("hidden");
+      void active.offsetWidth; // trigger reflow for smooth slide replay
+      active.classList.add(lastDirection === "back" ? "anim-slide-back" : "anim-slide-forward");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function navigateTo(stateObj, pushToBrowser = true) {
+      lastDirection = "forward";
       navStack.push(stateObj);
       saveStack();
       if (pushToBrowser) {
@@ -602,6 +770,7 @@
     }
 
     function goHome() {
+      lastDirection = "back";
       navStack = [{ view: "v1" }];
       saveStack();
       try {
@@ -612,6 +781,7 @@
 
     function goBack() {
       if (navStack.length > 1) {
+        lastDirection = "back";
         navStack.pop();
         saveStack();
         const prev = navStack[navStack.length - 1] || { view: "v1" };
@@ -625,6 +795,7 @@
     }
 
     window.addEventListener("popstate", function (event) {
+      lastDirection = "back";
       if (event.state && Array.isArray(event.state.stack) && event.state.stack.length > 0) {
         navStack = event.state.stack;
         saveStack();
@@ -638,13 +809,35 @@
       }
     });
 
+    function animateCards(container) {
+      const cards = container.querySelectorAll(".card");
+      cards.forEach((card, idx) => {
+        card.classList.add("card-animate");
+        card.style.animationDelay = `${Math.min(idx * 0.035, 0.45)}s`;
+      });
+    }
+
     function renderSubjects() {
       const container = document.getElementById("subjects-container");
       container.innerHTML = "";
       const uploadedSet = new Set(uploadedFiles);
       subjects.forEach(sub => {
-        const safeName = sub.name.replace(/'/g, "\\'");
-        if (sub.isCategory && Array.isArray(sub.subItems)) {
+        const safeName = escapeForAttr(sub.name);
+        if (sub.isSyllabus2027) {
+          const totalSubjects = sub.subItems.length;
+          const totalTests2027 = sub.subItems.reduce((acc, it) => acc + it.count, 0);
+          const card = document.createElement("article");
+          card.className = "card exam-2027-card";
+          card.setAttribute("data-search", `${sub.name} ${sub.searchKeywords || ""} ${totalTests2027} tests`.toLowerCase());
+          card.innerHTML = `
+            <div>
+              <h3>${sub.name}</h3>
+              <span class="badge">${totalSubjects} Subjects • ${totalTests2027} Topic Tests</span>
+            </div>
+            <button type="button" class="btn-l" onclick="openCategory('${safeName}')">Open Subjects →</button>
+          `;
+          container.appendChild(card);
+        } else if (sub.isCategory && Array.isArray(sub.subItems)) {
           let totalCatTests = 0;
           let catLive = 0;
           sub.subItems.forEach(item => {
@@ -684,63 +877,146 @@
           container.appendChild(card);
         }
       });
+      animateCards(container);
     }
 
     function buildSubCategoriesView(parentName) {
       const parentObj = subjects.find(s => s.name === parentName && s.isCategory);
       if (!parentObj) return;
-      const isMockParent = parentObj.itemLabel === "Mock";
-      const sampleCount = parentObj.subItems[0]?.count || 25;
-      document.getElementById("selected-parent-title").innerText = `${parentObj.name} (${parentObj.subItems.length} Categories)`;
-      document.getElementById("selected-parent-subtitle").innerText = isMockParent
-        ? `नीचे दिए गए ${parentObj.subItems.length} सेक्शन में से किसी एक को चुनें (प्रत्येक में Mock 1 से ${sampleCount} तक):`
-        : `नीचे दिए गए ${parentObj.subItems.length} सेक्शन में से किसी एक को चुनें (प्रत्येक में ${sampleCount} टेस्ट):`;
+      document.getElementById("subcat-breadcrumb").innerText = `Home > ${parentObj.name}`;
       const subSearch = document.getElementById("subcat-search");
       if (subSearch) subSearch.value = "";
       const subContainer = document.getElementById("subcategories-container");
       subContainer.innerHTML = "";
-      const uploadedSet = new Set(uploadedFiles);
-      parentObj.subItems.forEach(item => {
-        let subLive = 0;
-        for (let i = 1; i <= item.count; i++) {
-          if (uploadedSet.has(`${item.prefix}${i}.html`)) subLive++;
-        }
-        const labelSingular = item.itemLabel || parentObj.itemLabel || "Test";
-        const labelPlural = labelSingular === "Mock" ? "Mocks" : "Tests";
-        const isFeatured = subLive > 0 || labelSingular === "Mock";
-        const safeName = item.name.replace(/'/g, "\\'");
-        const displayFullTitle = labelSingular === "Mock" ? `${parentObj.name} - ${item.name}` : item.name;
-        const safeDisplayTitle = displayFullTitle.replace(/'/g, "\\'");
-        const card = document.createElement("article");
-        card.className = isFeatured ? "card featured-card" : "card";
-        card.setAttribute("data-search", `${item.name} ${parentObj.name} ${item.prefix} ${item.count} ${labelPlural}`.toLowerCase());
-        card.innerHTML = `
-          <div>
-            <h3>${item.name}</h3>
-            <span class="badge">${item.count} ${labelPlural} (1 - ${item.count})${subLive > 0 ? ` • ${subLive} Live` : ""}</span>
-          </div>
-          <button type="button" class="${isFeatured ? "btn-w" : "btn-p"}" onclick="openSubject('${safeDisplayTitle}', ${item.count}, '${item.prefix}', '${labelSingular}')">Open ${labelPlural} →</button>
-        `;
-        subContainer.appendChild(card);
-      });
+
+      if (parentObj.isSyllabus2027) {
+        document.getElementById("selected-parent-title").innerText = `${parentObj.name} (${parentObj.subItems.length} Subjects)`;
+        document.getElementById("selected-parent-subtitle").innerText = "नीचे दिए गए विषयों में से किसी एक को चुनें और उसके टॉपिक-वाइज 10 टेस्ट हल करें:";
+        parentObj.subItems.forEach(item => {
+          const safeSubjName = escapeForAttr(item.name);
+          const safeParentName = escapeForAttr(parentObj.name);
+          const card = document.createElement("article");
+          card.className = "card exam-2027-card";
+          card.setAttribute("data-search", `${item.name} ${item.topics.join(" ")}`.toLowerCase());
+          card.innerHTML = `
+            <div>
+              <h3>${item.name}</h3>
+              <span class="badge">${item.topics.length} Topics • ${item.count} Tests</span>
+            </div>
+            <button type="button" class="btn-l" onclick="open2027Subject('${safeParentName}', '${safeSubjName}')">Open Topics →</button>
+          `;
+          subContainer.appendChild(card);
+        });
+      } else {
+        const isMockParent = parentObj.itemLabel === "Mock";
+        const sampleCount = parentObj.subItems[0]?.count || 25;
+        document.getElementById("selected-parent-title").innerText = `${parentObj.name} (${parentObj.subItems.length} Categories)`;
+        document.getElementById("selected-parent-subtitle").innerText = isMockParent
+          ? `नीचे दिए गए ${parentObj.subItems.length} सेक्शन में से किसी एक को चुनें (प्रत्येक में Mock 1 से ${sampleCount} तक):`
+          : `नीचे दिए गए ${parentObj.subItems.length} सेक्शन में से किसी एक को चुनें (प्रत्येक में ${sampleCount} टेस्ट):`;
+        const uploadedSet = new Set(uploadedFiles);
+        parentObj.subItems.forEach(item => {
+          let subLive = 0;
+          for (let i = 1; i <= item.count; i++) {
+            if (uploadedSet.has(`${item.prefix}${i}.html`)) subLive++;
+          }
+          const labelSingular = item.itemLabel || parentObj.itemLabel || "Test";
+          const labelPlural = labelSingular === "Mock" ? "Mocks" : "Tests";
+          const isFeatured = subLive > 0 || labelSingular === "Mock";
+          const displayFullTitle = labelSingular === "Mock" ? `${parentObj.name} - ${item.name}` : item.name;
+          const safeDisplayTitle = escapeForAttr(displayFullTitle);
+          const card = document.createElement("article");
+          card.className = isFeatured ? "card featured-card" : "card";
+          card.setAttribute("data-search", `${item.name} ${parentObj.name} ${item.prefix} ${item.count} ${labelPlural}`.toLowerCase());
+          card.innerHTML = `
+            <div>
+              <h3>${item.name}</h3>
+              <span class="badge">${item.count} ${labelPlural} (1 - ${item.count})${subLive > 0 ? ` • ${subLive} Live` : ""}</span>
+            </div>
+            <button type="button" class="${isFeatured ? "btn-w" : "btn-p"}" onclick="openSubject('${safeDisplayTitle}', ${item.count}, '${item.prefix}', '${labelSingular}')">Open ${labelPlural} →</button>
+          `;
+          subContainer.appendChild(card);
+        });
+      }
+      animateCards(subContainer);
     }
 
-    function buildTestsView(name, totalTests, prefix, itemLabel = "Test") {
-      const labelSingular = itemLabel || "Test";
+    function buildTopicsView(parentName, subjectName) {
+      const topics = syllabus2027Data[subjectName] || [];
+      document.getElementById("topic-breadcrumb").innerText = `Home > ${parentName} > ${subjectName}`;
+      document.getElementById("selected-topic-parent-title").innerText = `${subjectName}`;
+      document.getElementById("selected-topic-parent-subtitle").innerText = `नीचे दिए गए ${topics.length} टॉपिक्स में से कोई एक चुनें (हर टॉपिक में 10 प्रैक्टिस टेस्ट):`;
+      const topicSearch = document.getElementById("topic-search");
+      if (topicSearch) topicSearch.value = "";
+      const container = document.getElementById("topics-container");
+      container.innerHTML = "";
+
+      topics.forEach(topic => {
+        const safeParent = escapeForAttr(parentName);
+        const safeSubj = escapeForAttr(subjectName);
+        const safeTopic = escapeForAttr(topic);
+        const card = document.createElement("article");
+        card.className = "card featured-card";
+        card.setAttribute("data-search", `${topic} ${subjectName}`.toLowerCase());
+        card.innerHTML = `
+          <div>
+            <h3>${topic}</h3>
+            <span class="badge">10 Practice Tests</span>
+          </div>
+          <button type="button" class="btn-w" onclick="openTopicTests('${safeParent}', '${safeSubj}', '${safeTopic}')">Open 10 Tests →</button>
+        `;
+        container.appendChild(card);
+      });
+      animateCards(container);
+    }
+
+    function buildTestsView(state) {
+      const testsContainer = document.getElementById("tests-container");
+      testsContainer.innerHTML = "";
+      const testSearch = document.getElementById("test-search");
+      if (testSearch) testSearch.value = "";
+
+      // Topic-wise 10 Tests (from 2027 Exam Syllabus)
+      if (state.isTopic2027) {
+        document.getElementById("tests-breadcrumb").innerText = `Home > ${state.parentName} > ${state.subjectName} > ${state.topicName}`;
+        document.getElementById("selected-subject-title").innerText = `${state.topicName} (10 Tests)`;
+        document.getElementById("selected-subject-subtitle").innerText = `${state.subjectName} — नीचे दिए गए Test 1 से Test 10 में से किसी एक को चुनें:`;
+        for (let i = 1; i <= 10; i++) {
+          const testLink = `test.html?subject=${encodeURIComponent(state.subjectName)}&topic=${encodeURIComponent(state.topicName)}&test=${i}`;
+          const safeTopic = escapeForAttr(state.topicName);
+          const item = document.createElement("article");
+          item.className = "card exam-2027-card";
+          item.setAttribute("data-search", `test ${i} ${state.topicName} ${state.subjectName}`.toLowerCase());
+          item.innerHTML = `
+            <div>
+              <h3>Test - ${i}</h3>
+              <span class="soon">25 प्रश्न | 10 मिनट</span>
+            </div>
+            <button type="button" class="btn-l" onclick="open2027Test('${escapeForAttr(testLink)}', '${safeTopic}', ${i})">Start Test →</button>
+          `;
+          testsContainer.appendChild(item);
+        }
+        animateCards(testsContainer);
+        return;
+      }
+
+      // Standard File-based Tests (Index file logic)
+      const name = state.name;
+      const totalTests = state.count;
+      const prefix = state.prefix;
+      const labelSingular = state.itemLabel || "Test";
       const labelPlural = labelSingular === "Mock" ? "Mocks" : "Tests";
+      document.getElementById("tests-breadcrumb").innerText = `Home > ${name}`;
       document.getElementById("selected-subject-title").innerText = `${name} (${totalTests} ${labelPlural})`;
       document.getElementById("selected-subject-subtitle").innerText = labelSingular === "Mock"
         ? `नीचे दिए गए Mock 1 से Mock ${totalTests} में से किसी एक को चुनें:`
         : "नीचे दिए गए टेस्ट में से किसी एक को चुनें:";
-      const testSearch = document.getElementById("test-search");
-      if (testSearch) testSearch.value = "";
-      const testsContainer = document.getElementById("tests-container");
-      testsContainer.innerHTML = "";
+
       const uploadedSet = new Set(uploadedFiles);
       for (let i = 1; i <= totalTests; i++) {
         const fileName = `${prefix}${i}.html`;
         const isUploaded = uploadedSet.has(fileName);
-        const safeName = name.replace(/'/g, "\\'");
+        const safeName = escapeForAttr(name);
         const item = document.createElement("article");
         item.className = "card";
         item.setAttribute("data-search", `${labelSingular.toLowerCase()} test mock ${i} ${fileName} ${isUploaded ? "live उपलब्ध" : "coming soon जल्द"}`.toLowerCase());
@@ -763,6 +1039,13 @@
         }
         testsContainer.appendChild(item);
       }
+      animateCards(testsContainer);
+    }
+
+    function open2027Test(link, topicName, testNum) {
+      // जब असली टेस्ट HTML फाइल लिंक करें तो नीचे की लाइन से // हटा दें:
+      // window.location.href = link;
+      alert(`आपने "${topicName}" का Test - ${testNum} चुना है!\n\nइस बटन को अपने असली टेस्ट HTML फाइल से जोड़ने के लिए open2027Test() में लिंक सक्रिय करें।`);
     }
 
     function applyState(state) {
@@ -771,8 +1054,11 @@
       if (safeState.view === "v2-sub" && safeState.name) {
         buildSubCategoriesView(safeState.name);
         renderView("v2-sub");
-      } else if (safeState.view === "v2" && safeState.prefix) {
-        buildTestsView(safeState.name, safeState.count, safeState.prefix, safeState.itemLabel || "Test");
+      } else if (safeState.view === "v2-topics" && safeState.subjectName) {
+        buildTopicsView(safeState.parentName, safeState.subjectName);
+        renderView("v2-topics");
+      } else if (safeState.view === "v2" && (safeState.prefix || safeState.isTopic2027)) {
+        buildTestsView(safeState);
         renderView("v2");
       } else {
         const homeSearch = document.getElementById("home-search");
@@ -785,11 +1071,15 @@
     function openCategory(name) {
       navigateTo({ view: "v2-sub", name });
     }
-
+    function open2027Subject(parentName, subjectName) {
+      navigateTo({ view: "v2-topics", parentName, subjectName });
+    }
+    function openTopicTests(parentName, subjectName, topicName) {
+      navigateTo({ view: "v2", isTopic2027: true, parentName, subjectName, topicName, name: topicName });
+    }
     function openSubject(name, totalTests, prefix, itemLabel = "Test") {
       navigateTo({ view: "v2", name, count: totalTests, prefix, itemLabel });
     }
-
     function openQuickSubject(subjectName) {
       const found = subjects.find(s => s.name === subjectName);
       if (found) {
@@ -808,7 +1098,6 @@
         card.style.display = hay.includes(q) ? "" : "none";
       });
     }
-
     function filterSubCategories() {
       const q = (document.getElementById("subcat-search").value || "").trim().toLowerCase();
       document.querySelectorAll("#subcategories-container .card").forEach(card => {
@@ -816,7 +1105,13 @@
         card.style.display = hay.includes(q) ? "" : "none";
       });
     }
-
+    function filterTopics() {
+      const q = (document.getElementById("topic-search").value || "").trim().toLowerCase();
+      document.querySelectorAll("#topics-container .card").forEach(card => {
+        const hay = card.getAttribute("data-search") || card.innerText.toLowerCase();
+        card.style.display = hay.includes(q) ? "" : "none";
+      });
+    }
     function filterTests() {
       const q = (document.getElementById("test-search").value || "").trim().toLowerCase();
       document.querySelectorAll("#tests-container .card").forEach(item => {
