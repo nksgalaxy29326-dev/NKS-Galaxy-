@@ -1,0 +1,2331 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NKS Galaxy - महत्वपूर्ण राष्ट्रीय और अंतर्राष्ट्रीय दिवस (100 MCQs - 25 Min)</title>
+    <style>
+        :root {
+            --primary: #1a237e;
+            --secondary: #3949ab;
+            --accent: #ff6f00;
+            --success: #2e7d32;
+            --danger: #c62828;
+            --warning: #ef6c00;
+            --light: #f0f4f8;
+            --dark: #212121;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        /* Sticky Header */
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: linear-gradient(135deg, #0d47a1, #1a237e);
+            color: white;
+            padding: 8px 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .header-left {
+            font-size: 0.8rem;
+            background: rgba(255,255,255,0.15);
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            line-height: 1.3;
+            flex-shrink: 0;
+        }
+        .header-center {
+            text-align: center;
+            flex-grow: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .coaching-ticker-visual {
+            width: 100%;
+            max-width: 290px;
+            overflow: hidden;
+            white-space: nowrap;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1.5px solid rgba(255, 235, 59, 0.75);
+            border-radius: 999px;
+            padding: 3px 10px;
+            margin-bottom: 3px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        .coaching-slide-track {
+            display: inline-block;
+            padding-left: 100%;
+            font-size: 1.12rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: #ffeb3b;
+            text-shadow: 0 0 8px rgba(255, 235, 59, 0.45), 1px 2px 4px rgba(0,0,0,0.6);
+            line-height: 1.25;
+            animation: slideTextLeft 10s linear infinite;
+            will-change: transform;
+        }
+        @keyframes slideTextLeft {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-100%); }
+        }
+        .sub-title {
+            font-size: 0.88rem;
+            color: #ffeb3b;
+            font-weight: 800;
+            margin-top: 2px;
+            background: rgba(255,255,255,0.12);
+            padding: 2px 10px;
+            border-radius: 12px;
+        }
+        .timer-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #00000080;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-top: 4px;
+            border: 2px solid #4fc3f7;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+        .timer-danger {
+            background: #b71c1c !important;
+            border-color: #ffeb3b !important;
+            color: #ffffff !important;
+            animation: blinker 0.6s linear infinite;
+        }
+        @keyframes blinker {
+            50% { opacity: 0.2; transform: scale(1.06); }
+        }
+        .header-right {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            max-width: 92px;
+            flex-shrink: 0;
+        }
+        .babasaheb-frame {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            border: 3px solid #ffeb3b;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+            flex-shrink: 0;
+        }
+        .babasaheb-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .quote-ticker-visual {
+            width: 88px;
+            overflow: hidden;
+            white-space: nowrap;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 235, 59, 0.65);
+            border-radius: 999px;
+            padding: 1px 4px;
+        }
+        .quote-slide-track {
+            display: inline-block;
+            padding-left: 100%;
+            font-size: 0.56rem;
+            font-weight: 700;
+            color: #ffeb3b;
+            line-height: 1.25;
+            animation: slideTextLeft 11s linear infinite;
+        }
+        /* Progress Bar */
+        .progress-wrapper {
+            width: 100%;
+            background: #cfd8dc;
+            height: 6px;
+        }
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #00c853, #64dd17);
+            transition: width 0.3s ease;
+        }
+        /* Start Screen & Pre-Test Study Area */
+        #start-screen {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(160deg, #0d47a1 0%, #1a237e 100%);
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 14px 12px 30px;
+            display: none; /* Hidden by default for Auto-Start */
+        }
+        .start-wrapper {
+            max-width: 860px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .start-card {
+            background: white;
+            color: var(--dark);
+            padding: 20px 20px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+            border-top: 6px solid #ff6f00;
+        }
+        .start-coaching-badge {
+            display: inline-block;
+            background: #1a237e;
+            color: #ffeb3b;
+            padding: 5px 16px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 1.02rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        .topic-banner-top {
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            border: 2px solid #ff9800;
+            color: #e65100;
+            padding: 8px 14px;
+            border-radius: 12px;
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin: 6px 0 10px;
+        }
+        .best-record-banner {
+            background: #fff8e1;
+            border: 1px solid #ffd54f;
+            color: #e65100;
+            padding: 7px 12px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            margin: 8px 0;
+        }
+        /* Custom Test Setup Box */
+        .setup-box {
+            background: #f5f7ff;
+            border: 2px solid #c5cae9;
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin: 10px 0 6px;
+            text-align: left;
+        }
+        .setup-title {
+            font-weight: 800;
+            color: #1a237e;
+            font-size: 0.96rem;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .setup-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        @media (max-width: 520px) {
+            .setup-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .setup-field label {
+            display: block;
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: #283593;
+            margin-bottom: 4px;
+        }
+        .setup-select {
+            width: 100%;
+            padding: 9px 10px;
+            border-radius: 8px;
+            border: 2px solid #7986cb;
+            background: white;
+            font-size: 0.94rem;
+            font-weight: 700;
+            color: #1a237e;
+            cursor: pointer;
+            outline: none;
+        }
+        .setup-select:focus {
+            border-color: #ff6f00;
+        }
+        .start-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .btn-start {
+            flex: 1 1 220px;
+            background: linear-gradient(135deg, #ff6f00, #ff8f00);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 1.02rem;
+            font-weight: 800;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 111, 0, 0.4);
+            transition: transform 0.15s;
+        }
+        .btn-start:hover { transform: translateY(-1px); }
+        .btn-quick-100 {
+            flex: 1 1 220px;
+            background: linear-gradient(135deg, #2e7d32, #43a047);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 1rem;
+            font-weight: 800;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(46, 125, 50, 0.35);
+            transition: transform 0.15s;
+        }
+        .btn-quick-100:hover { transform: translateY(-1px); }
+        /* Pre-Test Study / Memorize Section */
+        .pre-study-panel {
+            background: #ffffff;
+            border-radius: 16px;
+            border-top: 6px solid #00897b;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+            overflow: hidden;
+        }
+        .pre-study-header {
+            background: linear-gradient(135deg, #004d40, #00695c);
+            color: white;
+            padding: 14px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .pre-study-header h3 { font-size: 1.05rem; color: #ffeb3b; }
+        .pre-study-controls {
+            background: #e0f2f1;
+            padding: 10px 14px;
+            border-bottom: 1px solid #b2dfdb;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .study-search-input {
+            flex: 1 1 210px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1.5px solid #00796b;
+            font-size: 0.88rem;
+            font-weight: 600;
+            outline: none;
+        }
+        .study-btn {
+            padding: 7px 12px;
+            border-radius: 8px;
+            border: 1.5px solid #00695c;
+            background: #ffffff;
+            color: #004d40;
+            font-weight: 800;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .study-btn.active { background: #00695c; color: #ffffff; }
+        .study-btn.audio-all-btn {
+            background: #1a237e;
+            color: #ffeb3b;
+            border-color: #1a237e;
+        }
+        .pre-study-list {
+            padding: 14px;
+            max-height: 440px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: #f5f9f8;
+        }
+        .study-card {
+            background: #ffffff;
+            border: 1px solid #cfd8dc;
+            border-left: 5px solid #00897b;
+            border-radius: 10px;
+            padding: 12px 14px;
+        }
+        .study-q-title {
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: #1a237e;
+            margin-bottom: 6px;
+            line-height: 1.45;
+        }
+        .study-ans-box {
+            background: #e8f5e9;
+            border: 1px solid #a5d6a7;
+            color: #1b5e20;
+            padding: 6px 10px;
+            border-radius: 7px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            margin-bottom: 6px;
+        }
+        .study-ans-box.blurred {
+            background: #eceff1;
+            border-color: #cfd8dc;
+            color: transparent;
+            text-shadow: 0 0 8px rgba(0,0,0,0.45);
+            user-select: none;
+        }
+        .study-exp-box {
+            background: #f3f6ff;
+            border-left: 3px solid #3949ab;
+            padding: 7px 10px;
+            border-radius: 6px;
+            font-size: 0.87rem;
+            color: #263238;
+            line-height: 1.5;
+        }
+        .study-exp-box.blurred { display: none; }
+        .study-card-actions {
+            margin-top: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .btn-study-speak {
+            background: #e8eaf6;
+            color: #1a237e;
+            border: 1.5px solid #3949ab;
+            border-radius: 16px;
+            padding: 4px 11px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-study-speak:hover { background: #1a237e; color: #ffffff; }
+        /* Main Test Container */
+        .container {
+            max-width: 840px;
+            width: 100%;
+            margin: 14px auto;
+            padding: 0 12px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            font-weight: bold;
+            font-size: 0.93rem;
+        }
+        .audio-control-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #e8eaf6;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid #9fa8da;
+            font-size: 0.8rem;
+            color: #1a237e;
+            cursor: pointer;
+        }
+        .question-palette {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            justify-content: center;
+            max-height: 125px;
+            overflow-y: auto;
+        }
+        .palette-btn {
+            width: 33px;
+            height: 33px;
+            border-radius: 6px;
+            border: 1px solid #bbb;
+            background: #f5f5f5;
+            font-weight: bold;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+        .palette-btn.active { border: 2.5px solid #000; transform: scale(1.08); }
+        .palette-btn.p-correct { background: #2e7d32; color: white; border-color: #2e7d32; }
+        .palette-btn.p-wrong { background: #c62828; color: white; border-color: #c62828; }
+        .palette-btn.p-pending { background: #ffb300; color: black; border-color: #ff8f00; }
+        .palette-btn.p-review { outline: 2px solid #7b1fa2; box-shadow: 0 0 0 2px #e1bee7; }
+        .question-card {
+            background: white;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-top: 6px solid var(--primary);
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+        .q-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+        }
+        .q-header-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .q-header-right { display: flex; align-items: center; gap: 8px; }
+        .q-number-tag {
+            background: var(--primary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.86rem;
+            font-weight: bold;
+        }
+        .q-type-tag {
+            background: #e3f2fd;
+            color: #0d47a1;
+            border: 1px solid #90caf9;
+            padding: 3px 10px;
+            border-radius: 14px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+        .q-status {
+            font-size: 0.84rem;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: bold;
+            background: #e8eaf6;
+            color: var(--primary);
+        }
+        .btn-review {
+            font-size: 0.8rem;
+            padding: 5px 10px;
+            border-radius: 12px;
+            border: 1.5px solid #7b1fa2;
+            background: #f3e5f5;
+            color: #4a148c;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-review.marked { background: #7b1fa2; color: white; }
+        .q-title-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .q-title { font-size: 1.12rem; font-weight: 700; color: #111; line-height: 1.5; }
+        .audio-btns-group { display: flex; flex-direction: column; gap: 5px; flex-shrink: 0; }
+        .btn-q-speak {
+            background: #e8eaf6;
+            color: var(--primary);
+            border: 1.5px solid var(--secondary);
+            border-radius: 20px;
+            padding: 6px 12px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.15s;
+        }
+        .btn-q-speak:hover { background: var(--primary); color: white; }
+        .options-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+        @media (min-width: 600px) { .options-grid { grid-template-columns: 1fr 1fr; } }
+        .option-btn {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            padding: 12px 14px;
+            text-align: left;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+        .option-btn:hover:not(:disabled) { background: #e3f2fd; border-color: #2196f3; }
+        .option-btn:disabled { cursor: not-allowed; }
+        .opt-label {
+            background: var(--primary);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.88rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        .suspense-slot { margin-top: 14px; min-height: 64px; display: flex; align-items: center; }
+        .suspense-box {
+            width: 100%;
+            min-height: 58px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: #fff3e0;
+            border: 2px dashed #ff9800;
+            text-align: left;
+            font-weight: 600;
+            color: #e65100;
+            font-size: 0.94rem;
+            line-height: 1.55;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 7px;
+        }
+        .suspense-box.pending-center {
+            text-align: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+        .explanation-highlight {
+            background: rgba(255, 255, 255, 0.88);
+            padding: 9px 12px;
+            border-radius: 8px;
+            color: #1a237e;
+            font-weight: 600;
+            border-left: 4px solid #1a237e;
+            line-height: 1.55;
+        }
+        .exp-audio-bar { display: flex; justify-content: flex-end; margin-top: 6px; }
+        .suspense-placeholder { width: 100%; min-height: 58px; visibility: hidden; }
+        .opt-selected-pending { background: #fff8e1 !important; border-color: #ffb300 !important; }
+        .opt-correct { background: #e8f5e9 !important; border-color: #2e7d32 !important; color: #1b5e20 !important; font-weight: bold; }
+        .opt-correct .opt-label { background: #2e7d32 !important; }
+        .opt-wrong { background: #ffebee !important; border-color: #c62828 !important; color: #b71c1c !important; text-decoration: line-through; }
+        .opt-wrong .opt-label { background: #c62828 !important; }
+        .nav-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid #eee;
+            flex-shrink: 0;
+            width: 100%;
+        }
+        .nav-btn {
+            flex: 1 1 0;
+            min-width: 0;
+            padding: 11px 10px;
+            font-size: 0.94rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .btn-back { background: #546e7a; color: white; }
+        .btn-back:disabled { background: #cfd8dc; color: #90a4ae; cursor: not-allowed; }
+        .btn-next { background: var(--primary); color: white; }
+        .btn-submit { background: var(--success); color: white; }
+        @media (max-width: 520px) {
+            .sticky-header { padding: 6px 8px; gap: 5px; }
+            .header-left { font-size: 0.7rem; padding: 4px 6px; }
+            .coaching-ticker-visual { max-width: 170px; padding: 2px 6px; }
+            .coaching-slide-track { font-size: 0.88rem; }
+            .sub-title { font-size: 0.68rem; padding: 2px 6px; }
+            .timer-container { font-size: 0.9rem; padding: 3px 9px; }
+            .babasaheb-frame { width: 42px; height: 42px; }
+            .quote-ticker-visual { width: 70px; }
+            .question-card { padding: 14px 12px; }
+            .q-title { font-size: 1.02rem; }
+            .q-title-row { flex-direction: column; }
+            .audio-btns-group { flex-direction: row; width: 100%; }
+            .btn-q-speak { flex: 1; text-align: center; font-size: 0.78rem; padding: 5px 8px; }
+            .nav-btn { padding: 10px 6px; font-size: 0.78rem; }
+        }
+        /* Full-Screen Result & Complete Answer Key View */
+        #result-modal {
+            position: fixed;
+            inset: 0;
+            background: var(--light);
+            z-index: 3000;
+            display: none;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+        .result-top-bar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: linear-gradient(135deg, #0d47a1, #1a237e);
+            color: white;
+            padding: 10px 14px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+        }
+        .result-top-inner {
+            max-width: 840px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .main-view-tabs { display: flex; gap: 8px; flex-grow: 1; justify-content: center; }
+        .main-tab-btn {
+            flex: 1;
+            max-width: 250px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 2px solid rgba(255,255,255,0.35);
+            background: rgba(255,255,255,0.12);
+            color: white;
+            font-weight: 800;
+            font-size: 0.94rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .main-tab-btn.active { background: #ffeb3b; color: #1a237e; border-color: #ffeb3b; }
+        .btn-retry-small { background: #ff6f00; color: white; border: none; padding: 10px 14px; border-radius: 10px; font-weight: 800; font-size: 0.88rem; cursor: pointer; }
+        .btn-home-small { background: #00897b; color: white; border: none; padding: 10px 14px; border-radius: 10px; font-weight: 800; font-size: 0.88rem; cursor: pointer; }
+        .result-page-body { max-width: 840px; width: 100%; margin: 14px auto 30px; padding: 0 12px; flex-grow: 1; }
+        .score-panel {
+            background: white;
+            padding: 24px 18px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            border-top: 6px solid #1a237e;
+        }
+        .score-summary-grid { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 18px; margin: 16px 0; }
+        .score-circle {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1a237e, #3949ab);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.45rem;
+            font-weight: bold;
+            border: 5px solid #ffeb3b;
+        }
+        .score-circle.percent-circle { background: linear-gradient(135deg, #00695c, #00897b); border-color: #a7ffeb; }
+        .score-circle.accuracy-circle { background: linear-gradient(135deg, #4a148c, #7b1fa2); border-color: #ea80fc; }
+        .score-circle span { font-size: 0.76rem; font-weight: normal; margin-top: 2px; }
+        .result-details {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: #f5f7fa;
+            padding: 12px;
+            border-radius: 10px;
+            margin: 14px 0;
+            font-weight: bold;
+            font-size: 0.98rem;
+        }
+        .best-score-box {
+            background: #e8f5e9;
+            border: 1.5px solid #81c784;
+            color: #1b5e20;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            margin-bottom: 16px;
+        }
+        .result-btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+        .answer-key-panel {
+            display: none;
+            background: white;
+            padding: 16px 14px;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            border-top: 6px solid #2e7d32;
+        }
+        .ak-header-title { font-size: 1.15rem; font-weight: 800; color: var(--primary); margin-bottom: 12px; text-align: center; }
+        .filter-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-bottom: 14px; }
+        .filter-btn { padding: 8px 12px; border-radius: 20px; border: 2px solid #cfd8dc; background: #ffffff; font-weight: 700; font-size: 0.84rem; cursor: pointer; transition: 0.2s; }
+        .filter-btn.active-all { background: #1a237e; color: white; border-color: #1a237e; }
+        .filter-btn.active-correct { background: #2e7d32; color: white; border-color: #2e7d32; }
+        .filter-btn.active-wrong { background: #c62828; color: white; border-color: #c62828; }
+        .filter-btn.active-skipped { background: #ef6c00; color: white; border-color: #ef6c00; }
+        .filter-btn.active-weak { background: #4a148c; color: white; border-color: #4a148c; }
+        .ak-list { display: flex; flex-direction: column; gap: 12px; }
+        .ak-item { background: #fafafa; border: 1px solid #e0e0e0; border-left: 6px solid #757575; border-radius: 10px; padding: 14px; }
+        .ak-item.ak-correct { border-left-color: #2e7d32; background: #f1f8e9; }
+        .ak-item.ak-wrong { border-left-color: #c62828; background: #ffebee; }
+        .ak-item.ak-skipped { border-left-color: #ef6c00; background: #fff3e0; }
+        .ak-q-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+        .ak-q-text { font-weight: 800; font-size: 1.02rem; color: #111; line-height: 1.45; }
+        .ak-badge { font-size: 0.76rem; font-weight: 800; padding: 4px 10px; border-radius: 12px; white-space: nowrap; }
+        .badge-correct { background: #2e7d32; color: white; }
+        .badge-wrong { background: #c62828; color: white; }
+        .badge-skipped { background: #ef6c00; color: white; }
+        .ak-options-grid { display: grid; grid-template-columns: 1fr; gap: 6px; margin: 8px 0 10px; }
+        @media (min-width: 600px) { .ak-options-grid { grid-template-columns: 1fr 1fr; } }
+        .ak-opt-pill { padding: 7px 10px; border-radius: 8px; border: 1.5px solid #cfd8dc; background: #ffffff; font-size: 0.9rem; font-weight: 600; color: #333; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+        .ak-opt-pill.ak-opt-right { background: #e8f5e9; border-color: #2e7d32; color: #1b5e20; font-weight: 800; }
+        .ak-opt-pill.ak-opt-user-wrong { background: #ffebee; border-color: #c62828; color: #b71c1c; font-weight: 800; }
+        .ak-ans-row { font-size: 0.92rem; line-height: 1.55; color: #333; }
+        .ak-note-text { margin-top: 8px; padding: 9px 12px; background: #e3f2fd; border-left: 4px solid #0d47a1; border-radius: 6px; font-size: 0.9rem; color: #0d47a1; font-weight: 600; line-height: 1.55; }
+        .ak-actions-row { margin-top: 9px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+        .btn-mini-speak { background: #ffffff; border: 1.5px solid #90a4ae; color: #1a237e; border-radius: 16px; padding: 5px 12px; font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: 0.15s; }
+        .btn-mini-speak:hover { background: #1a237e; color: #ffffff; border-color: #1a237e; }
+    </style>
+</head>
+<body>
+    <!-- Start Screen + Pre-Test Full Study & Memorization Board -->
+    <div id="start-screen">
+        <div class="start-wrapper">
+            <div class="start-card">
+                <div class="start-coaching-badge">🌌 NKS Galaxy</div>
+                <div class="topic-banner-top">📘 टॉपिक: महत्वपूर्ण राष्ट्रीय और अंतर्राष्ट्रीय दिवस (100 MCQs)</div>
+                <p style="font-size: 0.9rem; color: #333;">टेस्ट शुरू करने से पहले नीचे दिए गए <strong>सभी 100 प्रश्न, सही उत्तर व व्याख्या</strong> याद करें। हर बार दोबारा टेस्ट देने पर <strong>प्रश्न और उनके विकल्प (Options) नए Random क्रम में</strong> आएँगे।</p>
+                <div id="start-best-record" class="best-record-banner" style="display: none;"></div>
+                <!-- Expanded Custom Question (10 to 100) & Timer Selector -->
+                <div class="setup-box">
+                    <div class="setup-title">⚙️ प्रश्नों की संख्या (10–100) और समय (Timer) चुनें</div>
+                    <div class="setup-grid">
+                        <div class="setup-field">
+                            <label for="q-count-select">📝 प्रश्नों की संख्या चुनें:</label>
+                            <select id="q-count-select" class="setup-select" onchange="syncRecommendedTime()">
+                                <option value="10">10 प्रश्न</option>
+                                <option value="20">20 प्रश्न</option>
+                                <option value="25">25 प्रश्न</option>
+                                <option value="30">30 प्रश्न</option>
+                                <option value="40">40 प्रश्न</option>
+                                <option value="50">50 प्रश्न</option>
+                                <option value="60">60 प्रश्न</option>
+                                <option value="70">70 प्रश्न</option>
+                                <option value="80">80 प्रश्न</option>
+                                <option value="90">90 प्रश्न</option>
+                                <option value="100" selected>100 प्रश्न (पूर्ण टेस्ट)</option>
+                            </select>
+                        </div>
+                        <div class="setup-field">
+                            <label for="time-select">⏱️ समय (Timer) चुनें:</label>
+                            <select id="time-select" class="setup-select">
+                                <option value="5">5 मिनट (05:00)</option>
+                                <option value="10">10 मिनट (10:00)</option>
+                                <option value="15">15 मिनट (15:00)</option>
+                                <option value="20">20 मिनट (20:00)</option>
+                                <option value="25" selected>25 मिनट (25:00)</option>
+                                <option value="30">30 मिनट (30:00)</option>
+                                <option value="40">40 मिनट (40:00)</option>
+                                <option value="45">45 मिनट (45:00)</option>
+                                <option value="50">50 मिनट (50:00)</option>
+                                <option value="60">60 मिनट (60:00)</option>
+                                <option value="90">90 मिनट (90:00)</option>
+                                <option value="100">100 मिनट (100:00)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="start-actions">
+                        <button class="btn-start" onclick="startCustomTest()">🚀 चुनी हुई सेटिंग से टेस्ट शुरू करें</button>
+                        <button class="btn-quick-100" onclick="startFullTest()">⚡ तुरंत शुरू करें: 100 प्रश्न (25 मिनट)</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Pre-Test Complete Memorization & Revision Section -->
+            <div class="pre-study-panel">
+                <div class="pre-study-header">
+                    <h3>📚 स्टडी बोर्ड: राष्ट्रीय और अंतर्राष्ट्रीय दिवस (सभी 100 प्रश्न, उत्तर व व्याख्या)</h3>
+                    <span id="study-count-badge" style="background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 12px; font-size: 0.82rem; font-weight: 700;">कुल 100 प्रश्न</span>
+                </div>
+                <div class="pre-study-controls">
+                    <input type="text" id="study-search" class="study-search-input" placeholder="🔍 प्रश्न, उत्तर या कीवर्ड खोजें (जैसे: जनवरी, 5 जून, योग, विज्ञान, ओजोन)..." oninput="renderPreStudyList()">
+                    <button type="button" id="toggle-ans-study-btn" class="study-btn" onclick="toggleStudyAnswers()">🙈 उत्तर व व्याख्या छुपाएँ</button>
+                    <button type="button" id="stop-audio-btn" class="study-btn audio-all-btn" onclick="stopAllAudio()">⏹️ ऑडियो रोकें</button>
+                </div>
+                <div class="pre-study-list" id="pre-study-list"></div>
+            </div>
+        </div>
+    </div>
+    <!-- Sticky Header -->
+    <header class="sticky-header">
+        <div class="header-left" id="real-time-clock">Loading...</div>
+        <div class="header-center">
+            <div class="coaching-ticker-visual" title="NKS Galaxy">
+                <div class="coaching-slide-track">NKS Galaxy</div>
+            </div>
+            <div class="sub-title" id="header-sub-title">📘 राष्ट्रीय एवं अंतर्राष्ट्रीय दिवस — 100 MCQs (25 Min)</div>
+            <div class="timer-container" id="main-timer-box">
+                ⏱️ <span id="main-timer">25:00</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="babasaheb-frame" title="डॉ. भीमराव अंबेडकर">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Dr._Bhimrao_Ambedkar.jpg"
+                     alt="Babasaheb"
+                     onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%231a237e%22/><text x=%2250%22 y=%2255%22 font-size=%2216%22 fill=%22%23ffeb3b%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-weight=%22bold%22>जय भीम</text></svg>'">
+            </div>
+            <div class="quote-ticker-visual" title="शिक्षा वह शेरनी का दूध है, जो जितना पिएगा, वह उतना ही दहाड़ेगा">
+                <div class="quote-slide-track">शिक्षा वह शेरनी का दूध है, जो जितना पिएगा, वह उतना ही दहाड़ेगा</div>
+            </div>
+        </div>
+    </header>
+    <!-- Progress Bar -->
+    <div class="progress-wrapper">
+        <div class="progress-bar" id="progress-bar"></div>
+    </div>
+    <!-- Main Container -->
+    <div class="container">
+        <div class="stats-bar">
+            <span>📝 हल: <span id="attempted-count">0</span>/<span id="total-q-display">100</span></span>
+            <span style="color: var(--success);">✅ सही: <span id="correct-count">0</span></span>
+            <span style="color: var(--danger);">❌ गलत: <span id="wrong-count">0</span></span>
+            <button type="button" class="audio-control-pill" onclick="toggleAutoSpeak()" id="auto-speak-btn">🔇 Auto Audio: OFF</button>
+        </div>
+        <div class="question-palette" id="question-palette"></div>
+        <div class="question-card" id="single-question-box"></div>
+    </div>
+    <!-- Full-Screen Result & Complete Answer Key Modal -->
+    <div id="result-modal">
+        <div class="result-top-bar">
+            <div class="result-top-inner">
+                <div class="main-view-tabs">
+                    <button id="tab-btn-score" class="main-tab-btn active" onclick="switchResultView('score')">📊 Score & %</button>
+                    <button id="tab-btn-key" class="main-tab-btn" onclick="switchResultView('key')">📑 Answer Key & व्याख्या</button>
+                </div>
+                <button class="btn-retry-small" onclick="restartSameSettings()">🔀 फिर से Random टेस्ट दें</button>
+                <button class="btn-home-small" onclick="openSetupScreen()">📚 स्टडी बोर्ड / सेटिंग</button>
+            </div>
+        </div>
+        <div class="result-page-body">
+            <div id="score-panel" class="score-panel">
+                <div class="start-coaching-badge" style="font-size: 0.95rem;">🌌 NKS Galaxy</div>
+                <h2 id="result-heading" style="color: var(--primary); margin-top: 6px;">🎉 राष्ट्रीय एवं अंतर्राष्ट्रीय दिवस टेस्ट पूरा हुआ!</h2>
+                <div class="score-summary-grid">
+                    <div class="score-circle">
+                        <div id="final-score">0/100</div>
+                        <span>अंक (Score)</span>
+                    </div>
+                    <div class="score-circle percent-circle">
+                        <div id="final-percentage">0%</div>
+                        <span>प्रतिशत (%)</span>
+                    </div>
+                    <div class="score-circle accuracy-circle">
+                        <div id="final-accuracy">0%</div>
+                        <span>सटीकता (Accuracy)</span>
+                    </div>
+                </div>
+                <div class="result-details">
+                    <span style="color: #1a237e;">📋 कुल: <span id="res-total">100</span></span>
+                    <span style="color: var(--success);">✅ सही: <span id="res-correct">0</span></span>
+                    <span style="color: var(--danger);">❌ गलत: <span id="res-wrong">0</span></span>
+                    <span style="color: var(--warning);">⏭️ छोड़े: <span id="res-skipped">0</span></span>
+                </div>
+                <div id="result-best-record" class="best-score-box"></div>
+                <p id="result-remark" style="margin-bottom: 18px; font-weight: 700; color: #1a237e;"></p>
+                <div class="result-btn-row">
+                    <button class="btn-start" onclick="restartSameSettings()">🔀 नए Random क्रम में फिर टेस्ट दें</button>
+                    <button class="btn-quick-100" onclick="switchResultView('key')">📑 सभी प्रश्न, ऑप्शन व व्याख्या देखें</button>
+                </div>
+            </div>
+            <div id="answer-key-panel" class="answer-key-panel">
+                <div class="ak-header-title">📑 संपूर्ण उत्तर कुंजी: महत्वपूर्ण राष्ट्रीय और अंतर्राष्ट्रीय दिवस</div>
+                <div class="filter-tabs" id="ak-filter-tabs">
+                    <button class="filter-btn active-all" onclick="filterAnswerKey('all', this)">सभी (<span id="tab-all-count">100</span>)</button>
+                    <button class="filter-btn" onclick="filterAnswerKey('correct', this)">✅ सही (<span id="tab-correct-count">0</span>)</button>
+                    <button class="filter-btn" onclick="filterAnswerKey('wrong', this)">❌ गलत (<span id="tab-wrong-count">0</span>)</button>
+                    <button class="filter-btn" onclick="filterAnswerKey('skipped', this)">⏭️ छोड़े (<span id="tab-skipped-count">0</span>)</button>
+                    <button class="filter-btn" onclick="filterAnswerKey('weak', this)">⚠️ Weak (<span id="tab-weak-count">0</span>)</button>
+                </div>
+                <div class="ak-list" id="answer-key-list"></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const TOPIC_NAME = "महत्वपूर्ण राष्ट्रीय और अंतर्राष्ट्रीय दिवस";
+        const censusData = [
+            {
+                pdfNum: 1, topic: TOPIC_NAME,
+                q: "भारत में प्रतिवर्ष 'प्रवासी भारतीय दिवस' (Pravasi Bharatiya Divas) कब मनाया जाता है?",
+                options: ["9 जनवरी", "12 जनवरी", "15 जनवरी", "25 जनवरी"],
+                ans: 0,
+                explanation: "9 जनवरी 1915 को महात्मा गांधी दक्षिण अफ्रीका से भारत लौटे थे। इसी ऐतिहासिक घटना की याद में वर्ष 2003 से प्रतिवर्ष 9 जनवरी को प्रवासी भारतीय दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 2, topic: TOPIC_NAME,
+                q: "भारत में 'राष्ट्रीय युवा दिवस' (National Youth Day) किस महान व्यक्ति की जयंती पर मनाया जाता है?",
+                options: ["सुभाष चंद्र बोस", "स्वामी विवेकानंद", "भगत सिंह", "डॉ. ए.पी.जे. अब्दुल कलाम"],
+                ans: 1,
+                explanation: "भारत सरकार ने 1984 में घोषणा की थी कि स्वामी विवेकानंद के जन्मदिन यानी 12 जनवरी को प्रतिवर्ष 'राष्ट्रीय युवा दिवस' के रूप में मनाया जाएगा। वहीं, अंतर्राष्ट्रीय युवा दिवस 12 अगस्त को मनाया जाता है।"
+            },
+            {
+                pdfNum: 3, topic: TOPIC_NAME,
+                q: "भारत में प्रतिवर्ष 'राष्ट्रीय मतदाता दिवस' (National Voters' Day) कब मनाया जाता है?",
+                options: ["24 जनवरी", "25 जनवरी", "26 जनवरी", "30 जनवरी"],
+                ans: 1,
+                explanation: "25 जनवरी 1950 को भारत निर्वाचन आयोग (Election Commission of India) की स्थापना हुई थी। युवा मतदाताओं को चुनाव प्रक्रिया में भाग लेने के लिए प्रोत्साहित करने हेतु 2011 से यह दिवस मनाया जा रहा है।"
+            },
+            {
+                pdfNum: 4, topic: TOPIC_NAME,
+                q: "भारत सरकार द्वारा नेताजी सुभाष चंद्र बोस की जयंती (23 जनवरी) को किस दिवस के रूप में मनाने की घोषणा की गई है?",
+                options: ["शौर्य दिवस", "पराक्रम दिवस", "वीरता दिवस", "देशभक्ति दिवस"],
+                ans: 1,
+                explanation: "भारत सरकार ने नेताजी सुभाष चंद्र बोस के अदम्य साहस और राष्ट्र के प्रति उनकी निस्वार्थ सेवा को सम्मानित करने के लिए वर्ष 2021 से 23 जनवरी को 'पराक्रम दिवस' के रूप में मनाना शुरू किया है।"
+            },
+            {
+                pdfNum: 5, topic: TOPIC_NAME,
+                q: "भारत में 'राष्ट्रीय बालिका दिवस' (National Girl Child Day) प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["24 जनवरी", "8 मार्च", "11 अक्टूबर", "14 नवंबर"],
+                ans: 0,
+                explanation: "24 जनवरी 1966 को इंदिरा गांधी ने भारत की पहली महिला प्रधानमंत्री के रूप में शपथ ली थी। देश में बालिकाओं के अधिकारों और शिक्षा के प्रति जागरूकता बढ़ाने के लिए 2008 से यह दिन मनाया जाता है।"
+            },
+            {
+                pdfNum: 6, topic: TOPIC_NAME,
+                q: "विश्व भर में 'विश्व आर्द्रभूमि दिवस' (World Wetlands Day) कब मनाया जाता है?",
+                options: ["2 फरवरी", "4 फरवरी", "13 फरवरी", "21 फरवरी"],
+                ans: 0,
+                explanation: "2 फरवरी 1971 को ईरान के रामसर शहर में आर्द्रभूमियों (Wetlands) के संरक्षण के लिए 'रामसर कन्वेंशन' पर हस्ताक्षर किए गए थे। इसी उपलक्ष्य में यह दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 7, topic: TOPIC_NAME,
+                q: "भारत में 'राष्ट्रीय महिला दिवस' (National Women's Day) किसकी जयंती के उपलक्ष्य में 13 फरवरी को मनाया जाता है?",
+                options: ["इंदिरा गांधी", "सरोजिनी नायडू", "सावित्रीबाई फुले", "अरुणा आसफ अली"],
+                ans: 1,
+                explanation: "'भारत कोकिला' (Nightingale of India) के नाम से प्रसिद्ध सरोजिनी नायडू का जन्म 13 फरवरी 1879 को हुआ था। वे भारतीय राष्ट्रीय कांग्रेस की पहली भारतीय महिला अध्यक्ष और स्वतंत्र भारत की पहली महिला राज्यपाल थीं।"
+            },
+            {
+                pdfNum: 8, topic: TOPIC_NAME,
+                q: "'अंतर्राष्ट्रीय मातृभाषा दिवस' (International Mother Language Day) प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["21 फरवरी", "24 फरवरी", "14 सितंबर", "10 जनवरी"],
+                ans: 0,
+                explanation: "यूनेस्को (UNESCO) द्वारा 1999 में घोषित यह दिवस भाषाई और सांस्कृतिक विविधता को बढ़ावा देने के लिए मनाया जाता है। 1952 में इसी दिन ढाका में बंगाली भाषा आंदोलन के दौरान छात्रों ने शहादत दी थी।"
+            },
+            {
+                pdfNum: 9, topic: TOPIC_NAME,
+                q: "भारत में 'राष्ट्रीय विज्ञान दिवस' (National Science Day) 28 फरवरी को किस वैज्ञानिक की खोज की याद में मनाया जाता है?",
+                options: ["होमी जहांगीर भाभा", "डॉ. सी.वी. रमन", "विक्रम साराभाई", "जगदीश चंद्र बोस"],
+                ans: 1,
+                explanation: "28 फरवरी 1928 को महान भारतीय भौतिक विज्ञानी डॉ. सी.वी. रमन ने 'रमन प्रभाव' (Raman Effect) की खोज की थी, जिसके लिए उन्हें 1930 में भौतिकी का नोबेल पुरस्कार मिला।"
+            },
+            {
+                pdfNum: 10, topic: TOPIC_NAME,
+                q: "'विश्व वन्यजीव दिवस' (World Wildlife Day) प्रतिवर्ष कब मनाया जाता है?",
+                options: ["3 मार्च", "21 मार्च", "22 मार्च", "5 जून"],
+                ans: 0,
+                explanation: "3 मार्च 1973 को लुप्तप्राय वन्यजीवों और वनस्पतियों के अंतर्राष्ट्रीय व्यापार पर कन्वेंशन (CITES) को अपनाया गया था। संयुक्त राष्ट्र महासभा ने 2013 में इस दिन को विश्व वन्यजीव दिवस घोषित किया।"
+            },
+            {
+                pdfNum: 11, topic: TOPIC_NAME,
+                q: "'अंतर्राष्ट्रीय महिला दिवस' (International Women's Day) प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["8 मार्च", "15 मार्च", "22 मार्च", "24 मार्च"],
+                ans: 0,
+                explanation: "महिलाओं की सामाजिक, आर्थिक, सांस्कृतिक और राजनीतिक उपलब्धियों का जश्न मनाने तथा लैंगिक समानता के लिए संयुक्त राष्ट्र द्वारा 1975 से 8 मार्च को अंतर्राष्ट्रीय महिला दिवस मनाया जा रहा है।"
+            },
+            {
+                pdfNum: 12, topic: TOPIC_NAME,
+                q: "'विश्व उपभोक्ता अधिकार दिवस' (World Consumer Rights Day) प्रतिवर्ष कब मनाया जाता है?",
+                options: ["15 मार्च", "24 दिसंबर", "10 दिसंबर", "20 मार्च"],
+                ans: 0,
+                explanation: "15 मार्च 1962 को अमेरिकी राष्ट्रपति जॉन एफ. कैनेडी ने पहली बार उपभोक्ता अधिकारों का मुद्दा उठाया था। ध्यान रहे कि भारत में 'राष्ट्रीय उपभोक्ता दिवस' 24 दिसंबर को मनाया जाता है।"
+            },
+            {
+                pdfNum: 13, topic: TOPIC_NAME,
+                q: "'विश्व जल दिवस' (World Water Day) प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["20 मार्च", "21 मार्च", "22 मार्च", "23 मार्च"],
+                ans: 2,
+                explanation: "ताजे पानी के महत्व को उजागर करने और जल संसाधनों के सतत प्रबंधन की वकालत करने के लिए संयुक्त राष्ट्र द्वारा 1993 से प्रतिवर्ष 22 मार्च को विश्व जल दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 14, topic: TOPIC_NAME,
+                q: "भारत में 23 मार्च को 'शहीद दिवस' (Martyrs' Day) किन क्रांतिकारियों की शहादत की याद में मनाया जाता है?",
+                options: ["चंद्रशेखर आजाद और राम प्रसाद बिस्मिल", "भगत सिंह, सुखदेव और राजगुरु", "खुदीराम बोस और प्रफुल्ल चाकी", "अशफाकउल्ला खान और रोशन सिंह"],
+                ans: 1,
+                explanation: "23 मार्च 1931 को लाहौर सेंट्रल जेल में भगत सिंह, सुखदेव थापर और शिवराम राजगुरु को अंग्रेजों ने फांसी दी थी। (30 जनवरी को महात्मा गांधी की पुण्यतिथि पर भी शहीद दिवस मनाया जाता है)।"
+            },
+            {
+                pdfNum: 15, topic: TOPIC_NAME,
+                q: "'विश्व क्षय रोग (टीबी) दिवस' (World Tuberculosis Day) प्रतिवर्ष कब मनाया जाता है?",
+                options: ["4 फरवरी", "24 मार्च", "7 अप्रैल", "1 दिसंबर"],
+                ans: 1,
+                explanation: "24 मार्च 1882 को डॉ. रॉबर्ट कोच ने टीबी (तपेदिक) फैलाने वाले जीवाणु 'माइकोबैक्टीरियम ट्यूबरकुलोसिस' की खोज की घोषणा की थी। इसी दिन की याद में यह दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 16, topic: TOPIC_NAME,
+                q: "'विश्व कैंसर दिवस' (World Cancer Day) प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["4 फरवरी", "14 फरवरी", "28 फरवरी", "7 अप्रैल"],
+                ans: 0,
+                explanation: "कैंसर के बारे में जागरूकता बढ़ाने और इसकी रोकथाम, पहचान और उपचार को प्रोत्साहित करने के लिए अंतर्राष्ट्रीय कैंसर नियंत्रण संघ (UICC) द्वारा 4 फरवरी को यह दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 17, topic: TOPIC_NAME,
+                q: "भारत में 'भारतीय थल सेना दिवस' (Indian Army Day) प्रतिवर्ष कब मनाया जाता है?",
+                options: ["15 जनवरी", "8 अक्टूबर", "4 दिसंबर", "26 जुलाई"],
+                ans: 0,
+                explanation: "15 जनवरी 1949 को फील्ड मार्शल के.एम. करियप्पा ने अंतिम ब्रिटिश कमांडर-इन-चीफ जनरल फ्रांसिस बुचर से भारतीय सेना की कमान संभाली थी। वे स्वतंत्र भारत के पहले भारतीय सेना प्रमुख बने थे।"
+            },
+            {
+                pdfNum: 18, topic: TOPIC_NAME,
+                q: "'विश्व रेडियो दिवस' (World Radio Day) प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["10 फरवरी", "13 फरवरी", "20 फरवरी", "27 फरवरी"],
+                ans: 1,
+                explanation: "13 फरवरी 1946 को संयुक्त राष्ट्र रेडियो की स्थापना हुई थी। यूनेस्को ने 2011 में इस दिन को विश्व रेडियो दिवस घोषित किया था।"
+            },
+            {
+                pdfNum: 19, topic: TOPIC_NAME,
+                q: "भारत में 'केंद्रीय उत्पाद शुल्क दिवस' (Central Excise Day) प्रतिवर्ष कब मनाया जाता है?",
+                options: ["1 फरवरी", "24 फरवरी", "1 जुलाई", "28 फरवरी"],
+                ans: 1,
+                explanation: "24 फरवरी 1944 को 'केंद्रीय उत्पाद शुल्क और नमक अधिनियम' लागू किया गया था। इसी उपलक्ष्य में केंद्रीय अप्रत्यक्ष कर और सीमा शुल्क बोर्ड (CBIC) द्वारा यह दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 20, topic: TOPIC_NAME,
+                q: "'अंतर्राष्ट्रीय वन दिवस' (International Day of Forests) प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["21 मार्च", "22 मार्च", "22 अप्रैल", "5 जून"],
+                ans: 0,
+                explanation: "सभी प्रकार के वनों के महत्व के बारे में जागरूकता बढ़ाने के लिए संयुक्त राष्ट्र महासभा ने 2012 में 21 मार्च को अंतर्राष्ट्रीय वन दिवस के रूप में घोषित किया।"
+            },
+            {
+                pdfNum: 21, topic: TOPIC_NAME,
+                q: "'विश्व मौसम विज्ञान दिवस' (World Meteorological Day) प्रतिवर्ष कब मनाया जाता है?",
+                options: ["21 मार्च", "22 मार्च", "23 मार्च", "24 मार्च"],
+                ans: 2,
+                explanation: "23 मार्च 1950 को विश्व मौसम विज्ञान संगठन (WMO) की स्थापना हुई थी। इसी स्थापना दिवस की याद में प्रतिवर्ष यह दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 22, topic: TOPIC_NAME,
+                q: "'विश्व हिंदी दिवस' (World Hindi Day) प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["10 जनवरी", "14 सितंबर", "21 फरवरी", "26 जनवरी"],
+                ans: 0,
+                explanation: "10 जनवरी 1975 को नागपुर में पहला विश्व हिंदी सम्मेलन आयोजित किया गया था। विश्व स्तर पर हिंदी के प्रचार-प्रसार के लिए 2006 से यह दिवस मनाया जा रहा है (राष्ट्रीय हिंदी दिवस 14 सितंबर को होता है)।"
+            },
+            {
+                pdfNum: 23, topic: TOPIC_NAME,
+                q: "भारत में 'राष्ट्रीय स्टार्टअप दिवस' (National Startup Day) किस तिथि को मनाने की घोषणा की गई है?",
+                options: ["12 जनवरी", "16 जनवरी", "23 जनवरी", "25 जनवरी"],
+                ans: 1,
+                explanation: "16 जनवरी 2016 को भारत सरकार द्वारा 'स्टार्टअप इंडिया' पहल की शुरुआत की गई थी। देश में नवाचार और उद्यमिता को बढ़ावा देने के लिए 2022 से 16 जनवरी को राष्ट्रीय स्टार्टअप दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 24, topic: TOPIC_NAME,
+                q: "'विश्व गौरैया दिवस' (World Sparrow Day) प्रतिवर्ष कब मनाया जाता है?",
+                options: ["3 मार्च", "20 मार्च", "22 मार्च", "5 जून"],
+                ans: 1,
+                explanation: "घरेलू गौरैया (House Sparrow) की घटती संख्या के प्रति जागरूकता फैलाने और इसके संरक्षण के लिए नेचर फॉरएवर सोसाइटी (भारत) की पहल पर 2010 से 20 मार्च को यह दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 25, topic: TOPIC_NAME,
+                q: "भारत में 'राष्ट्रीय टीकाकरण दिवस' (National Vaccination Day) प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["16 मार्च", "24 मार्च", "7 अप्रैल", "10 नवंबर"],
+                ans: 0,
+                explanation: "16 मार्च 1995 को भारत में पल्स पोलियो टीकाकरण कार्यक्रम के तहत ओरल पोलियो वैक्सीन की पहली खुराक दी गई थी। इसी ऐतिहासिक उपलब्धि की याद में यह दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 26, topic: TOPIC_NAME,
+                q: "'विश्व स्वास्थ्य दिवस' (World Health Day) प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["4 अप्रैल", "7 अप्रैल", "14 अप्रैल", "22 अप्रैल"],
+                ans: 1,
+                explanation: "7 अप्रैल 1948 को विश्व स्वास्थ्य संगठन (WHO) की स्थापना हुई थी। इसी स्थापना दिवस के उपलक्ष्य में 1950 से प्रतिवर्ष 7 अप्रैल को विश्व स्वास्थ्य दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 27, topic: TOPIC_NAME,
+                q: "'विश्व होम्योपैथी दिवस' (World Homeopathy Day) 10 अप्रैल को किसकी जयंती पर मनाया जाता है?",
+                options: ["डॉ. सैमुअल हैनीमैन", "डॉ. एडवर्ड जेनर", "डॉ. लुई पाश्चर", "डॉ. अलेक्जेंडर फ्लेमिंग"],
+                ans: 0,
+                explanation: "होम्योपैथी के संस्थापक और जर्मन चिकित्सक डॉ. क्रिश्चियन फ्रेडरिक सैमुअल हैनीमैन की जयंती (10 अप्रैल 1755) के उपलक्ष्य में प्रतिवर्ष विश्व होम्योपैथी दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 28, topic: TOPIC_NAME,
+                q: "'विश्व विरासत दिवस' (World Heritage Day) प्रतिवर्ष कब मनाया जाता है?",
+                options: ["18 अप्रैल", "22 अप्रैल", "18 मई", "27 सितंबर"],
+                ans: 0,
+                explanation: "मानव विरासत को संरक्षित करने और सांस्कृतिक स्थलों के महत्व के प्रति जागरूकता फैलाने के लिए यूनेस्को (UNESCO) द्वारा 1983 में 18 अप्रैल को 'स्मारकों और स्थलों के लिए अंतर्राष्ट्रीय दिवस' (विश्व विरासत दिवस) घोषित किया गया।"
+            },
+            {
+                pdfNum: 29, topic: TOPIC_NAME,
+                q: "भारत में 'राष्ट्रीय सिविल सेवा दिवस' (National Civil Services Day) प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["15 अप्रैल", "21 अप्रैल", "24 अप्रैल", "11 मई"],
+                ans: 1,
+                explanation: "21 अप्रैल 1947 को स्वतंत्र भारत के पहले गृह मंत्री सरदार वल्लभभाई पटेल ने दिल्ली के मेटकाफ हाउस में प्रशासनिक सेवा अधिकारियों के पहले बैच को संबोधित करते हुए सिविल सेवकों को 'भारत का स्टील फ्रेम' (Steel Frame of India) कहा था।"
+            },
+            {
+                pdfNum: 30, topic: TOPIC_NAME,
+                q: "'विश्व पृथ्वी दिवस' (World Earth Day) प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["22 मार्च", "22 अप्रैल", "22 मई", "5 जून"],
+                ans: 1,
+                explanation: "पर्यावरण संरक्षण के लिए समर्थन प्रदर्शित करने हेतु 1970 से प्रतिवर्ष 22 अप्रैल को विश्व पृथ्वी दिवस मनाया जाता है। 1970 के इस आंदोलन ने आधुनिक पर्यावरण आंदोलन की शुरुआत की थी।"
+            },
+            {
+                pdfNum: 31, topic: TOPIC_NAME,
+                q: "भारत में 'राष्ट्रीय पंचायती राज दिवस' (National Panchayati Raj Day) प्रतिवर्ष कब मनाया जाता है?",
+                options: ["24 अप्रैल", "2 अक्टूबर", "26 नवंबर", "14 नवंबर"],
+                ans: 0,
+                explanation: "73वां संविधान संशोधन अधिनियम, 1992 जो 24 अप्रैल 1993 को लागू हुआ था, उसके माध्यम से पंचायती राज संस्थाओं को संवैधानिक दर्जा दिया गया। 2010 से प्रतिवर्ष 24 अप्रैल को यह दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 32, topic: TOPIC_NAME,
+                q: "'विश्व मलेरिया दिवस' (World Malaria Day) प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["7 अप्रैल", "25 अप्रैल", "8 मई", "16 मई"],
+                ans: 1,
+                explanation: "मलेरिया को नियंत्रित करने और इसके उन्मूलन के वैश्विक प्रयासों को पहचान देने के लिए विश्व स्वास्थ्य संगठन (WHO) द्वारा 2007 से प्रतिवर्ष 25 अप्रैल को विश्व मलेरिया दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 33, topic: TOPIC_NAME,
+                q: "'विश्व बौद्धिक संपदा दिवस' (World Intellectual Property Day) प्रतिवर्ष कब मनाया जाता है?",
+                options: ["23 अप्रैल", "26 अप्रैल", "1 मई", "3 मई"],
+                ans: 1,
+                explanation: "26 अप्रैल 1970 को विश्व बौद्धिक संपदा संगठन (WIPO) की स्थापना करने वाला कन्वेंशन लागू हुआ था। नवाचार और रचनात्मकता में बौद्धिक संपदा अधिकारों की भूमिका को उजागर करने के लिए यह दिन मनाया जाता है।"
+            },
+            {
+                pdfNum: 34, topic: TOPIC_NAME,
+                q: "'अंतर्राष्ट्रीय श्रम दिवस' या 'मई दिवस' (International Labour Day) प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["1 मई", "3 मई", "8 मई", "11 मई"],
+                ans: 0,
+                explanation: "1886 में अमेरिका के शिकागो में काम के घंटे प्रतिदिन 8 घंटे तय करने की मांग को लेकर हुए ऐतिहासिक मजदूर आंदोलन (हेमार्केट घटना) की स्मृति में 1 मई को अंतर्राष्ट्रीय श्रम दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 35, topic: TOPIC_NAME,
+                q: "'विश्व प्रेस स्वतंत्रता दिवस' (World Press Freedom Day) प्रतिवर्ष कब मनाया जाता है?",
+                options: ["1 मई", "3 मई", "16 नवंबर", "24 मई"],
+                ans: 1,
+                explanation: "1991 में यूनेस्को द्वारा की गई 'विंडहोक घोषणा' (Windhoek Declaration) की वर्षगांठ के उपलक्ष्य में संयुक्त राष्ट्र महासभा ने 1993 में 3 मई को विश्व प्रेस स्वतंत्रता दिवस घोषित किया।"
+            },
+            {
+                pdfNum: 36, topic: TOPIC_NAME,
+                q: "'विश्व रेड क्रॉस दिवस' (World Red Cross Day) 8 मई को किसकी जयंती के उपलक्ष्य में मनाया जाता है?",
+                options: ["हेनरी ड्यूनेंट", "फ्लोरेंस नाइटिंगेल", "अल्फ्रेड नोबेल", "मदर टेरेसा"],
+                ans: 0,
+                explanation: "रेड क्रॉस की अंतर्राष्ट्रीय समिति (ICRC) के संस्थापक और पहले नोबेल शांति पुरस्कार विजेता जीन हेनरी ड्यूनेंट का जन्म 8 मई 1828 को हुआ था। उन्हीं के सम्मान में यह दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 37, topic: TOPIC_NAME,
+                q: "भारत में 'राष्ट्रीय प्रौद्योगिकी दिवस' (National Technology Day) 11 मई को किस ऐतिहासिक उपलब्धि की याद में मनाया जाता है?",
+                options: ["आर्यभट्ट उपग्रह के प्रक्षेपण", "पोखरण-II परमाणु परीक्षण (ऑपरेशन शक्ति)", "चंद्रयान-1 के प्रक्षेपण", "मंगलयान के प्रक्षेपण"],
+                ans: 1,
+                explanation: "11 मई 1998 को भारत ने राजस्थान के पोखरण में 'ऑपरेशन शक्ति' के तहत सफल परमाणु परीक्षण किया था। इसी दिन स्वदेशी विमान 'हंस-3' ने भी पहली उड़ान भरी थी।"
+            },
+            {
+                pdfNum: 38, topic: TOPIC_NAME,
+                q: "'अंतर्राष्ट्रीय नर्स दिवस' (International Nurses Day) 12 मई को किसके जन्मदिन के उपलक्ष्य में मनाया जाता है?",
+                options: ["फ्लोरेंस नाइटिंगेल", "क्लारा बार्टन", "मदर टेरेसा", "एनी बेसेंट"],
+                ans: 0,
+                explanation: "आधुनिक नर्सिंग की संस्थापक फ्लोरेंस नाइटिंगेल ('लेडी विद द लैंप') का जन्म 12 मई 1820 को हुआ था। स्वास्थ्य सेवा में नर्सों के योगदान को सम्मानित करने के लिए यह दिन मनाया जाता है।"
+            },
+            {
+                pdfNum: 39, topic: TOPIC_NAME,
+                q: "भारत में 21 मई को किस दिवस के रूप में मनाया जाता है?",
+                options: ["राष्ट्रीय सद्भावना दिवस", "राष्ट्रीय आतंकवाद विरोधी दिवस", "राष्ट्रीय एकता दिवस", "राष्ट्रीय सुरक्षा दिवस"],
+                ans: 1,
+                explanation: "21 मई 1991 को तमिलनाडु के श्रीपेरंबदूर में एक आतंकवादी हमले में भारत के पूर्व प्रधानमंत्री राजीव गांधी की हत्या कर दी गई थी। आतंकवाद के खिलाफ जागरूकता फैलाने के लिए यह दिन मनाया जाता है।"
+            },
+            {
+                pdfNum: 40, topic: TOPIC_NAME,
+                q: "'अंतर्राष्ट्रीय जैव विविधता दिवस' (International Day for Biological Diversity) प्रतिवर्ष कब मनाया जाता है?",
+                options: ["22 मार्च", "22 अप्रैल", "22 मई", "5 जून"],
+                ans: 2,
+                explanation: "22 मई 1992 को नैरोबी में जैविक विविधता पर कन्वेंशन (CBD) के पाठ को अपनाया गया था। जैव विविधता के मुद्दों के प्रति समझ और जागरूकता बढ़ाने के लिए यह दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 41, topic: TOPIC_NAME,
+                q: "'विश्व तंबाकू निषेध दिवस' (World No Tobacco Day) प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["31 मई", "14 जून", "26 जून", "4 फरवरी"],
+                ans: 0,
+                explanation: "तंबाकू के सेवन से होने वाले स्वास्थ्य खतरों और बीमारियों के प्रति लोगों को जागरूक करने के लिए विश्व स्वास्थ्य संगठन (WHO) द्वारा 1987 से प्रतिवर्ष 31 मई को यह दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 42, topic: TOPIC_NAME,
+                q: "'विश्व दुग्ध दिवस' (World Milk Day) प्रतिवर्ष कब मनाया जाता है?",
+                options: ["1 जून", "26 नवंबर", "16 अक्टूबर", "5 जून"],
+                ans: 0,
+                explanation: "वैश्विक भोजन के रूप में दूध के महत्व को पहचानने और डेयरी क्षेत्र का जश्न मनाने के लिए संयुक्त राष्ट्र के खाद्य और कृषि संगठन (FAO) द्वारा 2001 से 1 जून को विश्व दुग्ध दिवस मनाया जाता है (भारत में राष्ट्रीय दुग्ध दिवस 26 नवंबर को होता है)।"
+            },
+            {
+                pdfNum: 43, topic: TOPIC_NAME,
+                q: "'विश्व पर्यावरण दिवस' (World Environment Day) प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["22 अप्रैल", "5 जून", "16 सितंबर", "2 दिसंबर"],
+                ans: 1,
+                explanation: "5 जून 1972 को स्टॉकहोम में मानव पर्यावरण पर संयुक्त राष्ट्र सम्मेलन की शुरुआत हुई थी। पर्यावरण संरक्षण के प्रति वैश्विक जागरूकता बढ़ाने के लिए 1973 से प्रतिवर्ष 5 जून को यह दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 44, topic: TOPIC_NAME,
+                q: "'विश्व महासागर दिवस' (World Oceans Day) प्रतिवर्ष कब मनाया जाता है?",
+                options: ["5 जून", "8 जून", "14 जून", "21 जून"],
+                ans: 1,
+                explanation: "मानव जीवन में महासागरों की भूमिका और उनके संरक्षण की आवश्यकता के प्रति जागरूकता बढ़ाने के लिए संयुक्त राष्ट्र द्वारा 2008 में 8 जून को विश्व महासागर दिवस के रूप में मान्यता दी गई।"
+            },
+            {
+                pdfNum: 45, topic: TOPIC_NAME,
+                q: "'विश्व बाल श्रम निषेध दिवस' (World Day Against Child Labour) प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["12 जून", "20 नवंबर", "14 नवंबर", "24 जनवरी"],
+                ans: 0,
+                explanation: "बाल श्रम को समाप्त करने के लिए वैश्विक आंदोलन को गति देने हेतु अंतर्राष्ट्रीय श्रम संगठन (ILO) द्वारा वर्ष 2002 में 12 जून को विश्व बाल श्रम निषेध दिवस की शुरुआत की गई।"
+            },
+            {
+                pdfNum: 46, topic: TOPIC_NAME,
+                q: "'विश्व रक्तदाता दिवस' (World Blood Donor Day) 14 जून को किस वैज्ञानिक की जयंती पर मनाया जाता है?",
+                options: ["कार्ल लैंडस्टीनर", "विलियम हार्वे", "रॉबर्ट कोच", "जोनास साल्क"],
+                ans: 0,
+                explanation: "मानव रक्त समूह (ABO Blood Group System) की खोज करने वाले नोबेल पुरस्कार विजेता वैज्ञानिक कार्ल लैंडस्टीनर का जन्म 14 जून 1868 को हुआ था। सुरक्षित रक्तदान के प्रति जागरूकता के लिए यह दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 47, topic: TOPIC_NAME,
+                q: "'अंतर्राष्ट्रीय योग दिवस' (International Day of Yoga) प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["5 जून", "21 जून", "29 जून", "11 जुलाई"],
+                ans: 1,
+                explanation: "भारत के प्रस्ताव पर संयुक्त राष्ट्र महासभा ने दिसंबर 2014 में 21 जून (जो उत्तरी गोलार्ध में वर्ष का सबसे लंबा दिन होता है) को अंतर्राष्ट्रीय योग दिवस घोषित किया। पहला योग दिवस 21 जून 2015 को मनाया गया था।"
+            },
+            {
+                pdfNum: 48, topic: TOPIC_NAME,
+                q: "भारत में 'राष्ट्रीय सांख्यिकी दिवस' (National Statistics Day) 29 जून को किसकी जयंती के उपलक्ष्य में मनाया जाता है?",
+                options: ["डॉ. सी.आर. राव", "प्रो. पी.सी. महालनोबिस", "डॉ. एम.एस. स्वामीनाथन", "प्रो. अमर्त्य सेन"],
+                ans: 1,
+                explanation: "भारतीय सांख्यिकी के जनक और द्वितीय पंचवर्षीय योजना के वास्तुकार प्रो. प्रशांत चंद्र महालनोबिस की जयंती (29 जून 1893) के उपलक्ष्य में वर्ष 2007 से यह दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 49, topic: TOPIC_NAME,
+                q: "'विश्व पुस्तक एवं कॉपीराइट दिवस' (World Book and Copyright Day) प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["23 अप्रैल", "26 अप्रैल", "8 सितंबर", "14 नवंबर"],
+                ans: 0,
+                explanation: "पढ़ने, प्रकाशन और कॉपीराइट को बढ़ावा देने के लिए यूनेस्को (UNESCO) द्वारा 1995 से 23 अप्रैल को यह दिवस मनाया जाता है। यह तिथि विलियम शेक्सपियर और मिगुएल डी सर्वेंट्स जैसे महान लेखकों से जुड़ी है।"
+            },
+            {
+                pdfNum: 50, topic: TOPIC_NAME,
+                q: "भारत में 'राष्ट्रीय समुद्री दिवस' (National Maritime Day) प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["5 अप्रैल", "8 जून", "4 दिसंबर", "21 नवंबर"],
+                ans: 0,
+                explanation: "5 अप्रैल 1919 को सिंधिया स्टीम नेविगेशन कंपनी का पहला भारतीय स्वामित्व वाला जहाज 'एसएस लॉयल्टी' (SS Loyalty) मुंबई से लंदन की यात्रा पर रवाना हुआ था। इसी ऐतिहासिक घटना की याद में 1964 से यह दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 51, topic: TOPIC_NAME,
+                q: "भारत में 'राष्ट्रीय चिकित्सक दिवस' (National Doctors' Day) 1 जुलाई को किस प्रसिद्ध चिकित्सक की जयंती पर मनाया जाता है?",
+                options: ["डॉ. बिधान चंद्र रॉय", "डॉ. होमी जहांगीर भाभा", "डॉ. एम.एस. स्वामीनाथन", "डॉ. वर्गीज कुरियन"],
+                ans: 0,
+                explanation: "भारत रत्न से सम्मानित महान चिकित्सक और पश्चिम बंगाल के दूसरे मुख्यमंत्री डॉ. बिधान चंद्र रॉय का जन्म और मृत्यु दोनों 1 जुलाई (1882–1962) को हुए थे। उन्हीं के सम्मान में यह दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 52, topic: TOPIC_NAME,
+                q: "भारत में 'वस्तु एवं सेवा कर (GST) दिवस' प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["1 अप्रैल", "1 जुलाई", "24 जुलाई", "8 नवंबर"],
+                ans: 1,
+                explanation: "देश में 'एक राष्ट्र, एक कर' प्रणाली के तहत 1 जुलाई 2017 को वस्तु एवं सेवा कर (GST) लागू किया गया था। इसी ऐतिहासिक सुधार की याद में प्रतिवर्ष 1 जुलाई को GST दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 53, topic: TOPIC_NAME,
+                q: "'विश्व जनसंख्या दिवस' (World Population Day) प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["1 जुलाई", "11 जुलाई", "26 जुलाई", "12 अगस्त"],
+                ans: 1,
+                explanation: "11 जुलाई 1987 को विश्व की जनसंख्या 5 अरब के आंकड़े तक पहुंची थी। बढ़ती जनसंख्या से जुड़ी चुनौतियों के प्रति जागरूकता फैलाने के लिए संयुक्त राष्ट्र द्वारा 1989 से यह दिवस मनाया जा रहा है।"
+            },
+            {
+                pdfNum: 54, topic: TOPIC_NAME,
+                q: "भारत में 'कारगिल विजय दिवस' (Kargil Vijay Diwas) प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["26 जुलाई", "15 अगस्त", "16 दिसंबर", "4 दिसंबर"],
+                ans: 0,
+                explanation: "26 जुलाई 1999 को भारतीय सेना ने 'ऑपरेशन विजय' के तहत कारगिल की पहाड़ियों से पाकिस्तानी घुसपैठियों को खदेड़ कर पूर्ण विजय प्राप्त की थी। शहीद सैनिकों की स्मृति में यह दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 55, topic: TOPIC_NAME,
+                q: "'अंतर्राष्ट्रीय बाघ दिवस' (International Tiger Day) प्रतिवर्ष कब मनाया जाता है?",
+                options: ["3 मार्च", "29 जुलाई", "10 अगस्त", "12 अगस्त"],
+                ans: 1,
+                explanation: "वर्ष 2010 में रूस के सेंट पीटर्सबर्ग में आयोजित बाघ शिखर सम्मेलन में बाघों के संरक्षण के प्रति जागरूकता बढ़ाने के लिए 29 जुलाई को अंतर्राष्ट्रीय बाघ दिवस मनाने का निर्णय लिया गया था।"
+            },
+            {
+                pdfNum: 56, topic: TOPIC_NAME,
+                q: "'हिरोशिमा दिवस' (Hiroshima Day) प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["6 अगस्त", "9 अगस्त", "15 अगस्त", "24 अक्टूबर"],
+                ans: 0,
+                explanation: "द्वितीय विश्व युद्ध के दौरान 6 अगस्त 1945 को अमेरिका ने जापान के हिरोशिमा शहर पर 'लिटिल बॉय' नामक पहला परमाणु बम गिराया था। जबकि 9 अगस्त 1945 को नागासाकी पर 'फैट मैन' गिराया गया था।"
+            },
+            {
+                pdfNum: 57, topic: TOPIC_NAME,
+                q: "भारत में 'राष्ट्रीय हथकरघा दिवस' (National Handloom Day) प्रतिवर्ष 7 अगस्त को किस आंदोलन की याद में मनाया जाता है?",
+                options: ["असहयोग आंदोलन", "स्वदेशी आंदोलन", "भारत छोड़ो आंदोलन", "सविनय अवज्ञा आंदोलन"],
+                ans: 1,
+                explanation: "7 अगस्त 1905 को कलकत्ता टाउन हॉल में स्वदेशी आंदोलन की औपचारिक शुरुआत हुई थी, जिसमें विदेशी वस्तुओं के बहिष्कार और स्वदेशी उत्पादों को अपनाने का आह्वान किया गया था। 2015 से यह दिवस मनाया जा रहा है।"
+            },
+            {
+                pdfNum: 58, topic: TOPIC_NAME,
+                q: "भारत में 'राष्ट्रीय भाला फेंक दिवस' (National Javelin Throw Day) किस तिथि को मनाने की घोषणा की गई है?",
+                options: ["7 अगस्त", "29 अगस्त", "23 जनवरी", "16 जनवरी"],
+                ans: 0,
+                explanation: "7 अगस्त 2021 को टोक्यो ओलंपिक में नीरज चोपड़ा ने भाला फेंक (Javelin Throw) में भारत के लिए एथलेटिक्स का पहला स्वर्ण पदक जीता था। इस ऐतिहासिक उपलब्धि के सम्मान में एथलेटिक्स फेडरेशन ऑफ इंडिया ने 7 अगस्त को यह दिवस घोषित किया।"
+            },
+            {
+                pdfNum: 59, topic: TOPIC_NAME,
+                q: "'विश्व जैव ईंधन दिवस' (World Biofuel Day) प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["10 अगस्त", "12 अगस्त", "16 सितंबर", "14 दिसंबर"],
+                ans: 0,
+                explanation: "10 अगस्त 1893 को सर रुडोल्फ डीजल ने पहली बार मूंगफली के तेल से यांत्रिक इंजन सफलतापूर्वक चलाया था। पारंपरिक जीवाश्म ईंधन के विकल्पों के प्रति जागरूकता के लिए यह दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 60, topic: TOPIC_NAME,
+                q: "'अंतर्राष्ट्रीय युवा दिवस' (International Youth Day) प्रतिवर्ष कब मनाया जाता है?",
+                options: ["12 जनवरी", "12 अगस्त", "19 अगस्त", "5 सितंबर"],
+                ans: 1,
+                explanation: "संयुक्त राष्ट्र महासभा ने 1999 में 12 अगस्त को अंतर्राष्ट्रीय युवा दिवस घोषित किया था (जबकि भारत में राष्ट्रीय युवा दिवस 12 जनवरी को स्वामी विवेकानंद की जयंती पर मनाया जाता है)। इसके अलावा 12 अगस्त को 'विश्व हाथी दिवस' भी मनाया जाता है।"
+            },
+            {
+                pdfNum: 61, topic: TOPIC_NAME,
+                q: "भारत सरकार द्वारा किस तिथि को 'विभाजन विभीषिका स्मृति दिवस' (Partition Horrors Remembrance Day) घोषित किया गया है?",
+                options: ["14 अगस्त", "15 अगस्त", "26 जनवरी", "30 जनवरी"],
+                ans: 0,
+                explanation: "वर्ष 1947 में देश के विभाजन के दौरान लोगों द्वारा झेले गए दर्द, पीड़ा और बलिदान को याद करने के लिए भारत सरकार ने 2021 में 14 अगस्त को 'विभाजन विभीषिका स्मृति दिवस' मनाने की घोषणा की।"
+            },
+            {
+                pdfNum: 62, topic: TOPIC_NAME,
+                q: "भारत में 'राष्ट्रीय खेल दिवस' (National Sports Day) 29 अगस्त को किस महान खिलाड़ी की जयंती पर मनाया जाता है?",
+                options: ["मिल्खा सिंह", "मेजर ध्यानचंद", "कपिल देव", "के.डी. जाधव"],
+                ans: 1,
+                explanation: "'हॉकी के जादूगर' के नाम से मशहूर मेजर ध्यानचंद का जन्म 29 अगस्त 1905 को प्रयागराज (इलाहाबाद) में हुआ था। उनकी कप्तानी में भारत ने 1928, 1932 और 1936 ओलंपिक में स्वर्ण पदक जीते थे।"
+            },
+            {
+                pdfNum: 63, topic: TOPIC_NAME,
+                q: "भारत में 'शिक्षक दिवस' (Teachers' Day) 5 सितंबर को किसके जन्मदिन के उपलक्ष्य में मनाया जाता है?",
+                options: ["डॉ. सर्वपल्ली राधाकृष्णन", "डॉ. राजेंद्र प्रसाद", "मौलाना अबुल कलाम आजाद", "डॉ. ए.पी.जे. अब्दुल कलाम"],
+                ans: 0,
+                explanation: "भारत के पहले उपराष्ट्रपति और दूसरे राष्ट्रपति तथा महान दार्शनिक डॉ. सर्वपल्ली राधाकृष्णन का जन्म 5 सितंबर 1888 को हुआ था। 1962 से यह दिवस मनाया जा रहा है (विश्व शिक्षक दिवस 5 अक्टूबर को होता है)।"
+            },
+            {
+                pdfNum: 64, topic: TOPIC_NAME,
+                q: "'अंतर्राष्ट्रीय साक्षरता दिवस' (International Literacy Day) प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["5 सितंबर", "8 सितंबर", "14 सितंबर", "21 फरवरी"],
+                ans: 1,
+                explanation: "व्यक्तियों, समुदायों और समाजों के लिए साक्षरता के महत्व को उजागर करने के लिए यूनेस्को (UNESCO) द्वारा 1966 में घोषित और 1967 से प्रतिवर्ष 8 सितंबर को यह दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 65, topic: TOPIC_NAME,
+                q: "भारत में 'हिंदी दिवस' (National Hindi Diwas) प्रतिवर्ष 14 सितंबर को क्यों मनाया जाता है?",
+                options: ["इस दिन पहला हिंदी समाचार पत्र प्रकाशित हुआ था", "14 सितंबर 1949 को संविधान सभा ने हिंदी को राजभाषा के रूप में अपनाया था", "इस दिन पहला विश्व हिंदी सम्मेलन हुआ था", "इस दिन मुंशी प्रेमचंद का जन्म हुआ था"],
+                ans: 1,
+                explanation: "14 सितंबर 1949 को भारतीय संविधान सभा ने देवनागरी लिपि में लिखी हिंदी को भारत संघ की राजभाषा (Official Language) के रूप में स्वीकार किया था (अनुच्छेद 343)। पहला हिंदी दिवस 1953 में मनाया गया था।"
+            },
+            {
+                pdfNum: 66, topic: TOPIC_NAME,
+                q: "भारत में 'अभियंता दिवस' (Engineers' Day) 15 सितंबर को किसकी जयंती पर मनाया जाता है?",
+                options: ["डॉ. होमी भाभा", "सर मोक्षगुंडम विश्वेश्वरैया", "ई. श्रीधरन", "सतीश धवन"],
+                ans: 1,
+                explanation: "भारत रत्न से सम्मानित महान सिविल इंजीनियर और मैसूर के दीवान रहे सर एम. विश्वेश्वरैया का जन्म 15 सितंबर 1861 को कर्नाटक में हुआ था। उन्हीं की स्मृति में यह दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 67, topic: TOPIC_NAME,
+                q: "'विश्व ओजोन दिवस' (World Ozone Day) प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["5 जून", "16 सितंबर", "22 अप्रैल", "2 दिसंबर"],
+                ans: 1,
+                explanation: "16 सितंबर 1987 को ओजोन परत को नुकसान पहुंचाने वाले पदार्थों पर नियंत्रण के लिए 'मॉन्ट्रियल प्रोटोकॉल' (Montreal Protocol) पर हस्ताक्षर किए गए थे। इसी उपलक्ष्य में 1995 से यह दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 68, topic: TOPIC_NAME,
+                q: "'अंतर्राष्ट्रीय शांति दिवस' (International Day of Peace) प्रतिवर्ष कब मनाया जाता है?",
+                options: ["21 सितंबर", "2 अक्टूबर", "24 अक्टूबर", "10 दिसंबर"],
+                ans: 0,
+                explanation: "सभी देशों और लोगों के बीच शांति के आदर्शों को मजबूत करने के लिए संयुक्त राष्ट्र महासभा द्वारा 1981 में स्थापित यह दिवस प्रतिवर्ष 21 सितंबर को मनाया जाता है।"
+            },
+            {
+                pdfNum: 69, topic: TOPIC_NAME,
+                q: "'विश्व पर्यटन दिवस' (World Tourism Day) प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["25 जनवरी", "27 सितंबर", "18 अप्रैल", "5 जून"],
+                ans: 1,
+                explanation: "27 सितंबर 1970 को संयुक्त राष्ट्र विश्व पर्यटन संगठन (UNWTO) के विधान (Statutes) को अपनाया गया था। इसी के उपलक्ष्य में 1980 से प्रतिवर्ष विश्व पर्यटन दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 70, topic: TOPIC_NAME,
+                q: "'विश्व रेबीज दिवस' (World Rabies Day) 28 सितंबर को किस वैज्ञानिक की पुण्यतिथि पर मनाया जाता है?",
+                options: ["लुई पाश्चर", "एडवर्ड जेनर", "रॉबर्ट कोच", "जोनास साल्क"],
+                ans: 0,
+                explanation: "रेबीज का पहला प्रभावी टीका विकसित करने वाले प्रसिद्ध फ्रांसीसी रसायनज्ञ और सूक्ष्मजीवविज्ञानी लुई पाश्चर का निधन 28 सितंबर 1895 को हुआ था। उन्हीं की स्मृति में यह दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 71, topic: TOPIC_NAME,
+                q: "'विश्व हृदय दिवस' (World Heart Day) प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["7 अप्रैल", "29 सितंबर", "14 नवंबर", "1 दिसंबर"],
+                ans: 1,
+                explanation: "हृदय रोगों (Cardiovascular Diseases) की रोकथाम और स्वस्थ जीवनशैली के प्रति जागरूकता फैलाने के लिए वर्ल्ड हार्ट फेडरेशन द्वारा प्रतिवर्ष 29 सितंबर को विश्व हृदय दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 72, topic: TOPIC_NAME,
+                q: "भारत में 'राष्ट्रीय अंत्योदय दिवस' (Antyodaya Diwas) 25 सितंबर को किस नेता की जयंती पर मनाया जाता है?",
+                options: ["पंडित दीनदयाल उपाध्याय", "अटल बिहारी वाजपेयी", "डॉ. श्यामा प्रसाद मुखर्जी", "लाल बहादुर शास्त्री"],
+                ans: 0,
+                explanation: "समाज के अंतिम पंक्ति के व्यक्ति के उत्थान ('अंत्योदय') का विचार देने वाले पंडित दीनदयाल उपाध्याय की जयंती (25 सितंबर) के उपलक्ष्य में भारत सरकार द्वारा 2014 से यह दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 73, topic: TOPIC_NAME,
+                q: "'अंतर्राष्ट्रीय लोकतंत्र दिवस' (International Day of Democracy) प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["15 सितंबर", "26 नवंबर", "10 दिसंबर", "24 अक्टूबर"],
+                ans: 0,
+                explanation: "विश्व में लोकतंत्र की स्थिति की समीक्षा करने और लोकतांत्रिक मूल्यों को बढ़ावा देने के लिए संयुक्त राष्ट्र महासभा द्वारा 2007 में 15 सितंबर को अंतर्राष्ट्रीय लोकतंत्र दिवस घोषित किया गया।"
+            },
+            {
+                pdfNum: 74, topic: TOPIC_NAME,
+                q: "'अंतर्राष्ट्रीय नेल्सन मंडेला दिवस' (Nelson Mandela International Day) प्रतिवर्ष कब मनाया जाता है?",
+                options: ["18 जुलाई", "2 अक्टूबर", "10 दिसंबर", "21 मार्च"],
+                ans: 0,
+                explanation: "दक्षिण अफ्रीका के पूर्व राष्ट्रपति और रंगभेद विरोधी नेता नेल्सन मंडेला के जन्मदिन (18 जुलाई) के सम्मान में संयुक्त राष्ट्र द्वारा 2009 में यह दिवस घोषित किया गया।"
+            },
+            {
+                pdfNum: 75, topic: TOPIC_NAME,
+                q: "'विश्व मानवतावादी दिवस' (World Humanitarian Day) प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["8 मई", "19 अगस्त", "24 अक्टूबर", "10 दिसंबर"],
+                ans: 1,
+                explanation: "19 अगस्त 2003 को इराक के बगदाद में कैनाल होटल पर हुए बम हमले में संयुक्त राष्ट्र के 22 मानवतावादी सहायता कर्मी मारे गए थे। मानवीय कार्यों में लगे कर्मियों के सम्मान में 2009 से यह दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 76, topic: TOPIC_NAME,
+                q: "संयुक्त राष्ट्र द्वारा महात्मा गांधी की जयंती (2 अक्टूबर) को किस अंतर्राष्ट्रीय दिवस के रूप में घोषित किया गया है?",
+                options: ["अंतर्राष्ट्रीय शांति दिवस", "अंतर्राष्ट्रीय अहिंसा दिवस", "अंतर्राष्ट्रीय सद्भावना दिवस", "अंतर्राष्ट्रीय सहिष्णुता दिवस"],
+                ans: 1,
+                explanation: "संयुक्त राष्ट्र महासभा ने 15 जून 2007 को एक प्रस्ताव पारित कर महात्मा गांधी के जन्मदिन (2 अक्टूबर) को 'अंतर्राष्ट्रीय अहिंसा दिवस' (International Day of Non-Violence) घोषित किया।"
+            },
+            {
+                pdfNum: 77, topic: TOPIC_NAME,
+                q: "भारत में 'भारतीय वायु सेना दिवस' (Indian Air Force Day) प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["15 जनवरी", "8 अक्टूबर", "4 दिसंबर", "7 दिसंबर"],
+                ans: 1,
+                explanation: "8 अक्टूबर 1932 को भारतीय वायु सेना की स्थापना हुई थी। इसी स्थापना दिवस के उपलक्ष्य में प्रतिवर्ष गाजियाबाद के हिंडन एयरबेस सहित देश भर में वायु सेना दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 78, topic: TOPIC_NAME,
+                q: "'विश्व छात्र दिवस' (World Students' Day) 15 अक्टूबर को किस महान भारतीय वैज्ञानिक और पूर्व राष्ट्रपति की जयंती पर मनाया जाता है?",
+                options: ["डॉ. सी.वी. रमन", "डॉ. ए.पी.जे. अब्दुल कलाम", "डॉ. सर्वपल्ली राधाकृष्णन", "डॉ. राजेंद्र प्रसाद"],
+                ans: 1,
+                explanation: "'मिसाइल मैन ऑफ इंडिया' और भारत के 11वें राष्ट्रपति डॉ. ए.पी.जे. अब्दुल कलाम का जन्म 15 अक्टूबर 1931 को रामेश्वरम में हुआ था। शिक्षा और छात्रों के प्रति उनके लगाव के सम्मान में यह दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 79, topic: TOPIC_NAME,
+                q: "'विश्व खाद्य दिवस' (World Food Day) प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["16 अक्टूबर", "24 अक्टूबर", "14 नवंबर", "26 नवंबर"],
+                ans: 0,
+                explanation: "16 अक्टूबर 1945 को संयुक्त राष्ट्र के खाद्य और कृषि संगठन (FAO) की स्थापना हुई थी। वैश्विक भुखमरी से निपटने और खाद्य सुरक्षा के प्रति जागरूकता फैलाने के लिए यह दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 80, topic: TOPIC_NAME,
+                q: "'संयुक्त राष्ट्र दिवस' (United Nations Day) प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["21 सितंबर", "24 अक्टूबर", "10 दिसंबर", "16 नवंबर"],
+                ans: 1,
+                explanation: "24 अक्टूबर 1945 को संयुक्त राष्ट्र चार्टर लागू होने के साथ ही संयुक्त राष्ट्र (UN) की आधिकारिक स्थापना हुई थी। वर्ष 1948 से प्रतिवर्ष यह दिवस मनाया जा रहा है (इसी दिन विश्व पोलियो दिवस भी मनाया जाता है)।"
+            },
+            {
+                pdfNum: 81, topic: TOPIC_NAME,
+                q: "भारत में 'राष्ट्रीय एकता दिवस' (National Unity Day) 31 अक्टूबर को किसकी जयंती पर मनाया जाता है?",
+                options: ["सरदार वल्लभभाई पटेल", "इंदिरा गांधी", "लाल बहादुर शास्त्री", "पंडित जवाहरलाल नेहरू"],
+                ans: 0,
+                explanation: "भारत के पहले उप-प्रधानमंत्री और गृह मंत्री 'लौह पुरुष' सरदार वल्लभभाई पटेल की जयंती (31 अक्टूबर 1875) के उपलक्ष्य में भारत सरकार द्वारा 2014 से यह दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 82, topic: TOPIC_NAME,
+                q: "भारत में 'राष्ट्रीय शिक्षा दिवस' (National Education Day) 11 नवंबर को किसकी जयंती पर मनाया जाता है?",
+                options: ["डॉ. सर्वपल्ली राधाकृष्णन", "मौलाना अबुल कलाम आजाद", "डॉ. जाकिर हुसैन", "मदन मोहन मालवीय"],
+                ans: 1,
+                explanation: "स्वतंत्र भारत के पहले शिक्षा मंत्री और भारत रत्न से सम्मानित मौलाना अबुल कलाम आजाद की जयंती (11 नवंबर 1888) के उपलक्ष्य में वर्ष 2008 से प्रतिवर्ष राष्ट्रीय शिक्षा दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 83, topic: TOPIC_NAME,
+                q: "भारत में 'बाल दिवस' (Children's Day) 14 नवंबर को किसकी जयंती पर मनाया जाता है?",
+                options: ["पंडित जवाहरलाल नेहरू", "स्वामी विवेकानंद", "महात्मा गांधी", "सुभाष चंद्र बोस"],
+                ans: 0,
+                explanation: "स्वतंत्र भारत के पहले प्रधानमंत्री पंडित जवाहरलाल नेहरू के जन्मदिन (14 नवंबर 1889) को बच्चों के प्रति उनके स्नेह के कारण बाल दिवस के रूप में मनाया जाता है (विश्व बाल दिवस 20 नवंबर को होता है)।"
+            },
+            {
+                pdfNum: 84, topic: TOPIC_NAME,
+                q: "भारत सरकार द्वारा आदिवासी स्वतंत्रता सेनानी बिरसा मुंडा की जयंती (15 नवंबर) को किस दिवस के रूप में मनाया जाता है?",
+                options: ["जनजातीय गौरव दिवस", "आदिवासी स्वाभिमान दिवस", "वनवासी कल्याण दिवस", "धरती आबा दिवस"],
+                ans: 0,
+                explanation: "महान आदिवासी स्वतंत्रता सेनानी भगवान बिरसा मुंडा की जयंती (15 नवंबर) को भारत सरकार द्वारा वर्ष 2021 से 'जनजातीय गौरव दिवस' (Janjatiya Gaurav Divas) के रूप में मनाने की शुरुआत की गई है।"
+            },
+            {
+                pdfNum: 85, topic: TOPIC_NAME,
+                q: "'विश्व शौचालय दिवस' (World Toilet Day) प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["2 अक्टूबर", "19 नवंबर", "26 नवंबर", "1 दिसंबर"],
+                ans: 1,
+                explanation: "वैश्विक स्वच्छता संकट से निपटने और सभी के लिए सुरक्षित शौचालय की उपलब्धता सुनिश्चित करने के लिए संयुक्त राष्ट्र द्वारा 2013 से प्रतिवर्ष 19 नवंबर को विश्व शौचालय दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 86, topic: TOPIC_NAME,
+                q: "भारत में 'संविधान दिवस' (Constitution Day) या 'राष्ट्रीय विधि दिवस' प्रतिवर्ष 26 नवंबर को क्यों मनाया जाता है?",
+                options: ["इस दिन संविधान पूरी तरह लागू हुआ था", "26 नवंबर 1949 को संविधान सभा द्वारा भारतीय संविधान को अपनाया गया था", "इस दिन संविधान सभा की पहली बैठक हुई थी", "इस दिन प्रारूप समिति का गठन हुआ था"],
+                ans: 1,
+                explanation: "26 नवंबर 1949 को भारत की संविधान सभा ने संविधान को अंगीकृत किया था (जो 26 जनवरी 1950 को लागू हुआ)। डॉ. बी.आर. अंबेडकर की 125वीं जयंती के वर्ष 2015 से इसे 'संविधान दिवस' के रूप में मनाया जाता है।"
+            },
+            {
+                pdfNum: 87, topic: TOPIC_NAME,
+                q: "भारत में 'राष्ट्रीय दुग्ध दिवस' (National Milk Day) 26 नवंबर को किसकी जयंती के उपलक्ष्य में मनाया जाता है?",
+                options: ["डॉ. एम.एस. स्वामीनाथन", "डॉ. वर्गीज कुरियन", "डॉ. नॉर्मन बोरलॉग", "डॉ. हीरालाल चौधरी"],
+                ans: 1,
+                explanation: "भारत में 'श्वेत क्रांति के जनक' (Father of White Revolution) और 'ऑपरेशन फ्लड' के सूत्रधार डॉ. वर्गीज कुरियन की जयंती (26 नवंबर 1921) के उपलक्ष्य में यह दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 88, topic: TOPIC_NAME,
+                q: "'विश्व एड्स दिवस' (World AIDS Day) प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["1 दिसंबर", "4 दिसंबर", "10 दिसंबर", "24 मार्च"],
+                ans: 0,
+                explanation: "एचआईवी संक्रमण के प्रसार के कारण होने वाली एड्स महामारी के प्रति जागरूकता बढ़ाने के लिए विश्व स्वास्थ्य संगठन (WHO) द्वारा 1988 से प्रतिवर्ष 1 दिसंबर को यह दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 89, topic: TOPIC_NAME,
+                q: "भारत में 'राष्ट्रीय प्रदूषण नियंत्रण दिवस' (National Pollution Control Day) 2 दिसंबर को किस दुखद घटना की याद में मनाया जाता है?",
+                options: ["भोपाल गैस त्रासदी (1984)", "चेर्नोबिल परमाणु दुर्घटना (1986)", "विशाखापत्तनम गैस रिसाव", "फुकुशिमा परमाणु दुर्घटना"],
+                ans: 0,
+                explanation: "2-3 दिसंबर 1984 की रात को भोपाल स्थित यूनियन कार्बाइड संयंत्र से जहरीली गैस (मिथाइल आइसोसाइनेट) के रिसाव में जान गंवाने वाले लोगों की याद में और प्रदूषण नियंत्रण के प्रति जागरूकता के लिए यह दिन मनाया जाता है।"
+            },
+            {
+                pdfNum: 90, topic: TOPIC_NAME,
+                q: "भारत में 'भारतीय नौसेना दिवस' (Indian Navy Day) प्रतिवर्ष 4 दिसंबर को किस सैन्य अभियान की सफलता की याद में मनाया जाता है?",
+                options: ["ऑपरेशन विजय", "ऑपरेशन ट्राइडेंट (1971)", "ऑपरेशन मेघदूत", "ऑपरेशन कैक्टस"],
+                ans: 1,
+                explanation: "1971 के भारत-पाकिस्तान युद्ध के दौरान 4 दिसंबर को भारतीय नौसेना ने 'ऑपरेशन ट्राइडेंट' के तहत कराची बंदरगाह पर हमला कर पाकिस्तानी नौसेना को भारी क्षति पहुंचाई थी।"
+            },
+            {
+                pdfNum: 91, topic: TOPIC_NAME,
+                q: "'विश्व मृदा दिवस' (World Soil Day) प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["22 अप्रैल", "5 जून", "5 दिसंबर", "16 सितंबर"],
+                ans: 2,
+                explanation: "स्वस्थ मिट्टी के महत्व पर ध्यान केंद्रित करने और मृदा संसाधनों के सतत प्रबंधन की वकालत करने के लिए संयुक्त राष्ट्र के खाद्य और कृषि संगठन (FAO) द्वारा 2014 से प्रतिवर्ष 5 दिसंबर को यह दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 92, topic: TOPIC_NAME,
+                q: "'अंतर्राष्ट्रीय मानवाधिकार दिवस' (Human Rights Day) प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["24 अक्टूबर", "10 दिसंबर", "26 नवंबर", "15 मार्च"],
+                ans: 1,
+                explanation: "10 दिसंबर 1948 को संयुक्त राष्ट्र महासभा ने 'मानवाधिकारों की सार्वभौम घोषणा' (Universal Declaration of Human Rights - UDHR) को अपनाया था। इसी ऐतिहासिक दिन की याद में प्रतिवर्ष यह दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 93, topic: TOPIC_NAME,
+                q: "भारत में 'राष्ट्रीय ऊर्जा संरक्षण दिवस' (National Energy Conservation Day) प्रतिवर्ष कब मनाया जाता है?",
+                options: ["10 अगस्त", "14 दिसंबर", "22 दिसंबर", "28 फरवरी"],
+                ans: 1,
+                explanation: "ऊर्जा दक्षता और संरक्षण के महत्व के बारे में जागरूकता फैलाने के लिए ऊर्जा दक्षता ब्यूरो (BEE) द्वारा 1991 से प्रतिवर्ष 14 दिसंबर को यह दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 94, topic: TOPIC_NAME,
+                q: "भारत में 'विजय दिवस' (Vijay Diwas) प्रतिवर्ष 16 दिसंबर को किस ऐतिहासिक जीत के उपलक्ष्य में मनाया जाता है?",
+                options: ["1965 भारत-पाक युद्ध", "1971 भारत-पाक युद्ध (बांग्लादेश की मुक्ति)", "1999 कारगिल युद्ध", "1961 गोवा मुक्ति"],
+                ans: 1,
+                explanation: "16 दिसंबर 1971 को ढाका में पाकिस्तानी सेना के प्रमुख जनरल ए.ए.के. नियाजी ने लगभग 93,000 सैनिकों के साथ भारतीय सेना और मुक्ति वाहिनी के समक्ष आत्मसमर्पण किया था, जिससे बांग्लादेश का उदय हुआ।"
+            },
+            {
+                pdfNum: 95, topic: TOPIC_NAME,
+                q: "भारत में 'राष्ट्रीय गणित दिवस' (National Mathematics Day) 22 दिसंबर को किस महान गणितज्ञ की जयंती पर मनाया जाता है?",
+                options: ["आर्यभट्ट", "श्रीनिवास रामानुजन", "शकुंतला देवी", "भास्कराचार्य"],
+                ans: 1,
+                explanation: "महान भारतीय गणितज्ञ श्रीनिवास रामानुजन की 125वीं जयंती के अवसर पर वर्ष 2012 में तत्कालीन प्रधानमंत्री डॉ. मनमोहन सिंह ने 22 दिसंबर को राष्ट्रीय गणित दिवस घोषित किया।"
+            },
+            {
+                pdfNum: 96, topic: TOPIC_NAME,
+                q: "भारत में 'राष्ट्रीय किसान दिवस' (National Farmers' Day) 23 दिसंबर को किस पूर्व प्रधानमंत्री की जयंती पर मनाया जाता है?",
+                options: ["लाल बहादुर शास्त्री", "चौधरी चरण सिंह", "अटल बिहारी वाजपेयी", "मोरारजी देसाई"],
+                ans: 1,
+                explanation: "किसानों के मसीहा माने जाने वाले भारत के पांचवें प्रधानमंत्री चौधरी चरण सिंह की जयंती (23 दिसंबर 1902) के उपलक्ष्य में वर्ष 2001 से प्रतिवर्ष किसान दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 97, topic: TOPIC_NAME,
+                q: "भारत में 'राष्ट्रीय उपभोक्ता दिवस' (National Consumer Day) प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["15 मार्च", "24 दिसंबर", "25 दिसंबर", "26 नवंबर"],
+                ans: 1,
+                explanation: "24 दिसंबर 1986 को भारत में ऐतिहासिक 'उपभोक्ता संरक्षण अधिनियम, 1986' (Consumer Protection Act) को राष्ट्रपति की मंजूरी मिली थी। इसी के उपलक्ष्य में प्रतिवर्ष यह दिवस मनाया जाता है।"
+            },
+            {
+                pdfNum: 98, topic: TOPIC_NAME,
+                q: "भारत में 'सुशासन दिवस' (Good Governance Day) 25 दिसंबर को किस पूर्व प्रधानमंत्री की जयंती पर मनाया जाता है?",
+                options: ["अटल बिहारी वाजपेयी", "पंडित जवाहरलाल नेहरू", "राजीव गांधी", "पी.वी. नरसिम्हा राव"],
+                ans: 0,
+                explanation: "भारत रत्न से सम्मानित पूर्व प्रधानमंत्री अटल बिहारी वाजपेयी की जयंती (25 दिसंबर 1924) के उपलक्ष्य में भारत सरकार द्वारा वर्ष 2014 से प्रतिवर्ष 'सुशासन दिवस' मनाया जाता है।"
+            },
+            {
+                pdfNum: 99, topic: TOPIC_NAME,
+                q: "भारत सरकार द्वारा गुरु गोबिंद सिंह जी के साहिबजादों की शहादत को सम्मान देने के लिए किस तिथि को 'वीर बाल दिवस' (Veer Baal Diwas) घोषित किया गया है?",
+                options: ["14 नवंबर", "26 दिसंबर", "13 अप्रैल", "23 मार्च"],
+                ans: 1,
+                explanation: "सिखों के दसवें गुरु गोबिंद सिंह जी के छोटे साहिबजादों—बाबा जोरावर सिंह जी और बाबा फतेह सिंह जी के सर्वोच्च बलिदान को नमन करने के लिए वर्ष 2022 से प्रतिवर्ष 26 दिसंबर को 'वीर बाल दिवस' मनाया जाता है।"
+            },
+            {
+                pdfNum: 100, topic: TOPIC_NAME,
+                q: "भारत में 'सशस्त्र सेना झंडा दिवस' (Armed Forces Flag Day) प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["15 जनवरी", "4 दिसंबर", "7 दिसंबर", "26 जुलाई"],
+                ans: 2,
+                explanation: "भारतीय सशस्त्र बलों के शहीदों और वर्दीधारी कर्मियों के कल्याण के लिए जनता से धन जुटाने और उनके बलिदान को सम्मानित करने हेतु वर्ष 1949 से प्रतिवर्ष 7 दिसंबर को सशस्त्र सेना झंडा दिवस मनाया जाता है।"
+            }
+        ];
+
+        const labels = ["A", "B", "C", "D"];
+        const BEST_SCORE_KEY = "nks_galaxy_imp_days_best_v1";
+        let selectedQuestionLimit = 100;
+        let selectedTimeMinutes = 25;
+        let quizData = [];
+        let userStates = [];
+        let currentIndex = 0;
+        let totalTime = 25 * 60;
+        let mainTimerInterval;
+        let activeSubTimers = [];
+        let isTestFinished = false;
+        let hideStudyAns = false;
+        let autoSpeakEnabled = false;
+        let preferredHindiVoice = null;
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+        function loadPreferredVoices() {
+            if (!('speechSynthesis' in window)) return;
+            const voices = window.speechSynthesis.getVoices();
+            if (!voices || voices.length === 0) return;
+            preferredHindiVoice =
+                voices.find(v => v.lang === 'hi-IN' && /google|microsoft|hemant|kalpana|swara|madhur/i.test(v.name)) ||
+                voices.find(v => v.lang === 'hi-IN') ||
+                voices.find(v => v.lang && v.lang.toLowerCase().startsWith('hi')) ||
+                voices.find(v => v.lang === 'en-IN') ||
+                null;
+        }
+        if ('speechSynthesis' in window) {
+            loadPreferredVoices();
+            window.speechSynthesis.onvoiceschanged = loadPreferredVoices;
+        }
+        function stopAllAudio() {
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        }
+        function speakText(text, lang = 'hi-IN', event) {
+            if (event) event.stopPropagation();
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            if (preferredHindiVoice) {
+                utter.voice = preferredHindiVoice;
+                utter.lang = preferredHindiVoice.lang;
+            } else {
+                utter.lang = lang;
+            }
+            utter.rate = 0.94;
+            utter.pitch = 1.0;
+            window.speechSynthesis.speak(utter);
+        }
+        function speakQuestionWithOptions(item, event) {
+            if (event) event.stopPropagation();
+            const fullSpeech = `${item.q} ... विकल्प A: ${item.options[0]}. विकल्प B: ${item.options[1]}. विकल्प C: ${item.options[2]}. विकल्प D: ${item.options[3]}.`;
+            speakText(fullSpeech, 'hi-IN');
+        }
+        function toggleAutoSpeak() {
+            autoSpeakEnabled = !autoSpeakEnabled;
+            const btn = document.getElementById('auto-speak-btn');
+            if (btn) {
+                btn.textContent = autoSpeakEnabled ? "🔊 Auto Audio: ON" : "🔇 Auto Audio: OFF";
+                btn.style.background = autoSpeakEnabled ? "#1a237e" : "#e8eaf6";
+                btn.style.color = autoSpeakEnabled ? "#ffeb3b" : "#1a237e";
+            }
+            if (autoSpeakEnabled && quizData[currentIndex]) {
+                speakQuestionWithOptions(quizData[currentIndex]);
+            } else {
+                stopAllAudio();
+            }
+        }
+        function toggleStudyAnswers() {
+            hideStudyAns = !hideStudyAns;
+            const btn = document.getElementById('toggle-ans-study-btn');
+            btn.classList.toggle('active', hideStudyAns);
+            btn.textContent = hideStudyAns ? "👁️ उत्तर व व्याख्या दिखाएँ" : "🙈 उत्तर व व्याख्या छुपाएँ";
+            renderPreStudyList();
+        }
+        function renderPreStudyList() {
+            const container = document.getElementById('pre-study-list');
+            const query = (document.getElementById('study-search').value || '').trim().toLowerCase();
+            const filtered = censusData.filter(item => {
+                if (!query) return true;
+                return (
+                    item.q.toLowerCase().includes(query) ||
+                    item.explanation.toLowerCase().includes(query) ||
+                    item.options.some(o => o.toLowerCase().includes(query)) ||
+                    String(item.pdfNum) === query
+                );
+            });
+            document.getElementById('study-count-badge').textContent = `दिखाए गए: ${filtered.length} / ${censusData.length} प्रश्न`;
+            if (filtered.length === 0) {
+                container.innerHTML = `<div style="text-align:center; padding:24px; color:#555; font-weight:700;">कोई प्रश्न नहीं मिला।</div>`;
+                return;
+            }
+            container.innerHTML = filtered.map((item) => {
+                const ansLabel = labels[item.ans];
+                const ansText = item.options[item.ans];
+                const safeQSpeak = `प्रश्न ${item.pdfNum}. ${item.q}`.replace(/'/g, "\\'");
+                const safeAnsExpSpeak = `सही उत्तर है विकल्प ${ansLabel}, ${ansText}. व्याख्या: ${item.explanation}`.replace(/'/g, "\\'");
+                return `
+                    <div class="study-card">
+                        <div class="study-q-title">
+                            <span style="background:#1a237e; color:#ffeb3b; padding:2px 8px; border-radius:6px; font-size:0.78rem; margin-right:6px;">Q.${item.pdfNum}</span>
+                            ${item.q}
+                        </div>
+                        <div class="study-ans-box ${hideStudyAns ? 'blurred' : ''}">
+                            ✅ सही उत्तर: (${ansLabel}) ${ansText}
+                        </div>
+                        <div class="study-exp-box ${hideStudyAns ? 'blurred' : ''}">
+                            💡 <strong>व्याख्या:</strong> ${item.explanation}
+                        </div>
+                        <div class="study-card-actions">
+                            <button type="button" class="btn-study-speak" onclick="speakText('${safeQSpeak}', 'hi-IN', event)">🔊 प्रश्न सुनें</button>
+                            <button type="button" class="btn-study-speak" onclick="speakText('${safeAnsExpSpeak}', 'hi-IN', event)">🔊 उत्तर व व्याख्या सुनें</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        function syncRecommendedTime() {
+            const qCount = parseInt(document.getElementById('q-count-select').value, 10);
+            const timeEl = document.getElementById('time-select');
+            if ([...timeEl.options].some(o => Number(o.value) === Math.ceil(qCount * 0.25))) {
+                timeEl.value = String(Math.ceil(qCount * 0.25));
+            }
+        }
+        function getBestScoreData() {
+            try { return JSON.parse(localStorage.getItem(BEST_SCORE_KEY)) || null; } catch (e) { return null; }
+        }
+        function saveAndDisplayBestScore(score, total, pct) {
+            const prev = getBestScoreData();
+            const pctNum = parseFloat(pct);
+            let best = prev;
+            let isNewRecord = false;
+            if (!prev || pctNum > parseFloat(prev.pct) || (pctNum === parseFloat(prev.pct) && score > prev.score)) {
+                best = { score, total, pct, date: new Date().toLocaleDateString('hi-IN') };
+                localStorage.setItem(BEST_SCORE_KEY, JSON.stringify(best));
+                isNewRecord = true;
+            }
+            const startBanner = document.getElementById('start-best-record');
+            const resBanner = document.getElementById('result-best-record');
+            const text = `🏆 सर्वश्रेष्ठ रिकॉर्ड: ${best.score}/${best.total} (${best.pct}%)`;
+            if (startBanner) { startBanner.textContent = text; startBanner.style.display = 'block'; }
+            if (resBanner) { resBanner.textContent = isNewRecord ? `🎉 नया रिकॉर्ड! ${text}` : text; }
+        }
+        function prepareQuizData(limitCount) {
+            const randomizedPool = shuffleArray(censusData).slice(0, limitCount);
+            quizData = randomizedPool.map((item, idx) => {
+                const indexedOptions = item.options.map((text, oIdx) => ({ text, isCorrect: oIdx === item.ans }));
+                const shuffledOptions = shuffleArray(indexedOptions);
+                const newCorrectIndex = shuffledOptions.findIndex(opt => opt.isCorrect);
+                return {
+                    pdfNum: item.pdfNum,
+                    topic: item.topic,
+                    q: item.q,
+                    options: shuffledOptions.map(opt => opt.text),
+                    ans: newCorrectIndex,
+                    explanation: item.explanation,
+                    displayNo: idx + 1
+                };
+            });
+            userStates = quizData.map(() => ({ status: 'unanswered', selected: null, countdown: 3, markedReview: false }));
+        }
+        let audioCtx;
+        function initAudio() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+        }
+        function playBeep(freq, duration, type = 'sine', vol = 0.25, delay = 0) {
+            if (!audioCtx) return;
+            try {
+                const startTime = audioCtx.currentTime + delay;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, startTime);
+                gain.gain.setValueAtTime(vol, startTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(startTime);
+                osc.stop(startTime + duration);
+            } catch(e) {}
+        }
+        function playLastTenSecBeep() { playBeep(980, 0.22, 'square', 0.28, 0); }
+        function playSuspenseTick() { playBeep(600, 0.06, 'sine', 0.12); }
+        function playCorrectSound() { playBeep(523.25, 0.15, 'triangle', 0.25, 0); playBeep(659.25, 0.25, 'triangle', 0.25, 0.12); }
+        function playWrongSound() { playBeep(220, 0.25, 'sawtooth', 0.2, 0); playBeep(160, 0.35, 'sawtooth', 0.2, 0.18); }
+        function playTimeUpSound() {
+            initAudio();
+            playBeep(784, 0.18, 'sawtooth', 0.28, 0);
+            playBeep(659.25, 0.18, 'sawtooth', 0.28, 0.20);
+            playBeep(523.25, 0.22, 'sawtooth', 0.28, 0.40);
+            playBeep(392, 0.45, 'square', 0.30, 0.65);
+        }
+        function updateRealTimeClock() {
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('hi-IN', { day: '2-digit', month: 'short' });
+            const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+            document.getElementById('real-time-clock').innerHTML = `📅 ${dateStr}<br>🕒 ${timeStr}`;
+        }
+        setInterval(updateRealTimeClock, 1000);
+        updateRealTimeClock();
+        function toggleReviewMark(idx) {
+            userStates[idx].markedReview = !userStates[idx].markedReview;
+            renderCurrentQuestion();
+        }
+        function renderPalette() {
+            const p = document.getElementById('question-palette');
+            p.innerHTML = '';
+            quizData.forEach((_, idx) => {
+                const st = userStates[idx];
+                let cls = 'palette-btn';
+                if (idx === currentIndex) cls += ' active';
+                if (st.status === 'pending') cls += ' p-pending';
+                else if (st.status === 'revealed') cls += (st.selected === quizData[idx].ans) ? ' p-correct' : ' p-wrong';
+                if (st.markedReview) cls += ' p-review';
+                p.innerHTML += `<button class="${cls}" onclick="jumpToQuestion(${idx})">${idx + 1}</button>`;
+            });
+        }
+        function jumpToQuestion(idx) {
+            currentIndex = idx;
+            renderCurrentQuestion();
+            if (autoSpeakEnabled && quizData[currentIndex]) speakQuestionWithOptions(quizData[currentIndex]);
+        }
+        function renderCurrentQuestion() {
+            const box = document.getElementById('single-question-box');
+            const item = quizData[currentIndex];
+            const state = userStates[currentIndex];
+            let statusText = "अनसुलझा (Pending)";
+            let statusStyle = "background:#e8eaf6; color:#1a237e;";
+            let borderTopColor = "#1a237e";
+            if (state.status === 'pending') {
+                statusText = "जाँच हो रही है...";
+                statusStyle = "background:#fff3e0; color:#e65100;";
+                borderTopColor = "#ff9800";
+            } else if (state.status === 'revealed') {
+                if (state.selected === item.ans) {
+                    statusText = "✅ सही (Correct)";
+                    statusStyle = "background:#e8f5e9; color:#2e7d32;";
+                    borderTopColor = "#2e7d32";
+                } else {
+                    statusText = "❌ गलत (Wrong)";
+                    statusStyle = "background:#ffebee; color:#c62828;";
+                    borderTopColor = "#c62828";
+                }
+            }
+            box.style.borderTopColor = borderTopColor;
+            let optionsHTML = '';
+            const isLocked = (state.status !== 'unanswered' || isTestFinished);
+            item.options.forEach((optText, oIdx) => {
+                let btnClass = 'option-btn';
+                if (state.status === 'pending' && state.selected === oIdx) btnClass += ' opt-selected-pending';
+                else if (state.status === 'revealed') {
+                    if (oIdx === item.ans) btnClass += ' opt-correct';
+                    else if (oIdx === state.selected) btnClass += ' opt-wrong';
+                }
+                optionsHTML += `
+                    <button class="${btnClass}" ${isLocked ? 'disabled' : ''} onclick="selectOption(${currentIndex}, ${oIdx})">
+                        <span class="opt-label">${labels[oIdx]}</span>
+                        <span>${optText}</span>
+                    </button>
+                `;
+            });
+            let suspenseContentHTML = '<div class="suspense-placeholder"></div>';
+            const safeExpAudio = `सही उत्तर है विकल्प ${labels[item.ans]}, ${item.options[item.ans]}. व्याख्या: ${item.explanation}`.replace(/'/g, "\\'");
+            const explanationHTML = `
+                <div class="explanation-highlight">
+                    💡 <strong>व्याख्या (Explanation):</strong> ${item.explanation}
+                    <div class="exp-audio-bar">
+                        <button type="button" class="btn-mini-speak" onclick="speakText('${safeExpAudio}', 'hi-IN', event)">🔊 व्याख्या सुनें</button>
+                    </div>
+                </div>
+            `;
+            if (state.status === 'pending') {
+                suspenseContentHTML = `<div class="suspense-box pending-center">⏳ उत्तर की जाँच हो रही है... <strong>${state.countdown}</strong> सेकंड रुकें!</div>`;
+            } else if (state.status === 'revealed') {
+                if (state.selected === item.ans) {
+                    suspenseContentHTML = `
+                        <div class="suspense-box" style="background:#e8f5e9; border-color:#2e7d32; color:#1b5e20;">
+                            <div>🎉 <strong>शाबाश!</strong> आपका उत्तर <strong>(${labels[state.selected]}) ${item.options[item.ans]}</strong> बिल्कुल सही है!</div>
+                            ${explanationHTML}
+                        </div>
+                    `;
+                } else {
+                    suspenseContentHTML = `
+                        <div class="suspense-box" style="background:#ffebee; border-color:#c62828; color:#b71c1c;">
+                            <div>❌ <strong>गलत!</strong> आपने <strong>(${labels[state.selected]}) ${item.options[state.selected]}</strong> चुना। सही उत्तर <strong>(${labels[item.ans]}) ${item.options[item.ans]}</strong> है।</div>
+                            ${explanationHTML}
+                        </div>
+                    `;
+                }
+            }
+            const isFirst = (currentIndex === 0);
+            const isLast = (currentIndex === quizData.length - 1);
+            const nextOrSubmitBtn = isLast
+                ? `<button class="nav-btn btn-submit" onclick="finishTest()">🏁 सबमिट</button>`
+                : `<button class="nav-btn btn-next" onclick="nextQuestion()">अगला ➡️</button>`;
+            const reviewBtnClass = state.markedReview ? 'btn-review marked' : 'btn-review';
+            const reviewBtnLabel = state.markedReview ? '🔖 Marked' : '🔖 Review';
+            const safeQOnly = item.q.replace(/'/g, "\\'");
+            box.innerHTML = `
+                <div>
+                    <div class="q-header">
+                        <div class="q-header-left">
+                            <span class="q-number-tag">प्रश्न ${currentIndex + 1} / ${quizData.length} (Q.${item.pdfNum})</span>
+                            <span class="q-type-tag">${TOPIC_NAME}</span>
+                        </div>
+                        <div class="q-header-right">
+                            <button type="button" class="${reviewBtnClass}" onclick="toggleReviewMark(${currentIndex})">${reviewBtnLabel}</button>
+                            <span class="q-status" style="${statusStyle}">${statusText}</span>
+                        </div>
+                    </div>
+                    <div class="q-title-row">
+                        <div class="q-title">${currentIndex + 1}. ${item.q}</div>
+                        <div class="audio-btns-group">
+                            <button type="button" class="btn-q-speak" onclick="speakText('${safeQOnly}', 'hi-IN', event)">🔊 प्रश्न सुनें</button>
+                            <button type="button" class="btn-q-speak" onclick="speakQuestionWithOptions(quizData[${currentIndex}], event)">🎧 प्रश्न + विकल्प</button>
+                        </div>
+                    </div>
+                    <div class="options-grid">${optionsHTML}</div>
+                    <div class="suspense-slot">${suspenseContentHTML}</div>
+                </div>
+                <div class="nav-controls">
+                    <button class="nav-btn btn-back" ${isFirst ? 'disabled' : ''} onclick="prevQuestion()">⬅️ पिछला</button>
+                    <button class="nav-btn btn-submit" onclick="finishTest()">🏁 Finish</button>
+                    ${nextOrSubmitBtn}
+                </div>
+            `;
+            renderPalette();
+        }
+        function nextQuestion() {
+            if (currentIndex < quizData.length - 1) {
+                currentIndex++;
+                renderCurrentQuestion();
+                if (autoSpeakEnabled && quizData[currentIndex]) speakQuestionWithOptions(quizData[currentIndex]);
+            }
+        }
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderCurrentQuestion();
+                if (autoSpeakEnabled && quizData[currentIndex]) speakQuestionWithOptions(quizData[currentIndex]);
+            }
+        }
+        document.addEventListener('keydown', (e) => {
+            if (isTestFinished) return;
+            const startScreen = document.getElementById('start-screen');
+            if (startScreen && startScreen.style.display !== 'none') return;
+            const key = e.key.toUpperCase();
+            const optMap = { A: 0, B: 1, C: 2, D: 3 };
+            if (key in optMap) {
+                const st = userStates[currentIndex];
+                if (st && st.status === 'unanswered') selectOption(currentIndex, optMap[key]);
+            } else if (e.key === 'ArrowRight') nextQuestion();
+            else if (e.key === 'ArrowLeft') prevQuestion();
+        });
+        function launchTestWithConfig(qLimit, timeMins) {
+            stopAllAudio();
+            selectedQuestionLimit = qLimit;
+            selectedTimeMinutes = timeMins;
+            initAudio();
+            prepareQuizData(selectedQuestionLimit);
+            currentIndex = 0;
+            totalTime = selectedTimeMinutes * 60;
+            isTestFinished = false;
+            const minsStr = String(selectedTimeMinutes).padStart(2, '0');
+            document.getElementById('main-timer').textContent = `${minsStr}:00`;
+            document.getElementById('main-timer-box').classList.remove('timer-danger');
+            document.getElementById('header-sub-title').textContent = `📘 ${TOPIC_NAME} (${selectedQuestionLimit} MCQs • ${selectedTimeMinutes} Min)`;
+            document.getElementById('total-q-display').textContent = selectedQuestionLimit;
+            document.getElementById('start-screen').style.display = 'none';
+            updateStats();
+            renderCurrentQuestion();
+            startMainTimer();
+            if (autoSpeakEnabled && quizData[0]) speakQuestionWithOptions(quizData[0]);
+        }
+        function startCustomTest() {
+            const qCount = parseInt(document.getElementById('q-count-select').value, 10) || 100;
+            const mins = parseInt(document.getElementById('time-select').value, 10) || 25;
+            launchTestWithConfig(qCount, mins);
+        }
+        function startFullTest() { launchTestWithConfig(100, 25); }
+        function restartSameSettings() {
+            clearInterval(mainTimerInterval);
+            activeSubTimers.forEach(t => clearInterval(t));
+            activeSubTimers = [];
+            stopAllAudio();
+            document.getElementById('result-modal').style.display = 'none';
+            launchTestWithConfig(selectedQuestionLimit, selectedTimeMinutes);
+        }
+        function openSetupScreen() {
+            clearInterval(mainTimerInterval);
+            activeSubTimers.forEach(t => clearInterval(t));
+            activeSubTimers = [];
+            stopAllAudio();
+            document.getElementById('result-modal').style.display = 'none';
+            document.getElementById('start-screen').style.display = 'block';
+        }
+        function startMainTimer() {
+            clearInterval(mainTimerInterval);
+            const timerDisplay = document.getElementById('main-timer');
+            const timerBox = document.getElementById('main-timer-box');
+            mainTimerInterval = setInterval(() => {
+                if (isTestFinished) { clearInterval(mainTimerInterval); return; }
+                totalTime--;
+                const mins = Math.floor(Math.max(totalTime, 0) / 60);
+                const secs = Math.max(totalTime, 0) % 60;
+                timerDisplay.textContent = `${String(mins).padStart(2,'0')}:${String(secs).padStart(2, '0')}`;
+                if (totalTime <= 10 && totalTime > 0) {
+                    timerBox.classList.add('timer-danger');
+                    playLastTenSecBeep();
+                }
+                if (totalTime <= 0) {
+                    clearInterval(mainTimerInterval);
+                    timerDisplay.textContent = "00:00";
+                    finishTest(true);
+                }
+            }, 1000);
+        }
+        function selectOption(qIdx, selectedIdx) {
+            initAudio();
+            const state = userStates[qIdx];
+            if (state.status !== 'unanswered' || isTestFinished) return;
+            state.status = 'pending';
+            state.selected = selectedIdx;
+            state.countdown = 3;
+            playSuspenseTick();
+            if (currentIndex === qIdx) renderCurrentQuestion();
+            const subTimer = setInterval(() => {
+                if (isTestFinished) { clearInterval(subTimer); return; }
+                state.countdown--;
+                if (state.countdown > 0) {
+                    playSuspenseTick();
+                    if (currentIndex === qIdx) renderCurrentQuestion();
+                } else {
+                    clearInterval(subTimer);
+                    state.status = 'revealed';
+                    const item = quizData[qIdx];
+                    if (state.selected === item.ans) playCorrectSound();
+                    else playWrongSound();
+                    updateStats();
+                    if (currentIndex === qIdx) {
+                        renderCurrentQuestion();
+                        if (autoSpeakEnabled) speakText(`सही उत्तर है विकल्प ${labels[item.ans]}, ${item.options[item.ans]}. ${item.explanation}`, 'hi-IN');
+                    } else renderPalette();
+                }
+            }, 1000);
+            activeSubTimers.push(subTimer);
+        }
+        function updateStats() {
+            let attempted = 0, correct = 0, wrong = 0;
+            userStates.forEach((st, idx) => {
+                if (st.status === 'revealed') {
+                    attempted++;
+                    if (st.selected === quizData[idx].ans) correct++;
+                    else wrong++;
+                }
+            });
+            document.getElementById('attempted-count').textContent = attempted;
+            document.getElementById('correct-count').textContent = correct;
+            document.getElementById('wrong-count').textContent = wrong;
+            const percent = (attempted / quizData.length) * 100;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+        }
+        function switchResultView(viewName) {
+            const scoreBtn = document.getElementById('tab-btn-score');
+            const keyBtn = document.getElementById('tab-btn-key');
+            const scorePanel = document.getElementById('score-panel');
+            const keyPanel = document.getElementById('answer-key-panel');
+            if (viewName === 'score') {
+                scoreBtn.classList.add('active');
+                keyBtn.classList.remove('active');
+                scorePanel.style.display = 'block';
+                keyPanel.style.display = 'none';
+            } else {
+                keyBtn.classList.add('active');
+                scoreBtn.classList.remove('active');
+                scorePanel.style.display = 'none';
+                keyPanel.style.display = 'block';
+            }
+            document.getElementById('result-modal').scrollTop = 0;
+        }
+        function renderAnswerKey(filterType = 'all') {
+            const listEl = document.getElementById('answer-key-list');
+            listEl.innerHTML = '';
+            let shownCount = 0;
+            quizData.forEach((item, idx) => {
+                const st = userStates[idx];
+                let category = 'skipped';
+                if (st.status !== 'unanswered' && st.selected !== null) {
+                    category = (st.selected === item.ans) ? 'correct' : 'wrong';
+                }
+                const isWeak = (category === 'wrong' || category === 'skipped');
+                if (filterType === 'weak') { if (!isWeak) return; }
+                else if (filterType !== 'all' && filterType !== category) return;
+                shownCount++;
+                let cardClass = 'ak-item ';
+                let badgeHTML = '';
+                let userAnsHTML = '';
+                const correctText = item.options[item.ans];
+                const allOptionsHTML = `
+                    <div class="ak-options-grid">
+                        ${item.options.map((opt, oIdx) => {
+                            let optCls = 'ak-opt-pill';
+                            let tag = '';
+                            if (oIdx === item.ans) { optCls += ' ak-opt-right'; tag = '<span>✅ सही उत्तर</span>'; }
+                            else if (st.selected === oIdx && oIdx !== item.ans) { optCls += ' ak-opt-user-wrong'; tag = '<span>❌ आपका उत्तर</span>'; }
+                            return `<div class="${optCls}"><span><strong>(${labels[oIdx]})</strong> ${opt}</span>${tag}</div>`;
+                        }).join('')}
+                    </div>
+                `;
+                if (category === 'correct') {
+                    cardClass += 'ak-correct';
+                    badgeHTML = `<span class="ak-badge badge-correct">✅ सही (Correct)</span>`;
+                    userAnsHTML = `<div style="color:#1b5e20;"><strong>आपका उत्तर:</strong> (${labels[st.selected]}) ${correctText} (बिल्कुल सही)</div>`;
+                } else if (category === 'wrong') {
+                    cardClass += 'ak-wrong';
+                    badgeHTML = `<span class="ak-badge badge-wrong">❌ गलत (Wrong)</span>`;
+                    userAnsHTML = `
+                        <div style="color:#c62828;"><strong>आपका उत्तर:</strong> (${labels[st.selected]}) ${item.options[st.selected]}</div>
+                        <div style="color:#2e7d32;"><strong>सही उत्तर:</strong> (${labels[item.ans]}) ${correctText}</div>
+                    `;
+                } else {
+                    cardClass += 'ak-skipped';
+                    badgeHTML = `<span class="ak-badge badge-skipped">⏭️ छोड़ा गया (Skipped)</span>`;
+                    userAnsHTML = `
+                        <div style="color:#ef6c00;"><strong>आपका उत्तर:</strong> कोई विकल्प नहीं चुना गया</div>
+                        <div style="color:#2e7d32;"><strong>सही उत्तर:</strong> (${labels[item.ans]}) ${correctText}</div>
+                    `;
+                }
+                const safeQSpeak = `प्रश्न ${idx + 1}. ${item.q}`.replace(/'/g, "\\'");
+                const safeFullSpeak = `सही उत्तर है विकल्प ${labels[item.ans]}, ${correctText}. व्याख्या: ${item.explanation}`.replace(/'/g, "\\'");
+                listEl.innerHTML += `
+                    <div class="${cardClass}">
+                        <div class="ak-q-top">
+                            <div class="ak-q-text">प्रश्न ${idx + 1} (Q.${item.pdfNum}): ${item.q}</div>
+                            ${badgeHTML}
+                        </div>
+                        ${allOptionsHTML}
+                        <div class="ak-ans-row">
+                            ${userAnsHTML}
+                            <div class="ak-note-text">💡 <strong>व्याख्या (Explanation):</strong> ${item.explanation}</div>
+                        </div>
+                        <div class="ak-actions-row">
+                            <button type="button" class="btn-mini-speak" onclick="speakText('${safeQSpeak}', 'hi-IN', event)">🔊 प्रश्न सुनें</button>
+                            <button type="button" class="btn-mini-speak" onclick="speakText('${safeFullSpeak}', 'hi-IN', event)">🔊 सही उत्तर व व्याख्या सुनें</button>
+                        </div>
+                    </div>
+                `;
+            });
+            if (shownCount === 0) {
+                listEl.innerHTML = `<div style="text-align:center; padding:24px; color:#666; font-weight:600;">इस श्रेणी में कोई प्रश्न नहीं है।</div>`;
+            }
+        }
+        function filterAnswerKey(type, btnEl) {
+            const buttons = document.querySelectorAll('#ak-filter-tabs .filter-btn');
+            buttons.forEach(b => b.className = 'filter-btn');
+            btnEl.classList.add(`active-${type}`);
+            renderAnswerKey(type);
+        }
+        function finishTest(timeUp = false) {
+            isTestFinished = true;
+            clearInterval(mainTimerInterval);
+            activeSubTimers.forEach(t => clearInterval(t));
+            activeSubTimers = [];
+            stopAllAudio();
+            if (timeUp) playTimeUpSound();
+            let attempted = 0, correct = 0, wrong = 0;
+            userStates.forEach((st, idx) => {
+                if (st.status !== 'unanswered' && st.selected !== null) {
+                    attempted++;
+                    if (st.selected === quizData[idx].ans) correct++;
+                    else wrong++;
+                }
+            });
+            const skipped = quizData.length - attempted;
+            const weakCount = wrong + skipped;
+            const percentage = Number(((correct / quizData.length) * 100).toFixed(1));
+            const pctDisplay = `${percentage}`.replace(/\.0$/, '') + '%';
+            const accuracy = attempted > 0 ? Number(((correct / attempted) * 100).toFixed(1)) : 0;
+            const accDisplay = `${accuracy}`.replace(/\.0$/, '') + '%';
+            document.getElementById('result-heading').textContent = timeUp ? "⏰ समय समाप्त! (Time's Up!)" : `🎉 ${TOPIC_NAME} टेस्ट पूरा हुआ!`;
+            document.getElementById('final-score').textContent = `${correct}/${quizData.length}`;
+            document.getElementById('final-percentage').textContent = pctDisplay;
+            document.getElementById('final-accuracy').textContent = accDisplay;
+            document.getElementById('res-total').textContent = quizData.length;
+            document.getElementById('res-correct').textContent = correct;
+            document.getElementById('res-wrong').textContent = wrong;
+            document.getElementById('res-skipped').textContent = skipped;
+            document.getElementById('tab-all-count').textContent = quizData.length;
+            document.getElementById('tab-correct-count').textContent = correct;
+            document.getElementById('tab-wrong-count').textContent = wrong;
+            document.getElementById('tab-skipped-count').textContent = skipped;
+            document.getElementById('tab-weak-count').textContent = weakCount;
+            saveAndDisplayBestScore(correct, quizData.length, pctDisplay.replace('%', ''));
+            let remark = "";
+            if (percentage >= 80) remark = `🌟 शानदार प्रदर्शन! ${quizData.length} में से बहुत बेहतरीन स्कोर है।`;
+            else if (percentage >= 60) remark = "👍 बहुत बढ़िया! Answer Key से व्याख्या दोहराएँ।";
+            else remark = "📚 स्टडी बोर्ड और Answer Key में जाकर सभी प्रश्नों की व्याख्या का अभ्यास करें।";
+            document.getElementById('result-remark').textContent = remark;
+            const tabs = document.querySelectorAll('#ak-filter-tabs .filter-btn');
+            tabs.forEach(b => b.className = 'filter-btn');
+            tabs[0].classList.add('active-all');
+            renderAnswerKey('all');
+            switchResultView('score');
+            document.getElementById('result-modal').style.display = 'flex';
+        }
+        (function initApp() {
+            renderPreStudyList();
+            const best = getBestScoreData();
+            if (best) {
+                const el = document.getElementById('start-best-record');
+                if (el) {
+                    el.textContent = `🏆 पिछला सर्वश्रेष्ठ रिकॉर्ड: ${best.score}/${best.total} (${best.pct}%)`;
+                    el.style.display = 'block';
+                }
+            }
+            // Auto-start test with 100 questions and 25 minutes timer
+            launchTestWithConfig(100, 25);
+        })();
+    </script>
+</body>
+</html>
