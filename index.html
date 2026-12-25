@@ -56,7 +56,6 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
     body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 76px; overflow-x: hidden; }
     .container { max-width: 1120px; margin: 0 auto; padding: 0 14px; }
-
     /* Slide & Cool Animations */
     @keyframes slideFromRight {
       0% { opacity: 0; transform: translateX(65px); }
@@ -78,7 +77,6 @@
       0% { transform: translateX(100%); }
       100% { transform: translateX(-100%); }
     }
-
     .anim-slide-forward {
       animation: viewSlideInRight 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
@@ -88,7 +86,6 @@
     .card-animate {
       animation: cardPopSlide 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-
     /* Sticky Quick Action Bar */
     .sticky-bar {
       position: sticky;
@@ -134,7 +131,6 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-
     /* Professional Hero Header */
     .hero {
       background: radial-gradient(circle at top right, #1e88e5 0%, #0f4c81 45%, #072540 100%);
@@ -221,7 +217,6 @@
     .stat-box:hover { transform: translateY(-2px); background: rgba(255,255,255,0.16); }
     .stat-box strong { display: block; font-size: 1.32rem; color: #fde68a; }
     .stat-box span { font-size: 0.82rem; color: #f1f5f9; }
-
     /* Sections & Cards */
     .banner, .card-box {
       background: var(--card);
@@ -301,7 +296,6 @@
     .exam-2027-card .badge { background: #dcfce7; color: #166534; }
     .live { color: var(--success); font-size: 0.8rem; font-weight: 700; display: block; margin-bottom: 10px; }
     .soon { color: var(--muted); font-size: 0.8rem; display: block; margin-bottom: 10px; word-break: break-word; }
-
     button {
       cursor: pointer;
       border: none;
@@ -329,7 +323,6 @@
       font-size: 0.86rem;
     }
     .btn-b:hover { background: var(--primary-dark); }
-
     .section-toolbar {
       display: flex;
       align-items: center;
@@ -349,7 +342,6 @@
       margin-bottom: 10px;
       border: 1px solid #bfdbfe;
     }
-
     /* Bottom Action Dock */
     .bottom-dock {
       position: fixed;
@@ -381,10 +373,8 @@
     .dock-btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
     .dock-btn.warn { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
     .dock-btn.green { background: #dcfce7; color: #166534; border-color: #86efac; }
-
     .hidden { display: none !important; }
     footer { text-align: center; padding: 22px 10px; color: var(--muted); font-size: 0.86rem; }
-
     @media (max-width: 600px) {
       .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
       .card { padding: 13px; }
@@ -408,7 +398,6 @@
       <span class="status-pill" id="current-route-pill">🏠 Home</span>
     </div>
   </nav>
-
   <!-- Hero Header -->
   <header class="hero">
     <div class="container">
@@ -438,7 +427,6 @@
       </div>
     </div>
   </header>
-
   <main class="container">
     <!-- View 1: Subjects Home -->
     <section id="v1" aria-label="Subjects List">
@@ -452,7 +440,6 @@
       </div>
       <div class="grid" id="subjects-container"></div>
     </section>
-
     <!-- View 2: Sub-Categories / Subjects of 2027 Exam -->
     <section id="v2-sub" class="hidden" aria-label="Sub Categories">
       <div class="card-box">
@@ -469,7 +456,6 @@
         <div class="grid" id="subcategories-container"></div>
       </div>
     </section>
-
     <!-- View 2B: Topics of Selected Subject (for 2027 Exam) -->
     <section id="v2-topics" class="hidden" aria-label="Subject Topics">
       <div class="card-box">
@@ -486,7 +472,6 @@
         <div class="grid" id="topics-container"></div>
       </div>
     </section>
-
     <!-- View 3: Tests of Selected Subject / Topic -->
     <section id="v2" class="hidden" aria-label="Practice Tests">
       <div class="card-box">
@@ -504,7 +489,6 @@
       </div>
     </section>
   </main>
-
   <!-- Always Visible Bottom Action Dock -->
   <nav class="bottom-dock" aria-label="Bottom Quick Actions">
     <div class="bottom-dock-inner">
@@ -514,11 +498,9 @@
       <button type="button" class="dock-btn warn" onclick="openQuickSubject('GAIM Railway NTPC Graduate 2026')">🚆 NTPC 2026</button>
     </div>
   </nav>
-
   <footer>
     <p>© 2026 NKS Galaxy — Online Examination &amp; Complete Test Series Portal. All Rights Reserved.</p>
   </footer>
-
   <script>
     // File 2 Syllabus Data (Subject Wise Test For 2027 Exam)
     const syllabus2027Data = {
@@ -602,6 +584,32 @@
       ]
     };
 
+    // Har 2027 Subject ke liye short file prefix (jisse file ka naam saaf aur aasan bane)
+    const subject2027PrefixMap = {
+      "Static GK (71 Topics)": "2027_staticgk",
+      "Ancient History (20 Topics)": "2027_ancient",
+      "Medieval History (15 Topics)": "2027_medieval",
+      "Modern History (17 Topics)": "2027_modern",
+      "Indian Polity (24 Topics)": "2027_polity",
+      "Geography (27 Topics)": "2027_geography",
+      "Indian Economy (22 Topics)": "2027_economy",
+      "Biology (10 Topics)": "2027_biology",
+      "Physics (10 Topics)": "2027_physics",
+      "Chemistry (8 Topics)": "2027_chemistry",
+      "Mathematics (27 Topics)": "2027_math",
+      "Reasoning (28 Topics)": "2027_reasoning",
+      "World History (18 Topics)": "2027_world",
+      "English (25 Topics)": "2027_english",
+      "Current Affairs (25 Topics)": "2027_ca"
+    };
+
+    // Helper: Kisi bhi 2027 topic ke Test i ka exact filename banaye
+    // Example: "2027_polity_t1_1.html" (Polity ka Topic 1, Test 1)
+    function get2027TestFileName(subjectName, topicIndex, testNum) {
+      const prefix = subject2027PrefixMap[subjectName] || "2027_subject";
+      return `${prefix}_t${topicIndex + 1}_${testNum}.html`;
+    }
+
     const subjects = [
       {
         name: "Subject Wise Test For 2027 Exam",
@@ -658,6 +666,8 @@
       { name: "Current Affairs 2027", count: 100, prefix: "ca2027" }
     ];
 
+    // Yahan jo bhi file GitHub par upload karein, uska naam comma lagakar add kar dein:
+    // 2027 Subject Wise exam ki file ke liye example: "2027_staticgk_t1_1.html", "2027_polity_t1_1.html"
     const uploadedFiles = [
       "gkgs1.html", "gkgs2.html", "gkgs3.html", "gkgs4.html", "gkgs5.html", "ows1.html", "ows2.html", "ows3.html", "ows4.html",
       "gkgs6.html", "gkgs7.html", "gkgs8.html", "gkgs9.html", "gkgs10.html", "antonym1.html", "antonym2.html", "antonym3.html", "antonym4.html",
@@ -685,7 +695,6 @@
     }
     let navStack = loadSavedStack();
     let lastDirection = "forward";
-
     function saveStack() {
       try {
         const serialized = JSON.stringify(navStack);
@@ -693,11 +702,9 @@
         localStorage.setItem(STORAGE_KEY, serialized);
       } catch (e) {}
     }
-
     function escapeForAttr(str) {
       return String(str).replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, "&quot;");
     }
-
     function updateStats() {
       const uploadedSet = new Set(uploadedFiles);
       let totalTests = 0;
@@ -706,6 +713,11 @@
         if (s.isSyllabus2027) {
           s.subItems.forEach(sub => {
             totalTests += sub.count;
+            sub.topics.forEach((_, tIdx) => {
+              for (let i = 1; i <= 10; i++) {
+                if (uploadedSet.has(get2027TestFileName(sub.name, tIdx, i))) liveCount++;
+              }
+            });
           });
         } else if (s.isCategory && Array.isArray(s.subItems)) {
           s.subItems.forEach(sub => {
@@ -729,7 +741,6 @@
         homeSub.textContent = `नीचे दिए गए ${subjects.length} विषयों में से किसी एक को चुनें या नाम से खोजें`;
       }
     }
-
     function updatePill(state) {
       const pill = document.getElementById("current-route-pill");
       if (!pill) return;
@@ -743,7 +754,6 @@
         pill.textContent = "🏠 Home";
       }
     }
-
     function renderView(viewId) {
       ["v1", "v2-sub", "v2-topics", "v2"].forEach(id => {
         const el = document.getElementById(id);
@@ -752,11 +762,10 @@
       });
       const active = document.getElementById(viewId);
       active.classList.remove("hidden");
-      void active.offsetWidth; // trigger reflow for smooth slide replay
+      void active.offsetWidth;
       active.classList.add(lastDirection === "back" ? "anim-slide-back" : "anim-slide-forward");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-
     function navigateTo(stateObj, pushToBrowser = true) {
       lastDirection = "forward";
       navStack.push(stateObj);
@@ -768,7 +777,6 @@
       }
       applyState(stateObj);
     }
-
     function goHome() {
       lastDirection = "back";
       navStack = [{ view: "v1" }];
@@ -778,7 +786,6 @@
       } catch (e) {}
       applyState({ view: "v1" });
     }
-
     function goBack() {
       if (navStack.length > 1) {
         lastDirection = "back";
@@ -793,7 +800,6 @@
         applyState({ view: "v1" });
       }
     }
-
     window.addEventListener("popstate", function (event) {
       lastDirection = "back";
       if (event.state && Array.isArray(event.state.stack) && event.state.stack.length > 0) {
@@ -808,7 +814,6 @@
         applyState({ view: "v1" });
       }
     });
-
     function animateCards(container) {
       const cards = container.querySelectorAll(".card");
       cards.forEach((card, idx) => {
@@ -816,7 +821,6 @@
         card.style.animationDelay = `${Math.min(idx * 0.035, 0.45)}s`;
       });
     }
-
     function renderSubjects() {
       const container = document.getElementById("subjects-container");
       container.innerHTML = "";
@@ -826,13 +830,21 @@
         if (sub.isSyllabus2027) {
           const totalSubjects = sub.subItems.length;
           const totalTests2027 = sub.subItems.reduce((acc, it) => acc + it.count, 0);
+          let catLive2027 = 0;
+          sub.subItems.forEach(it => {
+            it.topics.forEach((_, tIdx) => {
+              for (let i = 1; i <= 10; i++) {
+                if (uploadedSet.has(get2027TestFileName(it.name, tIdx, i))) catLive2027++;
+              }
+            });
+          });
           const card = document.createElement("article");
           card.className = "card exam-2027-card";
           card.setAttribute("data-search", `${sub.name} ${sub.searchKeywords || ""} ${totalTests2027} tests`.toLowerCase());
           card.innerHTML = `
             <div>
               <h3>${sub.name}</h3>
-              <span class="badge">${totalSubjects} Subjects • ${totalTests2027} Topic Tests</span>
+              <span class="badge">${totalSubjects} Subjects • ${totalTests2027} Topic Tests${catLive2027 > 0 ? ` • ${catLive2027} Live` : ""}</span>
             </div>
             <button type="button" class="btn-l" onclick="openCategory('${safeName}')">Open Subjects →</button>
           `;
@@ -879,7 +891,6 @@
       });
       animateCards(container);
     }
-
     function buildSubCategoriesView(parentName) {
       const parentObj = subjects.find(s => s.name === parentName && s.isCategory);
       if (!parentObj) return;
@@ -888,11 +899,18 @@
       if (subSearch) subSearch.value = "";
       const subContainer = document.getElementById("subcategories-container");
       subContainer.innerHTML = "";
+      const uploadedSet = new Set(uploadedFiles);
 
       if (parentObj.isSyllabus2027) {
         document.getElementById("selected-parent-title").innerText = `${parentObj.name} (${parentObj.subItems.length} Subjects)`;
         document.getElementById("selected-parent-subtitle").innerText = "नीचे दिए गए विषयों में से किसी एक को चुनें और उसके टॉपिक-वाइज 10 टेस्ट हल करें:";
         parentObj.subItems.forEach(item => {
+          let subLive = 0;
+          item.topics.forEach((_, tIdx) => {
+            for (let i = 1; i <= 10; i++) {
+              if (uploadedSet.has(get2027TestFileName(item.name, tIdx, i))) subLive++;
+            }
+          });
           const safeSubjName = escapeForAttr(item.name);
           const safeParentName = escapeForAttr(parentObj.name);
           const card = document.createElement("article");
@@ -901,7 +919,7 @@
           card.innerHTML = `
             <div>
               <h3>${item.name}</h3>
-              <span class="badge">${item.topics.length} Topics • ${item.count} Tests</span>
+              <span class="badge">${item.topics.length} Topics • ${item.count} Tests${subLive > 0 ? ` • ${subLive} Live` : ""}</span>
             </div>
             <button type="button" class="btn-l" onclick="open2027Subject('${safeParentName}', '${safeSubjName}')">Open Topics →</button>
           `;
@@ -914,7 +932,6 @@
         document.getElementById("selected-parent-subtitle").innerText = isMockParent
           ? `नीचे दिए गए ${parentObj.subItems.length} सेक्शन में से किसी एक को चुनें (प्रत्येक में Mock 1 से ${sampleCount} तक):`
           : `नीचे दिए गए ${parentObj.subItems.length} सेक्शन में से किसी एक को चुनें (प्रत्येक में ${sampleCount} टेस्ट):`;
-        const uploadedSet = new Set(uploadedFiles);
         parentObj.subItems.forEach(item => {
           let subLive = 0;
           for (let i = 1; i <= item.count; i++) {
@@ -940,7 +957,6 @@
       }
       animateCards(subContainer);
     }
-
     function buildTopicsView(parentName, subjectName) {
       const topics = syllabus2027Data[subjectName] || [];
       document.getElementById("topic-breadcrumb").innerText = `Home > ${parentName} > ${subjectName}`;
@@ -950,8 +966,13 @@
       if (topicSearch) topicSearch.value = "";
       const container = document.getElementById("topics-container");
       container.innerHTML = "";
+      const uploadedSet = new Set(uploadedFiles);
 
-      topics.forEach(topic => {
+      topics.forEach((topic, tIdx) => {
+        let topicLive = 0;
+        for (let i = 1; i <= 10; i++) {
+          if (uploadedSet.has(get2027TestFileName(subjectName, tIdx, i))) topicLive++;
+        }
         const safeParent = escapeForAttr(parentName);
         const safeSubj = escapeForAttr(subjectName);
         const safeTopic = escapeForAttr(topic);
@@ -961,39 +982,57 @@
         card.innerHTML = `
           <div>
             <h3>${topic}</h3>
-            <span class="badge">10 Practice Tests</span>
+            <span class="badge">10 Practice Tests${topicLive > 0 ? ` • ${topicLive} Live` : ""}</span>
           </div>
-          <button type="button" class="btn-w" onclick="openTopicTests('${safeParent}', '${safeSubj}', '${safeTopic}')">Open 10 Tests →</button>
+          <button type="button" class="btn-w" onclick="openTopicTests('${safeParent}', '${safeSubj}', '${safeTopic}', ${tIdx})">Open 10 Tests →</button>
         `;
         container.appendChild(card);
       });
       animateCards(container);
     }
-
     function buildTestsView(state) {
       const testsContainer = document.getElementById("tests-container");
       testsContainer.innerHTML = "";
       const testSearch = document.getElementById("test-search");
       if (testSearch) testSearch.value = "";
+      const uploadedSet = new Set(uploadedFiles);
 
-      // Topic-wise 10 Tests (from 2027 Exam Syllabus)
+      // Topic-wise 10 Tests (from 2027 Exam Syllabus) — Same Live / Coming Soon + Filename logic as GK GS
       if (state.isTopic2027) {
+        const topicsList = syllabus2027Data[state.subjectName] || [];
+        const tIdx = typeof state.topicIndex === "number"
+          ? state.topicIndex
+          : Math.max(0, topicsList.indexOf(state.topicName));
+
         document.getElementById("tests-breadcrumb").innerText = `Home > ${state.parentName} > ${state.subjectName} > ${state.topicName}`;
         document.getElementById("selected-subject-title").innerText = `${state.topicName} (10 Tests)`;
         document.getElementById("selected-subject-subtitle").innerText = `${state.subjectName} — नीचे दिए गए Test 1 से Test 10 में से किसी एक को चुनें:`;
+
         for (let i = 1; i <= 10; i++) {
-          const testLink = `test.html?subject=${encodeURIComponent(state.subjectName)}&topic=${encodeURIComponent(state.topicName)}&test=${i}`;
+          const fileName = get2027TestFileName(state.subjectName, tIdx, i);
+          const isUploaded = uploadedSet.has(fileName);
           const safeTopic = escapeForAttr(state.topicName);
           const item = document.createElement("article");
           item.className = "card exam-2027-card";
-          item.setAttribute("data-search", `test ${i} ${state.topicName} ${state.subjectName}`.toLowerCase());
-          item.innerHTML = `
-            <div>
-              <h3>Test - ${i}</h3>
-              <span class="soon">25 प्रश्न | 10 मिनट</span>
-            </div>
-            <button type="button" class="btn-l" onclick="open2027Test('${escapeForAttr(testLink)}', '${safeTopic}', ${i})">Start Test →</button>
-          `;
+          item.setAttribute("data-search", `test ${i} ${fileName} ${state.topicName} ${state.subjectName} ${isUploaded ? "live उपलब्ध" : "coming soon जल्द"}`.toLowerCase());
+
+          if (isUploaded) {
+            item.innerHTML = `
+              <div>
+                <h3>Test ${i}</h3>
+                <span class="live">● उपलब्ध (Live)</span>
+              </div>
+              <button type="button" class="btn-l" onclick="window.location.href='${fileName}'">Start Test →</button>
+            `;
+          } else {
+            item.innerHTML = `
+              <div>
+                <h3>Test ${i}</h3>
+                <span class="soon">जल्द आ रहा है (${fileName})</span>
+              </div>
+              <button type="button" class="btn-s" onclick="alert('${safeTopic} - Test ${i} अभी तैयार किया जा रहा है।\\n\\nGitHub पर फाइल का नाम रखें: ${fileName}')">Coming Soon</button>
+            `;
+          }
           testsContainer.appendChild(item);
         }
         animateCards(testsContainer);
@@ -1011,8 +1050,6 @@
       document.getElementById("selected-subject-subtitle").innerText = labelSingular === "Mock"
         ? `नीचे दिए गए Mock 1 से Mock ${totalTests} में से किसी एक को चुनें:`
         : "नीचे दिए गए टेस्ट में से किसी एक को चुनें:";
-
-      const uploadedSet = new Set(uploadedFiles);
       for (let i = 1; i <= totalTests; i++) {
         const fileName = `${prefix}${i}.html`;
         const isUploaded = uploadedSet.has(fileName);
@@ -1041,13 +1078,6 @@
       }
       animateCards(testsContainer);
     }
-
-    function open2027Test(link, topicName, testNum) {
-      // जब असली टेस्ट HTML फाइल लिंक करें तो नीचे की लाइन से // हटा दें:
-      // window.location.href = link;
-      alert(`आपने "${topicName}" का Test - ${testNum} चुना है!\n\nइस बटन को अपने असली टेस्ट HTML फाइल से जोड़ने के लिए open2027Test() में लिंक सक्रिय करें।`);
-    }
-
     function applyState(state) {
       const safeState = state || { view: "v1" };
       updatePill(safeState);
@@ -1067,15 +1097,14 @@
         renderView("v1");
       }
     }
-
     function openCategory(name) {
       navigateTo({ view: "v2-sub", name });
     }
     function open2027Subject(parentName, subjectName) {
       navigateTo({ view: "v2-topics", parentName, subjectName });
     }
-    function openTopicTests(parentName, subjectName, topicName) {
-      navigateTo({ view: "v2", isTopic2027: true, parentName, subjectName, topicName, name: topicName });
+    function openTopicTests(parentName, subjectName, topicName, topicIndex) {
+      navigateTo({ view: "v2", isTopic2027: true, parentName, subjectName, topicName, topicIndex, name: topicName });
     }
     function openSubject(name, totalTests, prefix, itemLabel = "Test") {
       navigateTo({ view: "v2", name, count: totalTests, prefix, itemLabel });
@@ -1090,7 +1119,6 @@
         }
       }
     }
-
     function filterSubjects() {
       const q = (document.getElementById("home-search").value || "").trim().toLowerCase();
       document.querySelectorAll("#subjects-container .card").forEach(card => {
@@ -1119,7 +1147,6 @@
         item.style.display = hay.includes(q) ? "" : "none";
       });
     }
-
     updateStats();
     renderSubjects();
     try {
